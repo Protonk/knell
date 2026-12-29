@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+run() {
+  if command -v deno >/dev/null 2>&1; then
+    deno run -A "$@"
+  else
+    node "$@"
+  fi
+}
+run tools/face.mjs
+run tools/antecedents.mjs
+run tools/turn.mjs --site 0
+run tools/search.mjs

@@ -142,3 +142,60 @@ console.log("First reunion at socket",marker.angle,"then +1 winding at 0. Both m
 const relief = degrees => degrees.slice(0,n).map(d => 4-d);
 assert.deepEqual(relief(normal), Array(n).fill(0));
 assert.deepEqual(relief(flipped).filter(x=>x),[1,-1,-1]);
+
+import { compare, receipt } from "../site/star/circuit.mjs";
+function checkGlass(run,start,choice) {
+  const dark = circuit(start,choice);
+  assert.deepEqual(run.end,dark.end);
+  assert.deepEqual(run.actions,dark.trace);
+  const {site,contact,bond,beam,heat,gate} = dark.end;
+  const {quake,quiet,total} = inspect(dark.end);
+  const forks = [];
+  let s = start;
+  for (const action of dark.trace) {
+    const choices = legal(s);
+    if (choices.length>1) forks.push({contact:s.angle,choices,action});
+    s = apply(s,action);
+  }
+  assert.deepEqual(receipt(run),{
+    site,contact,bond,beam,heat,gate,total,forks,returned:true,
+    outcome:quake?"quake":quiet?"quiet":"unresolved",
+    path:dark.trace.filter(a=>!["send","slip","receive"].includes(a))
+  });
+}
+for (let i=0;i<n;i++) {
+  const runs = compare(initial,i);
+  checkGlass(runs.control,initial,"forward");
+  checkGlass(runs.forward,punch(initial,i),"forward");
+  if (i===0) checkGlass(runs.close,punch(initial,i),"close");
+  else assert.equal(runs.close,null);
+}
+const stalled = prepare({aligned:false,shutter:false});
+const attempt = compare(stalled,0);
+assert.deepEqual(attempt.forward.end,apply(punch(stalled,0),"prime"));
+assert.deepEqual(legal(attempt.forward.end),[]);
+assert.equal(receipt(attempt.forward).outcome,"no return");
+assert.equal(receipt(attempt.control).returned,true);
+console.log("Browser circuit and dark traces agree across 48 patches. Missing both responses stalls.");
+
+function arrival(beam) {
+  let s = {...prepare(),beam};
+  for (const action of ["receive","slip","send"]) s=apply(s,action);
+  assert.equal(s.pulse,47);
+  assert.equal(s.angle,1);
+  s=punch(s,0);
+  for (let i=0;i<23;i++) {
+    for (const action of ["receive","slip","send"]) s=apply(s,action);
+  }
+  assert.equal(s.pulse,24);
+  assert.equal(s.angle,24);
+  return apply(s,"prime");
+}
+const red = arrival([1,1,1]), green = arrival([0,2,1]);
+assert.equal(inspect(red).total,17);
+assert.equal(inspect(green).total,17);
+assert.deepEqual({...red,beam:undefined},{...green,beam:undefined});
+assert.deepEqual(legal(red),["bridge","close"]);
+assert.deepEqual(legal(green),["bridge"]);
+assert.equal(inspect(apply(apply(green,"bridge"),"release")).quake,true);
+console.log("Same packet budget at 47. Only red permits closure on arrival at 23.");

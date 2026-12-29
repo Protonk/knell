@@ -109,3 +109,22 @@ This state repeats forever without winding from the start.
 Replay checks the untouched full return, all 144 untouched punch
 occasions at the split, and common translations. The tool's trace
 bound catches a broken run and supplies no permission.
+
+## A message crossing the cut
+
+Prepare two packets with equal cost, (1,1,1) and (0,2,1). Both have
+live green and blue. Receive, slip and send once. Now strike 0. The
+packet is at socket 47 and the marked tooth at 1. Through 23 further
+handshakes the packet advances to socket 24 and the tooth to 24.
+Priming hops to 23 over material 47. At this point all fields outside
+the packet agree and both packets still total three. The first can
+close. The second can only bridge, then release six against zero red.
+The brace ends at six.
+
+A rule reading the catch and only the packet total has to give one
+answer on these two inputs. To reproduce the available actions in
+this family it needs at least two distinguishable reports across that
+cut. A red-present bit suffices for permission. Exact release amounts
+in a larger family may require more. The packet carries its difference
+from the preparation. We have yet to produce this difference by a
+second disturbance inside the running course.
