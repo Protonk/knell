@@ -2,18 +2,211 @@
 
 *What can one erg open?*
 
-Give [the split in the crust][punch] one erg. A red glow travels away
-carrying **five more ergs** than it brought. Try [closure][close] at
-the very same contact. This time the red light disappears into the crust.
+Close the vent at the centre of [the star][star]. **More blue light
+gets out there.** In the opening exposure, 43 blue quanta escape.
+With that vent sealed from the start, 61 escape. The gas can bring
+light from a neighbour.
+
+Try it on the [optical bench][bench]. At cell 980 switch between Open and Seal vent.
+Then try Zero. Give this camera no light and the whole surface disappears.
 
 Can a disturbance open a passage that was closed when it set out?
-Can it make that passage necessary? In this arithmetic experiment a
-single hop opens the way. Both endings above survive even when we
-specify every integer in the preparation. To force the first ending
-we can change what the arriving light carries. Whether a second
-disturbance inside the running star can do that job remains open.
+Can it make taking that passage necessary? We built two experiments.
+In the crystal, a failing bolt can release enough energy to break
+another bolt and change the route of a current. The local rules
+specify one response to each complete set of arrivals. In the smaller
+[belt experiment][lab], two different responses can survive even when
+we specify every integer.
 
-## 1. What counts as a quake?
+Knell is arithmetic. We make no prediction about the crust of a
+neutron star.
+
+## 1. Where the blue came from
+
+Start with a flat crystal, eight columns across and four high. Number
+the first row 0 to 7 and the next 8 to 15. Opposite edges meet.
+Each address has an ocean below, a pierced guide in the
+crust and gas above. A grain can pass between neighbours and between
+layers. Put eight grains at address 0 heading east. The other columns
+have the same stores and empty lanes.
+
+One grain rises, then another. They meet in the eastbound lane at 2.
+The guide admits one straight through and vents the excess. The
+venting grain keeps its own energy. The column pays sixteen quanta
+from its reserve for a blue packet. In the gas, two quanta return
+to storage, two leave the system here and twelve travel north.
+On their next encounter those twelve leave through address 10.
+
+The [plate test][flowcheck] changes one condition at a time. The
+entries count only escaping blue. Each column heading gives the
+exchange number and the address.
+
+| Preparation | 5 at 2 | 6 at 10 | 7 at 11 |
+| --- | ---: | ---: | ---: |
+| Open | 2 | 12 | 0 |
+| Plug 2 | 0 | 0 | 12 |
+| Turn guide north | 0 | 0 | 0 |
+| Clear gas | 16 | 0 | 0 |
+
+With the plug, the next vent east supplies the displaced trail.
+Turning the crystal leaves all sites dark in blue through the fourteen
+exchanges tested. Transparent gas lets all sixteen out at once.
+These are four ways of spending an identical initial inventory.
+
+For *p* quanta in one band meeting occupied gas, the [rule][material]
+returns ⌊*p*/8⌋, carries ⌊3*p*/4⌋ sideways and lets the rest escape.
+[Lean][split] proves that the first two shares fit, that all three add
+to *p* and that a positive arrival always lets something out. The
+[comparison][balance] checks the running arithmetic against Lean for
+all 4,097 inputs from 0 through 4,096. The choice of shares, the fluid
+law, fracture and the picture lie outside this proof.
+
+## 2. Close the shell
+
+Use six [square charts][shell] of 40 × 40 columns. Carry the heading
+through the opposite port on entering a new chart. Every column starts
+with six grains heading east and two north in its local chart. Each
+grain brings one erg, or 256 quanta. Supply each column with a
+12-erg bolt, a reserve of 1,048,576 quanta and an east-facing vane in
+the gas. All bolts hold. All guides run east–west. All outlets have
+the same capacity. There are 76,800 grains and **10,115,481,600
+quanta** in the preparation.
+
+Ocean pairs meeting head-on turn onto the other axis. A lane of two
+or more lifts one grain. In the crust, a grain travelling along the
+guide can go straight. Excess grains can vent and supply blue light.
+Across the guide, venting supplies green. Excess beyond the vent's
+capacity must drop or turn. A bundle rising into the gas takes the
+direction of its vane. Each passing grain turns the vane a quarter
+turn for the next bundle. The gas sends grains back through the crust,
+retaining their arrival headings. [The neighbour that shines][current]
+gives the full rules.
+
+Each encounter waits for a complete set of arrivals, including empty
+offers. Outgoing consignments belong to the next encounter. This is a
+strong synchronisation assumption. It lets us compare histories by
+counting completed exchanges. The [replay][browser] also visits columns
+in reverse order and checks for the same stocks and departures. Neither
+the count nor the direction of the scan enters the local rule.
+
+### A point you can check
+
+At column 1 after 126 exchanges there are two eastbound grains and
+one westbound grain in the crust. One eastbound grain vents. The
+reserve falls from 1,048,113 to 1,048,097. On exchange 128 the gas
+returns two of the sixteen blue quanta to the reserve. Two escape.
+The [witness][witness] repeats the calculation with this vent sealed
+from launch. The two escaping quanta disappear. Make the gas transparent
+instead and all sixteen escape.
+
+The [opening exposure][exposure] adds departures from exchanges 125
+through 128 at each cell. At 1 the sum falls from two to zero when
+sealed. At 980 it rises from 43 to 61. A sealed cell cannot supply
+local blue. The light reaching us there had to pass through the
+surrounding medium. Once packets merge we can count them by band
+but can lose their individual routes.
+
+The [camera][light] samples neighbouring cells, mixes bands and
+compresses bright values. The targeting ring is a separate overlay.
+A screen pixel may include light from several cells. Use the cell
+readings on the bench to check the numbers. The reserves are finite.
+An open lane with an empty reserve can still pass grains in the dark.
+
+## 3. One erg
+
+In the [live view][star], press Arm and tap the crust. Freeze and
+drag to inspect the mark. Release resumes the spin. The mark follows
+the material, even over the limb. Only Punch deposits the erg, at
+the contact then on display. The machine keeps an untouched copy
+of that state and advances it alongside the struck one.
+
+The test for a **quake** is loss of a loaded bolt with release where
+the matched bolt holds. Let *P* count the grains in the crust of one
+column. Let *J* count the incident heat and incoming shocks in quanta.
+A loaded bolt fails precisely when
+
+> *J* > 0 and *P* + ⌊*J*/256⌋ > 4.
+
+The impulse feeds red light. A failing bolt adds 1,536 quanta to
+red and sends 384 to each of four neighbours. Its guide turns across
+the old axis and its vent capacity rises from one to six per lane.
+A neighbouring column with four waiting grains could have held
+indefinitely without an impulse. One of those packets now compels
+it to fail. Each bolt can pay only once.
+
+For **quiet**, require intact bolts, no residual heat or shock, and
+agreement with the untouched flow, including the vanes and headings
+of falling grains. Light can still be on its way. Leave a result that
+meets neither test unresolved. A quake has **arrested** once no heat
+or shock remains to trigger further failure. Its altered guides can
+continue to change the current.
+
+### Three punches at the opening
+
+Take the radius of the projected disk as one. Measure right and up
+from the centre. Strike at the opening contact, after 128 exchanges.
+The last three columns count lost bolts after another 4, 32 and 192
+exchanges. Every control holds throughout.
+
+| Cell | Right, up | 4 | 32 | 192 |
+| ---: | --- | ---: | ---: | ---: |
+| 980 | 0, 0 | 4 | 4 | 4 |
+| 945 | 0.25, 0 | 0 | 0 | 0 |
+| 2928 | 0.608, 0.586 | 16 | 429 | 1,094 |
+
+At 945, *P* = 2. The first exposure contains 74 extra red quanta.
+After 192 exchanges, 147 of the extra quanta have escaped and
+109 remain in the reserves.
+The strike was quiet. At 980 and 2928, *P* = 4. The same impulse
+breaks the first bolt in each case. At 980 all shocks have gone
+four exchanges later.
+At 2928 there are still 26,112 quanta of shock in flight after 32.
+By 192 that quake too has arrested. Here is its account in quanta.
+
+| Store at exchange 320 | Control | Punch 2928 |
+| --- | ---: | ---: |
+| Bolts and reserves | 10,076,930,480 | 10,073,753,470 |
+| Grains | 19,660,800 | 19,660,800 |
+| Light in flight | 254,801 | 291,583 |
+| Escaped | 18,635,519 | 21,776,003 |
+| Total | 10,115,481,600 | 10,115,481,856 |
+
+The bolts released 1,094 × 3,072 = 3,360,768 quanta. The total grew
+by just 256. Returned light credits the reserves and can be spent again.
+Counting gross emission as a second boundary loss would overcharge
+the star.
+
+### What moves?
+
+The crystal has 9,600 addresses. A point in crust coordinates belongs
+to a cell on one of the six charts. The [latitude test][pair] strikes
+(0, 0.6, 0.8) and (0, −0.6, 0.8). In the belt both points mean tooth 0.
+Here they mean cells 1420 and 220, with four and five crust grains.
+At the 192-exchange comparison they have lost two and four bolts.
+
+The viewing angle advances one turn per 192 exchanges. Punch takes
+a fresh exposure of four exchanges **with the angle held**, even
+when frozen. Release resumes from that angle. A full turn after the
+first response therefore ends 196 exchanges after the strike. The
+table compares at 192 from the strike. Neither count controls the
+material. The viewing turn gives no evidence of rigid rotation of
+the fluid. The belt supplies a separate mechanical winding test.
+
+The fracture reaches neighbours under a single specified law. Once
+the arrivals are fixed, there is no contest between two responses.
+Nor does the size of the release measure a search. To see what it
+costs to preserve a genuine alternative, return to the control.
+
+## 4. The belt experiment
+
+Give [the split in the belt][punch] one erg. The packet leaves with
+**five more ergs** than it brought. Try [closure][close] at the very
+same contact. This time the original red unit disappears into the crust.
+Both responses are legal. The [belt lab][lab] shows sectors directly,
+adding heat to red and a quarter of the brace stock to blue. This is
+a diagnostic display. The crystal above uses only escaping light.
+
+### What counts as a quake here?
 
 Number 48 teeth around a rigid belt from 0 to 47. Give the surrounding
 medium a separate ring of 48 sockets. Between the courses place a
@@ -28,9 +221,9 @@ still waiting is unresolved. A jam can prevent a circuit altogether.
 
 These are rules for a small machine. Its rigidity, lossless slip, jaw
 threshold and energy stores are postulates. One integer unit counts as
-one erg. We make no prediction about the crust of a neutron star.
+one erg.
 
-## 2. A turn without a clock
+### A turn without a clock
 
 Start tooth 0 and a light packet at socket 0, ready to receive.
 The packet has one erg in each of red, green and blue. Green and blue
@@ -56,11 +249,10 @@ gone halfway round.
 After **48 slips** and the last send, tooth 0 has passed 1, 2, …, 47
 in order and returned to 0. The packet and catch have returned too.
 The [turn test][turn] checks adjacent contacts and sums their signs.
-Twenty-four excursions
-from 0 to 1 and back score zero. The untouched machine restores its
-entire state and can repeat the circuit.
+Twenty-four excursions from 0 to 1 and back score zero. The untouched
+machine restores its entire state and can repeat the circuit.
 
-## 3. The first hop changes the next move
+### The first hop changes the next move
 
 Join each pair of successive teeth to both poles to make a triangulated
 sphere. Across the two northern faces incident on the edge from the pole
@@ -68,11 +260,6 @@ to 0, replace that edge by the diagonal from 47 to 1. This bond supplies
 the guide for a bridge. Install a shutter, seal the gate and put one erg
 of heat at 0, none elsewhere. Including the brace and packet, we have
 12 + 3 + 1 = 16 ergs.
-
-In the [live view][star], press Arm and tap the crust. The [camera][light]
-keeps the marked point on the rotating surface. Freeze and drag to
-inspect it from another angle. Release resumes the spin. You can let
-the mark disappear over the limb before pressing Punch.
 
 Punch adds one erg of heat to the selected tooth. The [machine][engine]
 uses the point's sector and records the socket, *a*, *p* and catch
@@ -112,11 +299,10 @@ red, green and blue in order.
 The punch is the only boundary input. Nothing escapes the two courses.
 At 1 the added erg stays at 1. At 0 the hop shares the heat equally.
 Closure adds a second unit at 47. The five extra units of red in the
-bridge run come entirely from the brace. The [display][glass] weights
-the broad red glow by the square of this stock. Brightness adds nothing
-to the account.
+bridge run come entirely from the brace. The [display][glass] adds
+nothing to the account.
 
-## 4. Why five?
+### Why five?
 
 For ordered natural stocks *a* ≥ *b* on a permitted face, let *d* = *a* − *b*.
 The [face calculation][flow] starts with the mass flux in A Pulso.
@@ -215,34 +401,45 @@ whether red is present suffices for this pair.
 
 That bit travelled from the preparation. The harder experiment is to
 generate a closing event elsewhere during the run and show which
-distinction must reach this contact before closure. The present machine
-has no such second event.
+distinction must reach this contact before closure. The belt has no such
+second event. The crystal can send a shock from another column,
+yet no shutter competes for its catch. Combining the two tests
+remains open.
 
 ## 6. Repeat the experiment
 
 In a [checkout][repo] with Lean 4.33.1 and Deno 2 or Node 22+, run
-[the checks][check] from the root. The second command prints the
-worked contact and both endings.
+[the checks][check] from the root. The second command compares the
+upper-right strike with its control. The third prints the two belt
+endings.
 
 ```
 ./check
+deno run tools/browser.mjs --site 2928 --at 128 --after 192
 deno run tools/turn.mjs --site 0
 ```
 
-With Node use `node tools/turn.mjs --site 0`. The turn test compares
+With Node replace `deno run` by `node`. Vary `--site` to test another
+cell. Set `--after 32` to catch the impulse in flight. The [comparison
+tool][browser] checks the whole material state and each cell's exposure
+against an independent traversal at the stated contact, at the first
+response and at the requested horizon. The [browser test][web] operates
+the live controls. The [README][instructions] gives the procedure to
+compare your browser receipt with the headless replay.
+
+The belt turn test compares
 the [browser's circuit][circuit] with a separate headless traversal
 of the same rules on all 48 sectors at the opening contact.
 The [camera test][orbit] checks how a point maps to a sector.
-The [browser check][web] exercises the controls on a fresh page.
 
-The [star][star] shows the forward path. In the [lab][lab] you can
-inspect a completed turn and compare its untouched control. Try the
+In the [belt lab][lab] you can inspect a completed turn and compare its untouched control. Try the
 [worked punch][punch] there and switch to closure at the same contact.
 
-The companion studies give the source paths, full revisions and
-changes of assumption. [What came back?][roots] follows Ordinary,
+The [crystal study][current] and the [witness][prooftrace] trace
+the new exchanges. The companion studies give source paths, full
+revisions and changes of assumption. [What came back?][roots] follows Ordinary,
 Swirl and Widdershins. [What crosses one face?][flow] follows A Pulso.
-[A piece of crust and a travelling light][light] follows Red Sky.
+The [optical study][light] follows Red Sky.
 [One course, two ways home][study]
 gives the geometry, retracing and packet controls.
 
@@ -263,10 +460,10 @@ one. In the [CERN measurement][publication] a 200 GeV electron beam
 met an aligned germanium crystal. The [beam][journal] supplied the
 relativistic boost. [The experiment][cern] suggested a question about
 what alignment can make accessible at fixed incident energy. Here the
-gain comes from a prepared brace. [CERN's NA64][na64] searches for
+gain comes from stores in the preparation. [CERN's NA64][na64] searches for
 new particles.
 
-[Knell][home] · [Punch the star][star] · [Source][repo]
+[Knell][home] · [Star][star] · [Bench][bench] · [Belt lab][lab] · [Source][repo]
 
 [home]: https://protonk.github.io/knell/
 [star]: https://protonk.github.io/knell/star/
@@ -301,3 +498,16 @@ new particles.
 [journal]: https://link.aps.org/pdf/10.1103/PhysRevLett.130.071601
 [cern]: https://home.cern/science/experiments/na63/
 [na64]: https://home.cern/science/experiments/na64/
+[bench]: https://protonk.github.io/knell/paper/bench/
+[instructions]: https://github.com/Protonk/knell/blob/main/README.md
+[current]: https://github.com/Protonk/knell/blob/main/paper/CURRENT.md
+[prooftrace]: https://github.com/Protonk/knell/blob/main/paper/WITNESS.md
+[material]: https://github.com/Protonk/knell/blob/main/site/star/current.mjs
+[exposure]: https://github.com/Protonk/knell/blob/main/site/star/exposure.mjs
+[shell]: https://github.com/Protonk/knell/blob/main/site/star/shell.mjs
+[flowcheck]: https://github.com/Protonk/knell/blob/main/tools/current.mjs
+[split]: https://github.com/Protonk/knell/blob/main/Knell/Current.lean
+[balance]: https://github.com/Protonk/knell/blob/main/tools/balance.mjs
+[pair]: https://github.com/Protonk/knell/blob/main/tools/browser-pair.mjs
+[witness]: https://github.com/Protonk/knell/blob/main/tools/witness.mjs
+[browser]: https://github.com/Protonk/knell/blob/main/tools/browser.mjs

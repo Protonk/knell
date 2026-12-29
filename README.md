@@ -1,29 +1,26 @@
 # Knell · NA64* in your pocket
 
 [Visit Knell](https://protonk.github.io/knell/) ·
-[Strike the star](https://protonk.github.io/knell/star/) ·
+[Punch the star](https://protonk.github.io/knell/star/) ·
 [Read the paper](https://protonk.github.io/knell/paper/) ·
-[Source on main](https://github.com/Protonk/knell)
+[Try the optical bench](https://protonk.github.io/knell/paper/bench/)
 
-Can one erg open a way that was closed when it arrived?
-Press **Arm**, then tap or click a spot on the star. Tap again to
-move the mark. **Freeze** lets you drag the star to see the far side.
-**Release** resumes the spin from that view. Your mark travels with
-the crust, even out of sight. Only **Punch** spends the erg.
-Reset with the arrow at the upper right to try another spot.
-With reduced motion enabled, the view starts frozen.
+Can a disturbance open a passage that was closed when it set out?
+The blue light on this star comes from a current flowing through the
+crust. Give one patch an erg and watch what escapes through the gas.
+
+Press **Arm**, then tap or click a spot. Tap again to move the mark.
+**Freeze** lets you drag the star to see the far side. **Release**
+resumes the spin from that view. Your mark travels with the crust,
+even out of sight. Only **Punch** spends the erg. A frozen punch
+shows the first four exchanges and holds the view. Reset with the
+arrow at the upper right. Reduced motion starts the view frozen.
 
 With the star focused, Space freezes or releases the view. Turn the
 frozen star with the arrow keys. Press A to arm, Enter to mark the
 centre, P to punch and R to reset.
 
-Open the [lab](https://protonk.github.io/knell/star/?lab) to inspect
-the first return and compare it with the untouched turn. At the bright
-split you can try [the bridge](https://protonk.github.io/knell/star/?site=0)
-and [closure](https://protonk.github.io/knell/star/?site=0&path=close)
-from the same contact.
-
-## Repeat the first turn
+## Reproduce a strike
 
 From a clean checkout on main, use a POSIX shell, Elan with the
 [project toolchain](lean-toolchain) installed, and Deno 2 or Node 22+.
@@ -33,39 +30,56 @@ The check calls Lean from a trusted local script and needs no packages.
 ./check
 ```
 
-For a single replay with its control, use `deno run tools/turn.mjs --site 0`
-or `node tools/turn.mjs --site 0`. The [camera](paper/LIGHT.md) keeps
-the point you marked in crust coordinates. The machine uses its sector
-(0 to 47) and the contact at the moment of the punch. Site 0 faces
-the opening camera. The exterior packet and the marked tooth first
-meet again at socket 24. The tooth completes its first positive winding
-at 0 after visiting all intervening sockets. Read the directed edges,
-since a reversed excursion can also end at 0.
+Replay the upper-right example and its untouched continuation with
+`deno run tools/browser.mjs --site 2928 --at 128 --after 192`. With
+Node replace `deno run` by `node`. The star opens after 128 exchanges.
+This replay strikes at that contact and measures both branches after
+another 192. The report also keeps the first four exchanges as one
+exposure. One erg equals 256 quanta.
 
-At 0 the brace can fall from 12 to 7. Look for the five missing units
-in red. Try closure on the same primed contact and the brace stays at
-12. At 1 the added unit stays where it landed. The preparation holds
-16 ergs and either strike brings the account to 17.
+| Opening cell | Broken links after 4 | After 32 | After 192 |
+| --- | ---: | ---: | ---: |
+| 980, centre | 4 | 4 | 4 |
+| 945, just right of centre | 0 | 0 | 0 |
+| 2928, upper right | 16 | 429 | 1,094 |
 
-## Follow the release
+The [browser test](tools/web.js) runs in the console on the front
+page, full view or belt lab and resets the run. To inspect your own
+strike in the full view, evaluate
+`JSON.stringify(document.querySelector("canvas").read().record)`.
+Pass that JSON as a single argument after `--record` to
+`deno run tools/browser.mjs`. The [replay](tools/browser.mjs) checks
+the point and receipt, repeats the exchanges in reverse traversal
+order and compares all stocks and each outgoing band at every cell.
 
-1. The [engine](site/star/engine.mjs) carries the packet into a heated
-   neighbour. The [turn study](paper/TURN.md) explains the competing
-   permissions, the physical diagonal and the grip threshold.
-2. The [live face](site/star/face.mjs) transfers five units from 12
-   against 1. The [flow study](paper/FLOW.md) follows the source law.
-   [Lean](Knell/Face.lean) proves the integer balance. The
-   [comparison](tools/face.mjs) checks all ordered pairs through 64.
-3. The [contact checks](tools/turn.mjs) measure return and compare the
-   [browser receipts](site/star/circuit.mjs) across all patches. The
-   [alternative search](tools/search.mjs) removes the shutter and guide
-   separately and together. With both absent, the primed catch stalls.
-4. The [earlier experiments](paper/ROOTS.md) explain why restoring
-   a position can lose a permission or a direction. Reproduce them with
-   [these controls](tools/antecedents.mjs).
+## Follow the light
 
-This is an integer experiment with prepared directed contacts and a
-stored load. The star can release its own reserve. The title borrows
-a number from [NA64](https://home.cern/science/experiments/na64/).
-[NA63](https://en.wikipedia.org/wiki/NA63_experiment) supplied the
-question about alignment at fixed incident cost.
+1. The [material](site/star/current.mjs) moves grains through the ocean,
+   crystal and gas. The [study](paper/CURRENT.md) derives the accounts
+   and specifies the conditions for a bolt to fail.
+2. The [witness](paper/WITNESS.md) follows a blue packet through a vent.
+   [Block it](tools/witness.mjs), turn the guide or make the gas
+   transparent while keeping the same starting inventory.
+3. [Lean](Knell/Current.lean) proves that scattering accounts for the
+   whole packet. The [comparison](tools/balance.mjs) checks the live
+   operation through 4,096 quanta.
+4. The [camera](paper/LIGHT.md) receives the [last four departures](site/star/exposure.mjs)
+   at each cell. The [address check](tools/browser-pair.mjs) strikes
+   two latitudes with the same longitude.
+
+## The original control
+
+In the [48-tooth belt lab](https://protonk.github.io/knell/star/?lab)
+try [the bridge](https://protonk.github.io/knell/star/?site=0)
+and [closure](https://protonk.github.io/knell/star/?site=0&path=close)
+from the same contact. Run `deno run tools/turn.mjs --site 0`.
+The [turn study](paper/TURN.md) and [alternative search](tools/search.mjs)
+explain the two legal responses. The [face derivation](paper/FLOW.md)
+connects the [balance proof](Knell/Face.lean) to that instrument.
+[Earlier experiments](paper/ROOTS.md) supply the small controls.
+
+Knell is an arithmetic experiment. The name adds one to
+[NA63](https://en.wikipedia.org/wiki/NA63_experiment), which supplied
+the question about alignment at fixed energy.
+[CERN's NA64](https://home.cern/science/experiments/na64/) has its
+own programme.

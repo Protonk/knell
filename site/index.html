@@ -8,7 +8,7 @@
   <meta property="og:title" content="Knell">
   <meta property="og:description" content="Can a disturbance open its own way through a star?">
   <meta property="og:image" content="https://protonk.github.io/knell/knell.png">
-  <meta property="og:image:alt" content="An orange fissure in a turning blue crystal star.">
+  <meta property="og:image:alt" content="Blue light escaping through the atmosphere of a crystal star.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="page.css">
 </head>
@@ -33,24 +33,27 @@
     <section id="star">
       <h2>0. One erg</h2>
       <p>Freeze lets you drag the <a href="star/">star</a> in any direction. Release sets it spinning again. Your mark travels with the crust. Tap again to move it before you punch.</p>
-      <p>Try a patch of blue. Reset with the arrow at the upper right and try the orange scar. What changes in the light?</p>
+      <p>Try the centre. Reset with the arrow at the upper right and try a spot near the rim. Can you tell from the first flash how far a crack will travel?</p>
     </section>
 
     <section id="paper">
       <h2>1. The paper</h2>
       <p>Can a disturbance make a way through the star that was closed when it set out? Can it make taking that way necessary?</p>
-      <p>The scar goes one way and a bright crest travels the other. The paper follows each around a belt of 48 teeth and accounts for every erg when they meet.</p>
+      <p>The blue light comes from a current passing through the crystal. We follow one bright line back to the vent that fed it. Plug the vent and the line moves.</p>
       <p class="citation"><cite>Knell · What can one erg open?</cite><br><a href="paper/">Read the paper</a> &ensp;·&ensp; <a href="https://github.com/Protonk/knell/blob/main/paper/KNELL.md">Manuscript</a></p>
       <p class="citation" id="alignment">* The name nods to <a href="https://en.wikipedia.org/wiki/NA63_experiment">NA63</a> and its question about alignment at fixed incident energy. Knell is an arithmetic experiment. CERN’s <a href="https://home.cern/science/experiments/na64/">NA64</a> has its own programme.</p>
     </section>
 
     <section id="library">
       <h2>2. The library</h2>
-      <p>Between stores of twelve and one, transfer half the gap in whole units. The stores finish at seven and six. The odd unit stays with the donor. The <a href="https://github.com/Protonk/knell/blob/main/site/star/face.mjs">live calculation</a> uses that rule wherever a face opens.</p>
-      <pre><code>theorem face (a b : Nat) (ordered : b ≤ a) :
-    a - transfer a b + (b + transfer a b) = a + b :=
-  cancellation a b _ (contrast a b ordered).2.2.1</code></pre>
-      <p class="links"><a href="https://github.com/Protonk/knell/blob/main/Knell/Face.lean">Lean proof</a> &ensp;·&ensp; <a href="https://github.com/Protonk/knell/blob/main/tools/face.mjs">Check the correspondence</a> &ensp;·&ensp; <a href="https://github.com/Protonk/knell/blob/main/site/star/engine.mjs">Star engine</a></p>
+      <p>Sixteen units of blue light meet the gas. Two return to the crystal, twelve travel sideways and two escape. The <a href="https://github.com/Protonk/knell/blob/main/site/star/current.mjs">live calculation</a> keeps this account for every packet.</p>
+      <pre><code>theorem split (p : Nat) :
+    reflect p + carry p ≤ p ∧
+    reflect p + carry p + escape p = p ∧
+    (0 &lt; p → 0 &lt; escape p) := by
+  unfold escape reflect carry
+  omega</code></pre>
+      <p class="links"><a href="https://github.com/Protonk/knell/blob/main/Knell/Current.lean">Lean proof</a> &ensp;·&ensp; <a href="https://github.com/Protonk/knell/blob/main/tools/balance.mjs">Check the correspondence</a> &ensp;·&ensp; <a href="https://github.com/Protonk/knell/blob/main/tools/witness.mjs">Trace the light</a></p>
     </section>
   </article>
 </main>
