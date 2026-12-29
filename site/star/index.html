@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Knell · One erg</title>
+  <link rel="stylesheet" href="star.css">
+</head>
+<body>
+  <canvas role="button" tabindex="0" aria-label="Give one erg to a patch. Touch the star or press Enter at its centre. Space pauses the view."></canvas>
+  <noscript><style>body { height:100vh; background: #000 url(../knell.png) center / contain no-repeat; } canvas { display:none; }</style>Turn on JavaScript to strike the star. <a href="../paper/" target="_top">Read the paper</a>.</noscript>
+  <div id="fallback" hidden>Still image · WebGL 2 unavailable · <a href="../paper/" target="_top">Read the paper</a></div>
+  <div id="instruments" hidden>
+    <button id="inspect" aria-haspopup="dialog">
+      <span id="event" aria-live="polite"></span>
+      <span id="reading"></span><span aria-hidden="true"> ›</span>
+    </button>
+    <nav aria-label="Replays">
+      <button id="again">Replay</button>
+      <button id="change">Try closure</button>
+      <button id="control">Control</button>
+      <button id="fresh">Reset</button>
+    </nav>
+  </div>
+  <dialog aria-labelledby="title">
+    <form method="dialog"><button aria-label="Close the record">×</button></form>
+    <h1 id="title">First return</h1>
+    <p id="address"></p>
+    <table>
+      <caption>Stores in ergs after one winding</caption>
+      <thead>
+        <tr><th>Replay</th><th>Bond</th><th>Heat</th><th>Light</th><th>Total</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p id="difference"></p>
+    <p id="history"></p>
+    <p><a id="permalink" target="_top">Exact replay</a> · <a href="?site=0" target="_top">Worked punch</a> · <a href="../paper/" target="_top">Paper</a></p>
+    <details><summary>Contact record</summary><pre></pre></details>
+  </dialog>
+  <script type="module" src="./screen.mjs"></script>
+</body>
+</html>
