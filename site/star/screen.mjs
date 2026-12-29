@@ -1,8 +1,9 @@
-import { n, prepare, view } from "./engine.mjs";
+import { home, sector } from "./orbit.mjs";
+import { n, prepare, punch as deposit, view } from "./engine.mjs";
 import { circuit, compare, receipt } from "./circuit.mjs";
 import { createGlass } from "./glass.mjs";
 
-const find = selector => document.querySelector(selector);
+const find = (selector) => document.querySelector(selector);
 const canvas = find("canvas");
 function mount() {
   try {
@@ -14,17 +15,18 @@ function mount() {
 }
 let glass = mount();
 const dialog = find("dialog");
-const sum = array => array.reduce((a, b) => a + b, 0);
+const sum = (array) => array.reduce((a, b) => a + b, 0);
 const names = { control: "Control", close: "Closure", forward: "Forward" };
 const opening = circuit(prepare());
 let trial, selected, running, frames, position, previous;
-let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let paused;
 
 function record() {
   const { forward, control, close } = trial;
   const { angle, phase, socket, pulse } = forward.contact;
   find("#address").textContent = "One erg to patch " + forward.site +
-    " at socket " + socket + ". Tooth 0 at " + angle + ", pulse at " + pulse + " (" + phase + ").";
+    " at socket " + socket + ". Tooth 0 at " + angle + ", pulse at " + pulse +
+    " (" + phase + ").";
   const tbody = find("tbody");
   tbody.replaceChildren();
   for (const [key, r] of Object.entries(trial)) {
@@ -34,20 +36,26 @@ function record() {
     title.scope = "row";
     title.textContent = names[key];
     row.append(title);
-    for (const value of [r.bond, sum(r.heat), sum(r.beam), r.total]) row.insertCell().textContent = value;
+    for (const value of [r.bond, sum(r.heat), sum(r.beam), r.total]) {
+      row.insertCell().textContent = value;
+    }
   }
-  find("#difference").textContent = close ?
-    "The pulse can bridge or close the passage. The bridge takes " + (control.bond - forward.bond) +
+  find("#difference").textContent = close
+    ? "The pulse can bridge or close the passage. The bridge takes " +
+      (control.bond - forward.bond) +
       " ergs from the bond into red light (" + forward.outcome +
-      "). Closure leaves the bond intact (" + close.outcome + ")." :
-    "The extra erg stays as heat on the struck patch. The control comes back " + control.outcome +
+      "). Closure leaves the bond intact (" + close.outcome + ")."
+    : "The extra erg stays as heat on the struck patch. The control comes back " +
+      control.outcome +
       " and the struck belt comes back " + forward.outcome + ".";
   const r = trial[selected];
   find("#history").textContent = names[selected] + " replay · " +
     (r.path.length ? r.path.join(" → ") : "no gate change") +
     ". Light bands " + r.beam.join(", ") + ".";
-  find("#permalink").href = "?site=" + forward.site + "&at=" + angle + "&path=" + selected;
-  find("pre").textContent = JSON.stringify(trial, null, 2);
+  find("#permalink").href = "?site=" + forward.site + "&at=" + angle +
+    "&path=" + selected +
+    (target ? "&point=" + target.point.join(",") : "");
+  find("pre").textContent = JSON.stringify({ intervention, ...trial }, null, 2);
 }
 
 // An entire turn and its successor are computed without a display. In this
@@ -65,16 +73,26 @@ function paint() {
   const index = Math.floor(position);
   const here = frames[index];
   const next = frames[index + 1];
-  if (!next) return glass.draw(here);
+  const draw = (frame) =>
+    glass.draw(
+      frame,
+      camera,
+      selected === "control" ? null : target,
+      Boolean(intervention && selected !== "control"),
+    );
+  if (!next) return draw(here);
   // A tween belongs to its departure contact. Interpolate completed travel
   // across the wrap in the signed direction of each course.
   const fraction = position - index;
   const one = 2 * Math.PI / n;
   const angle = here.angle + fraction * Math.atan2(
-    Math.sin(next.angle - here.angle), Math.cos(next.angle - here.angle));
+        Math.sin(next.angle - here.angle),
+        Math.cos(next.angle - here.angle),
+      );
   const delta = (next.pulse - here.pulse) * one;
-  const pulse = here.pulse + fraction * Math.atan2(Math.sin(delta), Math.cos(delta)) / one;
-  glass.draw({ ...here, angle, pulse });
+  const pulse = here.pulse +
+    fraction * Math.atan2(Math.sin(delta), Math.cos(delta)) / one;
+  draw({ ...here, angle, pulse });
 }
 
 function advance(distance) {
@@ -106,18 +124,33 @@ let runs;
 function select(key, from = 0) {
   selected = key;
   const { socket } = trial.forward.contact;
-  find("#event").textContent = (key === "control" ? "Untouched" :
-    "+1 erg · Patch " + trial.forward.site) + " · Socket " + socket;
+  find("#event").textContent =
+    (key === "control" ? "Untouched" : "+1 erg · Patch " + trial.forward.site) +
+    " · Socket " + socket;
   find("#reading").textContent = names[key] + " · Inspect completed turn";
   find("#control").textContent = key === "control" ? "Punch" : "Control";
-  find("#change").textContent = trial.close ? key === "close" ? "Bridge" : "Try closure" : "Strike scar";
+  find("#change").textContent = trial.close
+    ? key === "close" ? "Bridge" : "Try closure"
+    : "Strike scar";
   find("#instruments").hidden = false;
   record();
   play(runs[key], from);
 }
 
 function strike(start, site, key = "forward", from = 0) {
-  runs = compare(start, site);
+  if (lab) runs = compare(start, site);
+  const struck = lab ? runs.forward.contacts[0] : deposit(start, site);
+  intervention = {
+    site,
+    point: target?.point ?? null,
+    contact: struck.contact,
+  };
+  armed = false;
+  controls();
+  if (!lab) {
+    play(circuit(struck), from);
+    return;
+  }
   trial = {
     control: receipt(runs.control),
     forward: receipt(runs.forward),
@@ -126,72 +159,201 @@ function strike(start, site, key = "forward", from = 0) {
   select(runs[key] ? key : "forward", from);
 }
 
-function hit(x, y) {
-  if (!glass) return;
-  if (trial) {
-    paused = !paused;
-    return;
-  }
-  const site = glass.pick(x, y);
-  if (site === null) return;
-  const index = Math.floor(position);
-  strike(running.contacts[index], site, "forward", position - index);
+const query = new URLSearchParams(location.search);
+const lab = query.has("lab") || query.has("site");
+const freeze = find("#freeze"), punch = find("#punch");
+let camera, target, armed, intervention, gesture;
+const active = new Set();
+const current = () => running.contacts[Math.floor(position)];
+
+export function read() {
+  return structuredClone({
+    camera,
+    target,
+    armed,
+    frozen: paused,
+    record: intervention,
+    state: current(),
+    position,
+    trial,
+  });
 }
-// The down event fixes both the visible meridian and the receiving
-// contact. Holding and then releasing cannot deliver a second erg.
-canvas.addEventListener("pointerdown", event => {
-  if (event.isPrimary && event.button === 0) hit(event.clientX, event.clientY);
+
+Object.defineProperty(canvas, "read", { value: read });
+
+function controls() {
+  freeze.textContent = paused ? "Release" : "Freeze";
+  punch.textContent = armed ? "Punch" : "Arm";
+  punch.disabled = armed && !target;
+  punch.hidden = Boolean(intervention);
+  document.body.classList.toggle("frozen", paused);
+  document.body.classList.toggle("armed", armed);
+}
+
+function reset() {
+  gesture = null;
+  active.clear();
+  camera = home();
+  armed = false;
+  target =
+    intervention =
+    trial =
+    runs =
+    selected =
+      null;
+  paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  find("#instruments").hidden = true;
+  controls();
+  play(opening);
+}
+
+freeze.onclick = () => {
+  gesture = null;
+  paused = !paused;
+  previous = null;
+  controls();
+};
+punch.onclick = () => {
+  if (intervention || !glass || active.size) return;
+  if (!armed) {
+    armed = true;
+    controls();
+    canvas.focus({ preventScroll: true });
+  } else if (target) {
+    strike(current(), target.site, "forward", position % 1);
+  }
+};
+find("#fresh").onclick = reset;
+
+function mark(x, y) {
+  if (!armed || !glass) return;
+  const picked = glass.pick(x, y);
+  if (!picked) return;
+  target = picked;
+  controls();
+  paint();
+}
+
+function rotate(x, y, u, v) {
+  camera = glass.drag(camera, x, y, u, v);
+  paint();
+}
+
+// Commit selection only on a short single-pointer release.
+window.addEventListener("pointerdown", (e) => {
+  active.add(e.pointerId);
+  gesture = null;
+  if (
+    !glass || e.target !== canvas || active.size !== 1 || !e.isPrimary ||
+    e.button !== 0
+  ) return;
+  if (e.isTrusted) canvas.setPointerCapture(e.pointerId);
+  gesture = {
+    id: e.pointerId,
+    x: e.clientX,
+    y: e.clientY,
+    start: e.timeStamp,
+    moved: false,
+  };
 });
-canvas.addEventListener("click", event => {
-  if (event.isTrusted && event.detail && "PointerEvent" in window) return;
-  const b = canvas.getBoundingClientRect();
-  if (!event.detail && event.clientX === 0 && event.clientY === 0) {
-    hit(b.left + b.width / 2, b.top + b.height / 2);
-  } else {
-    hit(event.clientX, event.clientY);
+function move(e) {
+  const g = gesture;
+  if (!g || g.id !== e.pointerId) return;
+  const x = e.clientX, y = e.clientY;
+  if (!g.moved && Math.hypot(x - g.x, y - g.y) < 5) return;
+  g.moved = true;
+  if (paused && glass) rotate(g.x, g.y, x, y);
+  g.x = x;
+  g.y = y;
+}
+window.addEventListener("pointermove", move);
+window.addEventListener("pointerup", (e) => {
+  active.delete(e.pointerId);
+  move(e);
+  const g = gesture;
+  gesture = null;
+  if (g && g.id === e.pointerId && !g.moved && e.timeStamp - g.start < 550) {
+    mark(e.clientX, e.clientY);
   }
 });
-canvas.addEventListener("keydown", event => {
-  if (event.repeat) return;
-  if (event.key === "Enter") canvas.click();
-  else if (event.key === " ") paused = !paused;
-  else if (event.key === "ArrowRight") {
-    paused = true;
-    advance(1);
+window.addEventListener("pointercancel", (e) => {
+  active.delete(e.pointerId);
+  gesture = null;
+});
+canvas.addEventListener("lostpointercapture", (e) => {
+  active.delete(e.pointerId);
+  gesture = null;
+});
+window.addEventListener("blur", () => {
+  gesture = null;
+  active.clear();
+});
+canvas.oncontextmenu = (e) => e.preventDefault();
+
+const arrows = {
+  ArrowRight: [1, 0],
+  ArrowLeft: [-1, 0],
+  ArrowUp: [0, -1],
+  ArrowDown: [0, 1],
+};
+window.addEventListener("keydown", (e) => {
+  if (dialog.open || !glass || e.altKey || e.ctrlKey || e.metaKey) return;
+  const b = canvas.getBoundingClientRect();
+  const x = b.left + b.width / 2, y = b.top + b.height / 2;
+  if (paused && Object.hasOwn(arrows, e.key)) {
+    const [dx, dy] = arrows[e.key];
+    const step = Math.min(b.width, b.height) * .06;
+    rotate(x, y, x + step * dx, y + step * dy);
+  } else if (e.key === " " && !e.target.closest("button")) {
+    if (!e.repeat) freeze.click();
+  } else if (e.key === "Enter" && e.target === canvas) {
+    if (!e.repeat) mark(x, y);
+  } else if (!e.repeat && e.key.toLowerCase() === "r") reset();
+  else if (!e.repeat && e.key.toLowerCase() === (armed ? "p" : "a")) {
+    punch.click();
   } else return;
-  event.preventDefault();
+  e.preventDefault();
 });
 find("#inspect").onclick = () => dialog.showModal();
 find("#again").onclick = () => {
-  paused = false;
   select(selected);
 };
 find("#change").onclick = () => {
   if (trial.close) select(selected === "close" ? "forward" : "close");
-  else strike(opening.contacts[0], 0);
+  else {
+    target = null;
+    strike(opening.contacts[0], 0);
+  }
 };
-find("#control").onclick = () => select(selected === "control" ? "forward" : "control");
-find("#fresh").onclick = () => {
-  trial = null;
-  runs = null;
-  find("#instruments").hidden = true;
-  play(opening);
-};
-const query = new URLSearchParams(location.search);
-const valid = key => /^\d+$/.test(query.get(key)) && Number(query.get(key)) < n;
+find("#control").onclick = () =>
+  select(selected === "control" ? "forward" : "control");
+reset();
+const valid = (key) =>
+  /^\d+$/.test(query.get(key)) && Number(query.get(key)) < n;
 if (valid("site")) {
   const start = opening.contacts[valid("at") ? Number(query.get("at")) : 0];
   const path = query.get("path");
-  strike(start, Number(query.get("site")), ["close", "control"].includes(path) ? path : "forward");
-} else {
-  play(opening);
+  const point = query.get("point")?.split(",").map(Number);
+  if (
+    point?.length === 3 && point.every(Number.isFinite) &&
+    Math.abs(Math.hypot(...point) - 1) < 1e-10 &&
+    sector(point, n) === Number(query.get("site"))
+  ) {
+    target = { site: Number(query.get("site")), point };
+  }
+  strike(
+    start,
+    Number(query.get("site")),
+    ["close", "control"].includes(path) ? path : "forward",
+  );
 }
 function surface() {
   find("#fallback").hidden = Boolean(glass);
   document.body.classList.toggle("still", !glass);
 }
-canvas.addEventListener("webglcontextlost", event => {
+canvas.addEventListener("webglcontextlost", (event) => {
   event.preventDefault();
+  gesture = null;
   glass = null;
   surface();
 });

@@ -7,9 +7,12 @@
   <link rel="stylesheet" href="star.css">
 </head>
 <body>
-  <canvas role="button" tabindex="0" aria-label="Give one erg to a patch. Touch the star or press Enter at its centre. Space pauses the view."></canvas>
+  <canvas role="button" tabindex="0" aria-label="Star. Space freezes or releases. Arrows rotate while frozen. A arms, Enter marks the centre, P strikes, R resets."></canvas>
   <noscript><style>body { height:100vh; background: #000 url(../knell.png) center / contain no-repeat; } canvas { display:none; }</style>Turn on JavaScript to strike the star. <a href="../paper/" target="_top">Read the paper</a>.</noscript>
   <div id="fallback" hidden>Still image · WebGL 2 unavailable · <a href="../paper/" target="_top">Read the paper</a></div>
+  <button id="fresh" aria-label="Reset" title="Reset"><svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h11q7 0 7 7M9 3 3 9l6 6"/></svg></button>
+  <button id="freeze">Freeze</button>
+  <button id="punch">Arm</button>
   <div id="instruments" hidden>
     <button id="inspect" aria-haspopup="dialog">
       <span id="event" aria-live="polite"></span>
@@ -19,7 +22,7 @@
       <button id="again">Replay</button>
       <button id="change">Try closure</button>
       <button id="control">Control</button>
-      <button id="fresh">Reset</button>
+
     </nav>
   </div>
   <dialog aria-labelledby="title">

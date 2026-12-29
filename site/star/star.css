@@ -6,19 +6,32 @@
   font-variant-numeric: tabular-nums;
   -webkit-text-size-adjust: 100%;
 }
-* { box-sizing: border-box; }
-body { margin: 0; overflow: hidden; }
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+}
 canvas {
   position: absolute;
   width: 100%;
   height: 100%;
   display: block;
-  cursor: crosshair;
-  touch-action: manipulation;
+  cursor: default;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
-canvas:focus-visible { outline-offset: -3px; }
-button, a { font: inherit; color: inherit; }
+canvas:focus-visible {
+  outline-offset: -3px;
+}
+button,
+a {
+  font: inherit;
+  color: inherit;
+}
 button {
   cursor: pointer;
   background: transparent;
@@ -27,24 +40,41 @@ button {
   min-height: 44px;
   border-radius: 0.5em;
 }
-#inspect, nav {
+#inspect,
+nav {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
   font-size: clamp(12px, 3.85vw, 15px);
-  white-space: nowrap;
+
   background: #000a;
 }
-#inspect { top: max(2vh, env(safe-area-inset-top)); color: #b0c9fa; }
-#event { display: block; color: #fcf4e6; font-size: 1.08em; }
+#inspect {
+  max-width: calc(100% - 140px);
+  top: max(2vh, env(safe-area-inset-top));
+  color: #b0c9fa;
+}
+#event {
+  display: block;
+  color: #fcf4e6;
+  font-size: 1.08em;
+}
 nav {
   display: flex;
-  bottom: max(2vh, env(safe-area-inset-bottom));
+  bottom: max(10px,env(safe-area-inset-bottom));
   border-radius: 0.5em;
 }
-#change { color: #ffd1ab; }
-button:hover, button:focus-visible { background: #172333; }
-a { color: #add1ff; text-underline-offset: 0.2em; }
+#change {
+  color: #ffd1ab;
+}
+button:hover,
+button:focus-visible {
+  background: #172333;
+}
+a {
+  color: #add1ff;
+  text-underline-offset: 0.2em;
+}
 dialog {
   color: inherit;
   background: #0c111b;
@@ -55,32 +85,70 @@ dialog {
   max-height: 92%;
   font-size: clamp(13px, 3.7vw, 15px);
 }
-dialog::backdrop { background: #0009; }
-form { float: right; }
-form button { padding: 0 0.5em; font-size: 1.6em; margin-top: -0.3em; }
-h1 { margin: 0; font: 1.8em Georgia, serif; }
-p { margin-bottom: 0; }
-table { width: 100%; border-collapse: collapse; margin: 1.4em 0; }
-caption { color: #b0c9fa; padding-bottom: 0.4em; text-align: left; }
-th, td { padding: 0.3em 0; border-bottom: 1px solid #303b50; text-align: right; }
-th { font-weight: normal; }
-th:first-child { text-align: left; }
-summary { cursor: pointer; }
-details { margin-top: 1.25em; }
-pre { overflow: auto; }
+dialog::backdrop {
+  background: #0009;
+}
+form {
+  float: right;
+}
+form button {
+  padding: 0 0.5em;
+  font-size: 1.6em;
+  margin-top: -0.3em;
+}
+h1 {
+  margin: 0;
+  font: 1.8em Georgia, serif;
+}
+p {
+  margin-bottom: 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.4em 0;
+}
+caption {
+  color: #b0c9fa;
+  padding-bottom: 0.4em;
+  text-align: left;
+}
+th,
+td {
+  padding: 0.3em 0;
+  border-bottom: 1px solid #303b50;
+  text-align: right;
+}
+th {
+  font-weight: normal;
+}
+th:first-child {
+  text-align: left;
+}
+summary {
+  cursor: pointer;
+}
+details {
+  margin-top: 1.25em;
+}
+pre {
+  overflow: auto;
+}
 @media (max-width: 380px) {
-  nav button { padding: 0.35em 0.6em; }
+  nav button {
+    padding: 0.35em 0.6em;
+  }
 }
-@media (orientation: landscape) and (max-height: 490px) {
-  nav { flex-direction: column; right: 0; left: auto; transform: none; bottom: 50%; translate: 0 50%; }
-  #inspect { left: 0; transform: none; white-space: normal; max-width: 24%; font-size: 12px; }
+.still canvas,
+.still #instruments {
+  display: none;
 }
-.still canvas, .still #instruments { display: none; }
 .still {
   height: 100vh;
   background: url(../knell.png) center / auto min(100vw, 100vh) no-repeat;
 }
-#fallback, noscript {
+#fallback,
+noscript {
   position: absolute;
   bottom: 5%;
   width: 100%;
@@ -88,4 +156,77 @@ pre { overflow: auto; }
   text-align: center;
   background: #000c;
   font-size: 13px;
+}
+body.frozen canvas {
+  touch-action: none;
+  cursor: grab;
+}
+body.frozen canvas:active {
+  cursor: grabbing;
+}
+body.armed canvas {
+  cursor: crosshair;
+}
+#fresh,
+#freeze,
+#punch {
+  position: absolute;
+  min-width: 48px;
+  min-height: 48px;
+  color: #edf2ff;
+  background: #04070dc9;
+  touch-action: manipulation;
+  font-weight: 500;
+}
+#fresh,
+#punch {
+  right: max(10px,env(safe-area-inset-right));
+}
+#fresh {
+  top: max(8px,env(safe-area-inset-top));
+  color: #b9c2d0;
+}
+#fresh svg {
+  display: block;
+}
+#freeze {
+  left: max(10px,env(safe-area-inset-left));
+}
+#freeze,
+#punch {
+  bottom: max(10px,env(safe-area-inset-bottom));
+}
+#punch:disabled {
+  color: #a59488;
+  cursor: default;
+}
+.armed #punch:enabled {
+  color: #ffd8ad;
+  border: 1px solid #cc894f;
+  background: #311d11;
+}
+#fresh:hover,
+#freeze:hover,
+#punch:enabled:hover {
+  background: #202938;
+}
+.still > button {
+  display: none;
+}
+@media (max-width: 460px) {
+  nav {
+    bottom: calc(62px + env(safe-area-inset-bottom));
+  }
+}
+@media (orientation: landscape) and (max-height: 490px) {
+  #inspect {
+    left: 0;
+    transform: none;
+    max-width: 24%;
+    font-size: 12px;
+  }
+  nav button {
+    padding: .25em .5em;
+    font-size: 12px;
+  }
 }

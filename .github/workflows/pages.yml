@@ -29,6 +29,8 @@ jobs:
           persist-credentials: false
       - name: Reproduce the three source controls
         run: node tools/antecedents.mjs
+      - name: Check camera and material addresses
+        run: node tools/orbit.mjs
       - name: Replay the turn, both responses and the untouched control
         run: node tools/turn.mjs --site 0
       - name: Check the jam and search for contrary continuations
