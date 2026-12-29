@@ -1,6 +1,7 @@
 import { home, sector } from "./orbit.mjs";
-import { n, prepare, punch as deposit, view } from "./engine.mjs";
+import { n, prepare, view } from "./engine.mjs";
 import { circuit, compare, receipt } from "./circuit.mjs";
+import * as flow from "./exposure.mjs";
 import { createGlass } from "./glass.mjs";
 
 const find = (selector) => document.querySelector(selector);
@@ -17,7 +18,9 @@ let glass = mount();
 const dialog = find("dialog");
 const sum = (array) => array.reduce((a, b) => a + b, 0);
 const names = { control: "Control", close: "Closure", forward: "Forward" };
-const opening = circuit(prepare());
+const query = new URLSearchParams(location.search);
+const lab = query.has("lab") || query.has("site");
+const opening = lab ? circuit(prepare()) : flow.begin();
 let trial, selected, running, frames, position, previous;
 let paused;
 
@@ -58,8 +61,7 @@ function record() {
   find("pre").textContent = JSON.stringify({ intervention, ...trial }, null, 2);
 }
 
-// An entire turn and its successor are computed without a display. In this
-// preparation the successor repeats exactly. Never loop a changing state.
+// Only the belt experiment has an exactly repeating successor.
 function play(run, from = 0) {
   running = run;
   frames = run.contacts.map(view);
@@ -70,6 +72,17 @@ function play(run, from = 0) {
 
 function paint() {
   if (!glass) return;
+  if (!lab) {
+    const { state, light } = running.live;
+    const angle = position * 2 * Math.PI / flow.circuitSize;
+    glass.draw(
+      { graph: state.graph, light, angle },
+      camera,
+      target,
+      !!intervention,
+    );
+    return;
+  }
   const index = Math.floor(position);
   const here = frames[index];
   const next = frames[index + 1];
@@ -96,6 +109,13 @@ function paint() {
 }
 
 function advance(distance) {
+  if (!lab) {
+    const end = position + distance;
+    flow.advance(running, Math.floor(end) - Math.floor(position));
+    position = end % flow.circuitSize;
+    paint();
+    return;
+  }
   position += distance;
   if (position >= frames.length - 1) {
     if (!running.returned) {
@@ -111,10 +131,12 @@ function advance(distance) {
   paint();
 }
 
-// The projector's rate sets only how fast to read a completed trace.
+// The camera makes one turn per 192 encounters. Interpolation changes
+// the angle only. Each departure is computed once, including on slow frames.
 function show(now) {
   if (glass && !paused && !dialog.open && previous !== null) {
-    advance(Math.min(100, now - previous) / 450);
+    const interval = lab ? 450 : 112.5;
+    advance(Math.min(100, now - previous) / interval);
   }
   previous = now;
   requestAnimationFrame(show);
@@ -137,20 +159,15 @@ function select(key, from = 0) {
   play(runs[key], from);
 }
 
-function strike(start, site, key = "forward", from = 0) {
-  if (lab) runs = compare(start, site);
-  const struck = lab ? runs.forward.contacts[0] : deposit(start, site);
+function strikeBelt(start, site, key = "forward", from = 0) {
+  runs = compare(start, site);
   intervention = {
     site,
     point: target?.point ?? null,
-    contact: struck.contact,
+    contact: runs.forward.contacts[0].contact,
   };
   armed = false;
   controls();
-  if (!lab) {
-    play(circuit(struck), from);
-    return;
-  }
   trial = {
     control: receipt(runs.control),
     forward: receipt(runs.forward),
@@ -159,8 +176,6 @@ function strike(start, site, key = "forward", from = 0) {
   select(runs[key] ? key : "forward", from);
 }
 
-const query = new URLSearchParams(location.search);
-const lab = query.has("lab") || query.has("site");
 const freeze = find("#freeze"), punch = find("#punch");
 let camera, target, armed, intervention, gesture;
 const active = new Set();
@@ -168,12 +183,13 @@ const current = () => running.contacts[Math.floor(position)];
 
 export function read() {
   return structuredClone({
+    mode: lab ? "lab" : "flow",
     camera,
     target,
     armed,
     frozen: paused,
     record: intervention,
-    state: current(),
+    state: lab ? current() : flow.reading(running),
     position,
     trial,
   });
@@ -204,7 +220,11 @@ function reset() {
   paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
   find("#instruments").hidden = true;
   controls();
-  play(opening);
+  if (lab) return play(opening);
+  running = structuredClone(opening);
+  position = 0;
+  previous = null;
+  paint();
 }
 
 freeze.onclick = () => {
@@ -219,8 +239,17 @@ punch.onclick = () => {
     armed = true;
     controls();
     canvas.focus({ preventScroll: true });
+  } else if (target && lab) {
+    strikeBelt(current(), target.site, "forward", position % 1);
   } else if (target) {
-    strike(current(), target.site, "forward", position % 1);
+    intervention = {
+      point: target.point,
+      ...flow.strike(running, target.site),
+    };
+    armed = false;
+    previous = null;
+    controls();
+    paint();
   }
 };
 find("#fresh").onclick = reset;
@@ -240,7 +269,7 @@ function rotate(x, y, u, v) {
 }
 
 // Commit selection only on a short single-pointer release.
-window.addEventListener("pointerdown", (e) => {
+globalThis.addEventListener("pointerdown", (e) => {
   active.add(e.pointerId);
   gesture = null;
   if (
@@ -266,8 +295,8 @@ function move(e) {
   g.x = x;
   g.y = y;
 }
-window.addEventListener("pointermove", move);
-window.addEventListener("pointerup", (e) => {
+globalThis.addEventListener("pointermove", move);
+globalThis.addEventListener("pointerup", (e) => {
   active.delete(e.pointerId);
   move(e);
   const g = gesture;
@@ -276,7 +305,7 @@ window.addEventListener("pointerup", (e) => {
     mark(e.clientX, e.clientY);
   }
 });
-window.addEventListener("pointercancel", (e) => {
+globalThis.addEventListener("pointercancel", (e) => {
   active.delete(e.pointerId);
   gesture = null;
 });
@@ -284,7 +313,7 @@ canvas.addEventListener("lostpointercapture", (e) => {
   active.delete(e.pointerId);
   gesture = null;
 });
-window.addEventListener("blur", () => {
+globalThis.addEventListener("blur", () => {
   gesture = null;
   active.clear();
 });
@@ -296,7 +325,7 @@ const arrows = {
   ArrowUp: [0, -1],
   ArrowDown: [0, 1],
 };
-window.addEventListener("keydown", (e) => {
+globalThis.addEventListener("keydown", (e) => {
   if (dialog.open || !glass || e.altKey || e.ctrlKey || e.metaKey) return;
   const b = canvas.getBoundingClientRect();
   const x = b.left + b.width / 2, y = b.top + b.height / 2;
@@ -322,7 +351,7 @@ find("#change").onclick = () => {
   if (trial.close) select(selected === "close" ? "forward" : "close");
   else {
     target = null;
-    strike(opening.contacts[0], 0);
+    strikeBelt(opening.contacts[0], 0);
   }
 };
 find("#control").onclick = () =>
@@ -341,7 +370,7 @@ if (valid("site")) {
   ) {
     target = { site: Number(query.get("site")), point };
   }
-  strike(
+  strikeBelt(
     start,
     Number(query.get("site")),
     ["close", "control"].includes(path) ? path : "forward",

@@ -1,4 +1,5 @@
-// Evaluate in the browser console on the front page or star. Resets the run.
+// Evaluate on the front page, star or ?lab. Resets the run.
+// Compare the flow result with tools/browser.mjs --record '<record JSON>'.
 (async () => {
   const w = document.querySelector("iframe")?.contentWindow || window;
   const find = (selector) => w.document.querySelector(selector);
@@ -80,11 +81,43 @@
   const hit = read();
   check(
     hit.frozen && hit.record.site === target.site &&
-      same(hit.record.point, target.point) &&
-      hit.record.contact.angle === before.state.angle &&
-      hit.record.contact.pulse === before.state.pulse,
-    "Wrong strike contact",
+      same(hit.record.point, target.point),
+    "Wrong strike point or lost freeze",
   );
+  if (hit.mode === "flow") {
+    const { at, exposure, live, control, changed } = hit.state;
+    check(
+      hit.position === before.position &&
+        hit.record.contact.at === before.state.at &&
+        same(hit.record.before.totals, before.state.live.totals) &&
+        same(hit.record.after, hit.state) &&
+        at === before.state.at + exposure,
+      "Mismatched exposures",
+    );
+    for (const { totals, bands, patch } of [live, control]) {
+      check(
+        totals.total === totals.incoming && patch.site === target.site,
+        "Unbalanced or wrong cell",
+      );
+      check(
+        bands.reduce((a, b) => a + b) ===
+          totals.escaped - hit.record.before.totals.escaped,
+        "Exposure differs from boundary transfer",
+      );
+    }
+    check(
+      live.totals.total - control.totals.total === 256 &&
+        control.totals.total === before.state.live.totals.total &&
+        changed > 0 && !hit.trial,
+      "Wrong intervention or missing light response",
+    );
+  } else {
+    check(
+      hit.record.contact.angle === before.state.angle &&
+        hit.record.contact.pulse === before.state.pulse && hit.trial,
+      "Wrong belt contact",
+    );
+  }
   click("punch");
   tap(x, y);
   check(
@@ -103,13 +136,34 @@
       read().frozen && find("#freeze").textContent === "Release",
       "Lab pause changed",
     );
+    click("fresh");
+    if (!read().frozen) click("freeze");
+    click("punch");
+    tap(x, y);
+    click("punch");
+    const { trial } = read();
+    check(
+      trial.forward.site === 0 && trial.forward.outcome === "quake" &&
+        trial.close.outcome === "quiet" && trial.control.total === 16,
+      "Belt replay changed",
+    );
+    click("change");
+    check(
+      find("#reading").textContent.startsWith("Closure"),
+      "Missing closure",
+    );
+    click("control");
+    check(
+      find("#event").textContent.startsWith("Untouched"),
+      "Missing control",
+    );
   } else check(find("#instruments").hidden, "Unexpected instruments");
   click("fresh");
   const fresh = read();
   check(
     !fresh.target && !fresh.record && !fresh.armed &&
       same(fresh.camera, initial.camera) &&
-      fresh.frozen === initial.frozen,
+      fresh.frozen === initial.frozen && same(fresh.state, initial.state),
     "Reset retained intervention",
   );
   return {
