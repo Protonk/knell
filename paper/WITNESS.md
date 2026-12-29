@@ -1,38 +1,36 @@
 # Following a blue departure
 
 Run `deno run tools/witness.mjs` from the checkout. It checks a flat control,
-a live sphere sample, a sealed-vent comparison, and matched punch cases
-without calling the renderer.
+a live sphere sample, a sealed vent and matched strikes without calling
+the renderer.
 
-On `slab(8,4)` prepared with `wind:0, jet:8`, step 5 sends two blue units
-from cell 2. Sealing vent 2 removes that output at step 5; it appears at cell
-3 at step 6. Turning the material axis to 1 removes blue output during the
-12-step check. With `air:false`, 16 blue units escape instead of being split.
-The same preparation stepped in reverse cell order gives the same final
+On `slab(8, 4)` with `wind: 0, jet: 8`, two blue quanta leave cell 2 at
+step 5. Sealing vent 2 removes that departure. Two blue quanta then leave
+cell 3 at step 6. Turning the material axis to 1 removes all blue output
+during the 12-step check. With `air: false`, all 16 blue quanta escape
+at cell 2 at step 5. Reversing the cell traversal gives the same final
 fluid state. All tested steps conserve total inventory.
 
-For the sphere's default 40-cell side, centre comparison site 980 at contact
-128 has a four-contact blue exposure `[30,9,2,2]`, total 43. Sealing outlet
-980 at the same initial stores changes it to `[11,48,2,0]`, total 61. This
-is not extinction: incoming carries from neighboring columns remain possible.
-The four bins are retained departures from the four most recent contacts,
-not four labelled particles. At site 1, the corresponding summed blue value
-falls from 2 to 0 when its outlet is sealed.
+On the sphere with 40 cells along each face edge, the opening exposure
+at cell 980 collects 30, 9, 2 and 2 blue quanta at contacts 125 through
+128. That makes 43. Sealing vent 980 from launch with the same initial
+stores gives 11, 48, 2 and 0. Above the sealed vent all 61 come from
+neighbouring columns. At cell 1 the corresponding sum falls from two
+to zero when its vent is sealed.
 
-A local backward example at site 1: at step 126 crust directions are
-`[2,0,1,0]`, the axis is east, and reserve is 1,048,113. The easy east
-overflow is one unit. At step 127 it vents, debiting 16 reserve units into a
-blue beam at site 1. Before step 128, at 127, the local column contains one ocean, three
-crust and one gas units. The opaque exterior applies
-`scatter(16) = {reflect:2, carry:12, escape:2}`. Two blue units leave at site
-1. This identifies the local debit, beam and split, but not unique ancestry
-through merged transfers. With `air:false`, all 16 escape.
+Follow cell 1 back to contact 126. Its crust holds directional counts
+`[2, 0, 1, 0]`, the easy axis runs east and west, and the reserve holds
+1,048,113 quanta. One excess eastbound grain vents at contact 127,
+drawing 16 quanta from the reserve into a blue beam. The column now
+holds one grain below, three in the crust and one in the gas. At
+contact 128 the gas returns two quanta, carries twelve sideways and
+lets two escape. With transparent gas all sixteen escape.
 
-At contact 128, punching site 4020 and running four contacts breaks that
-bolt and releases its 3072 load; the matched untouched branch keeps its bolt.
-A punch at site 820 leaves its bolt intact, as does its matched control. Each
-punch adds 256 to the ledger. These are finite address-specific witnesses,
-not a necessity result for every punch or continuation.
+Strike cell 4020 after 128 contacts. Within four further contacts its
+bolt breaks and releases 3,072 quanta. The matched untouched branch
+keeps its bolt. At cell 820 both bolts stay intact over the same
+interval. Each strike adds 256 quanta. These checks cover the named
+addresses and comparison depths.
 
 ## Two crossings before departure
 
