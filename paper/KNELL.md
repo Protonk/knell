@@ -55,8 +55,8 @@ gone halfway round.
 
 After **48 slips** and the last send, tooth 0 has passed 1, 2, …, 47
 in order and returned to 0. The packet and catch have returned too.
-The [turn test][turn]
-checks adjacent contacts and sums their signs. Twenty-four excursions
+The [turn test][turn] checks adjacent contacts and sums their signs.
+Twenty-four excursions
 from 0 to 1 and back score zero. The untouched machine restores its
 entire state and can repeat the circuit.
 
@@ -69,11 +69,20 @@ the guide for a bridge. Install a shutter, seal the gate and put one erg
 of heat at 0, none elsewhere. Including the brace and packet, we have
 12 + 3 + 1 = 16 ergs.
 
-A punch adds one erg of heat at the chosen tooth. The [machine][engine]
-records the tooth, socket, *a*, *p* and catch position. Only a sealed
-split with at least two heat units can prime when the packet faces it.
-Punch 0 at the starting contact. Its heat rises to two and priming
-replaces the ordinary receive step.
+In the [live view][star], press Arm and tap the crust. The [camera][light]
+keeps the marked point on the rotating surface. Freeze and drag to
+inspect it from another angle. Release resumes the spin. You can let
+the mark disappear over the limb before pressing Punch.
+
+Punch adds one erg of heat to the selected tooth. The [machine][engine]
+uses the point's sector and records the socket, *a*, *p* and catch
+position at the punch. The precise point stays in the display record.
+Two marks anywhere in the same sector give identical mechanical results
+at the same contact along the same path.
+
+Only a sealed split with at least two heat units can prime when the
+packet faces it. [Punch 0 at the starting contact][punch]. Its heat
+rises to two and priming replaces the ordinary receive step.
 
 **Prime.** The packet hops to 47 before the belt slips. Heat passes
 across the face from 0 to 47, changing (2, 0) to (1, 1). Now the
@@ -222,9 +231,13 @@ deno run tools/turn.mjs --site 0
 
 With Node use `node tools/turn.mjs --site 0`. The turn test compares
 the [browser's circuit][circuit] with a separate headless traversal
-of the same rules on all 48 patches. In the [live view][punch],
-inspect the completed turn, switch to closure and compare the control.
+of the same rules on all 48 sectors at the opening contact.
+The [camera test][orbit] checks how a point maps to a sector.
 The [browser check][web] exercises the controls on a fresh page.
+
+The [star][star] shows the forward path. In the [lab][lab] you can
+inspect a completed turn and compare its untouched control. Try the
+[worked punch][punch] there and switch to closure at the same contact.
 
 The companion studies give the source paths, full revisions and
 changes of assumption. [What came back?][roots] follows Ordinary,
@@ -257,6 +270,7 @@ new particles.
 
 [home]: https://protonk.github.io/knell/
 [star]: https://protonk.github.io/knell/star/
+[lab]: https://protonk.github.io/knell/star/?lab
 [punch]: https://protonk.github.io/knell/star/?site=0
 [close]: https://protonk.github.io/knell/star/?site=0&path=close
 [control]: https://protonk.github.io/knell/star/?site=0&path=control
@@ -276,6 +290,7 @@ new particles.
 [circuit]: https://github.com/Protonk/knell/blob/main/site/star/circuit.mjs
 [checkface]: https://github.com/Protonk/knell/blob/main/tools/face.mjs
 [turn]: https://github.com/Protonk/knell/blob/main/tools/turn.mjs
+[orbit]: https://github.com/Protonk/knell/blob/main/tools/orbit.mjs
 [web]: https://github.com/Protonk/knell/blob/main/tools/web.js
 [search]: https://github.com/Protonk/knell/blob/main/tools/search.mjs
 [check]: https://github.com/Protonk/knell/blob/main/check

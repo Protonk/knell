@@ -2,7 +2,8 @@
 
 Follow the orange split to the right in the [live view](https://protonk.github.io/knell/star/).
 A blue crest crosses it heading left. At the far side, which one will
-you recognise first? Try the [bridge](https://protonk.github.io/knell/star/?site=0)
+you recognise first? In the [lab](https://protonk.github.io/knell/star/?lab)
+try the [bridge](https://protonk.github.io/knell/star/?site=0)
 and then [closure](https://protonk.github.io/knell/star/?site=0&path=close).
 The same incoming light can leave with six red units or none.
 
@@ -10,8 +11,8 @@ The same incoming light can leave with six red units or none.
 
 The [engine](../site/star/engine.mjs) carries tooth zero to the next
 positive socket on a slip. The orange fissure stays on that tooth. Its
-brightness depends on the preload relative to eight. The local heat
-appears as a smaller amber spot south of the belt.
+brightness depends on the preload relative to eight. The packet moves
+through the sockets in the opposite direction.
 
 The disturbance advances to the preceding socket on reception or
 priming. Its three light stocks travel together along this negative
@@ -29,7 +30,7 @@ differ because the red inventory can change while the route stays fixed.
 
 In the middle row the [face rule](FLOW.md) takes five from the brace
 and credits red once. Closure deposits the original red unit as heat
-instead. The two warm points after a bridge are on teeth 0 and 47.
+instead. The two warm sectors after a bridge are teeth 0 and 47.
 At this reception the packet faces tooth 46. In the [turn](TURN.md)
 they next meet at the opposite socket before both return to zero.
 
@@ -43,28 +44,51 @@ A Gaussian profile gives green and blue a sharp crest. The broader
 red skirt uses the square of red stock to set display contrast. Bright
 pixels are a false-colour reading. Summing them would give a wrong bill.
 
-The glass draws the round control. It intersects parallel rays with the
-front hemisphere, then undoes the camera roll and pitch. Subtract the
-presented belt angle from longitude, divide by the angular pitch and
-round to the nearest sector modulo 48. Halfway belongs to the next
-sector. The same projection picks the contact from the displayed image,
-including a tangent ray. A point outside the limb has no address.
+## A point on the crust
+
+Freeze the picture and drag to turn the star. The [camera](../site/star/orbit.mjs)
+keeps this rotation in a unit quaternion. Release resumes the original
+motion from the new view. Turning the picture advances neither the
+packet nor a tooth.
+
+Press Arm and tap a spot. The glass intersects a parallel ray with
+the visible hemisphere of the round control. Undo the viewing rotation,
+then the displayed spin, to get a point in crust coordinates. The
+point follows the same piece of material, even behind the limb.
+A tangent ray counts. A tap outside the limb has no address. Tap
+another spot to change the target before pressing Punch.
+
+Divide the point's longitude by the angular pitch and round to the
+nearest sector modulo 48. Halfway goes to the next sector. At a pole,
+where longitude is undefined, use sector 0. The figure keeps all three
+coordinates of the mark.
+Only the sector enters the mechanical calculation. Latitude cannot
+change a permission.
 
 The [circuit](../site/star/circuit.mjs) computes complete continuations
 without a canvas. The [projector](../site/star/screen.mjs) interpolates
 the two signed travels between successive receiving contacts. An
-intermediate image belongs to its departure contact. A finger landing
-there selects the material patch under the displayed ray and deposits
-one erg at that recorded departure. Releasing later changes nothing.
-The exact replay starts at the recorded contact. The interpolation
-fraction belongs only to the presentation. The viewing rate cannot
-resolve a competition.
+intermediate image belongs to its departure contact. Pressing Punch
+deposits one erg at the selected sector on the contact then displayed.
+That contact can be many slips after the tap. The lab keeps the sector,
+point and punch contact for replay. The interpolation fraction belongs
+only to the presentation. The viewing rate cannot resolve a competition.
+The lab's exact replay link includes the point when you picked one.
+The worked examples specify the sector directly and omit the point.
+
+The ring and dot follow the marked point. After the punch the display
+assigns up to one unit of heat above the sector's preload to a glow
+at that point. It subtracts this unit from the sector's ordinary amber
+spot south of the belt. At the split, priming moves one unit to tooth
+47 and leaves one at 0. The glow goes out and a small
+mark stays at the point of contact. The machine tracks quantities
+of heat in each sector, so individual units have no identity.
 
 Bent sheets of sines and cosines give the surface its ridges. Three
 families of planes cut the sheets. The hot limb, fixed illumination,
 fine cuts and apparent width of the split are drawing choices. None
-adds a neighbour or supplies a light stock. The visitor can read the
-first completed circuit while its display is still in progress.
+adds a neighbour or supplies a light stock. In the lab the visitor can
+inspect the first completed circuit while its display is still in progress.
 
 ## Red Sky
 
@@ -89,9 +113,14 @@ at 13713a47876b8eeec84f505fe189aba436d3afec. The following paths refer to that r
 ## Check the passage
 
 Run `node tools/turn.mjs --site 0` from the checkout. It compares
-the camera's circuit receipts with independent action traces, including
-a preparation that fails to return. To operate the visible controls,
-evaluate [tools/web.js](../tools/web.js) in the browser console on a
-fresh front page or the full view. It resets the view, presses and
-holds at the centre, tries the other replay and the control, then
-checks the moving address and the exact record after replay.
+the browser circuit with independent action traces across all 48
+sectors at the opening contact and checks a preparation that fails to
+return. Run `node tools/orbit.mjs` for the [camera tests](../tools/orbit.mjs).
+These project picked points back to the image, including points on the
+limb. They also check pole and sector ties and a sequence of 10,000 drags.
+With Deno replace `node` by `deno run` in either command.
+
+To exercise the visible controls, evaluate [tools/web.js](../tools/web.js)
+in the browser console on a fresh front page or the full view. It checks
+that dragging preserves the target, that the punch uses the later
+contact and that a second punch needs a reset.

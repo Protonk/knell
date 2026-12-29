@@ -5,10 +5,23 @@
 [Read the paper](https://protonk.github.io/knell/paper/) ·
 [Source on main](https://github.com/Protonk/knell)
 
-Can an incident unit open a way that was closed when it arrived?
-Try the bright split and a neighbouring patch. Give each one erg.
-Watch the light at the returning contact, then open the record and
-try the other continuation if the catch offered one.
+Can one erg open a way that was closed when it arrived?
+Press **Arm**, then tap or click a spot on the star. Tap again to
+move the mark. **Freeze** lets you drag the star to see the far side.
+**Release** resumes the spin from that view. Your mark travels with
+the crust, even out of sight. Only **Punch** spends the erg.
+Reset with the arrow at the upper right to try another spot.
+With reduced motion enabled, the view starts frozen.
+
+With the star focused, Space freezes or releases the view. Turn the
+frozen star with the arrow keys. Press A to arm, Enter to mark the
+centre, P to punch and R to reset.
+
+Open the [lab](https://protonk.github.io/knell/star/?lab) to inspect
+the first return and compare it with the untouched turn. At the bright
+split you can try [the bridge](https://protonk.github.io/knell/star/?site=0)
+and [closure](https://protonk.github.io/knell/star/?site=0&path=close)
+from the same contact.
 
 ## Repeat the first turn
 
@@ -21,8 +34,10 @@ The check calls Lean from a trusted local script and needs no packages.
 ```
 
 For a single replay with its control, use `deno run tools/turn.mjs --site 0`
-or `node tools/turn.mjs --site 0`. Addresses run from 0 to 47. Site 0
-faces the opening camera. The exterior packet and the marked tooth first
+or `node tools/turn.mjs --site 0`. The [camera](paper/LIGHT.md) keeps
+the point you marked in crust coordinates. The machine uses its sector
+(0 to 47) and the contact at the moment of the punch. Site 0 faces
+the opening camera. The exterior packet and the marked tooth first
 meet again at socket 24. The tooth completes its first positive winding
 at 0 after visiting all intervening sockets. Read the directed edges,
 since a reversed excursion can also end at 0.
