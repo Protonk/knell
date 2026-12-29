@@ -1,0 +1,11 @@
+/Knell.md
+.DS_Store
+.lake/
+__pycache__/
+*.py[cod]
+node_modules/
+/dist/
+/coverage/
+/.tmp/
+/.env
+/.env.local
