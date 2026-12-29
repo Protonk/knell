@@ -1,20 +1,7 @@
-// View from an orthographic camera. X points along the advancing belt,
-// Y toward its north pole, Z out from the belt at socket zero.
-const turn = 2 * Math.PI;
-const roll = 0.285;
-const pitch = 0.235;
-const basis = [Math.cos(roll), Math.sin(roll), Math.cos(pitch), Math.sin(pitch)];
-const radius = (w, h) => 0.395 * Math.min(w, h);
+import { axes, home, drag as rotate, pick as select, project as locate } from "./orbit.mjs";
 
-function address(u, v, angle, n) {
-  const d = u * u + v * v;
-  if (d > 1 + 8 * Number.EPSILON) return null;
-  const [c, s, f, g] = basis;
-  const x = c * u + s * v, y = c * v - s * u;
-  const z = f * Math.sqrt(Math.max(0, 1 - d)) - g * y;
-  const k = Math.floor((Math.atan2(x, z) - angle) * n / turn + 0.5);
-  return ((k % n) + n) % n;
-}
+const turn = 2 * Math.PI;
+const radius = (w, h) => 0.395 * Math.min(w, h);
 
 const vertex = `#version 300 es
 void main() {
@@ -24,7 +11,8 @@ void main() {
 const fragment = `#version 300 es
 precision highp float;
 precision highp sampler2D;
-uniform vec4 basis;
+uniform mat3 toWorld;
+uniform vec4 aim;
 uniform vec3 frame, beam;
 uniform vec2 spin;
 uniform sampler2D cells;
@@ -48,17 +36,45 @@ vec3 fissure(vec2 p) {
     + vec3(1.,.86,.51)*tip*band(r*660.))*(1.-smoothstep(.037,.064,abs(x)));
 }
 
+// The viewed mark keeps a constant size in CSS pixels. Its position
+// and visibility are projected from the stored material point.
+float ink(float distance, float radius) {
+  return 1. - smoothstep(radius-.5, radius+.5, distance);
+}
+vec4 expose(vec3 color) {
+  vec2 p=(gl_FragCoord.xy-aim.xy)/aim.z;
+  float d=length(p);
+  if (aim.w<.5 || d>46.) return vec4(color,1.);
+  bool struck=aim.w>1.5;
+  vec3 paper=struck ? vec3(1.,.67,.27) : vec3(1.,.985,.865);
+  vec3 shadow=vec3(.013,.02,.045);
+  float radius=struck ? 6.5 : 11.5;
+  // One newly deposited unit supplies a white core and amber spill.
+  // After transfer only a pin remains to witness the original point.
+  if (aim.w>2.5) {
+    color+=vec3(1.,.18,.014)*1.9*band(d/13.);
+    color+=vec3(1.,.5,.18)*band(p.y/.9)*band(p.x/20.);
+    color+=vec3(1.,.72,.34)*band(p.x/.8)*band(p.y/14.);
+  }
+  float edge=abs(d-radius);
+  color=mix(color,shadow,.82*ink(edge,1.6));
+  color=mix(color,paper,ink(edge,.67));
+  color=mix(color,shadow,ink(d,3.2));
+  color=mix(color,paper,ink(d,1.95));
+  return vec4(color,1.);
+}
+
 void main() {
   vec2 p=(gl_FragCoord.xy-frame.xy)/frame.z;
   float d=length(p), h=d-1.;
-  if(h>.32) {pixel=vec4(0,0,0,1);return;}
+  if(h>.32) {pixel=expose(vec3(0));return;}
   vec2 r=p/max(1.,d);
   float z=sqrt(max(0.,1.-dot(r,r)));
-  vec2 q=vec2(dot(r,basis.xy),dot(r,vec2(-basis.y,basis.x)));
-  float Y=dot(vec2(q.y,z),basis.zw), Z=dot(vec2(z,-q.y),basis.zw);
-  vec3 w=vec3(spin.x*q.x-spin.y*Z,Y,spin.y*q.x+spin.x*Z);
-  float a=atan(q.x,Z);
-  float sector=atan(w.x,w.z)*count/tau;
+  vec3 q=toWorld*vec3(r,z);
+  float Y=q.y;
+  vec3 w=vec3(spin.x*q.x-spin.y*q.z,Y,spin.y*q.x+spin.x*q.z);
+  float a=length(q.xz)<1.e-7 ? 0. : atan(q.x,q.z);
+  float sector=length(w.xz)<1.e-7 ? 0. : atan(w.x,w.z)*count/tau;
   float lane=fract(sector+.5)-.5;
   int slot=int(mod(floor(sector+.5),count));
   vec4 crust=texelFetch(cells,ivec2(slot,0),0);
@@ -69,7 +85,7 @@ void main() {
   float halo=exp(-max(h,0.)*24.);
   vec3 outer=rim*(vec3(.075,.16,.48)*halo+vec3(.24,.56,1.2)*pow(halo,4.)
             +vec3(.92,1.,1.1)*pow(halo,18.));
-  if(h>.004){pixel=vec4(outer,1);return;}
+  if(h>.004){pixel=expose(outer);return;}
 
   vec3 u=w*3.3+vec3(.61,-.8,.3);
   vec3 v=u+.39*fold(u);
@@ -120,7 +136,7 @@ void main() {
   col+=vec3(.33,.94,1.)*beam*stripe;
   float red=beam.r*beam.r;
   col+=vec3(.04,.008,.001)*red*band(delta*2.6)*band(Y*8.)*(.4+.8*pearl);
-  pixel=vec4(mix(col,outer,smoothstep(-.6,.6,h*frame.z)),1);
+  pixel=expose(mix(col,outer,smoothstep(-.6,.6,h*frame.z)));
 }`;
 
 function renderer(gl) {
@@ -141,19 +157,35 @@ function renderer(gl) {
   const loc = (name) => gl.getUniformLocation(program, name);
   const frame = loc("frame"), spin = loc("spin"), pulse = loc("pulse"), count = loc("count");
   const beam = loc("beam");
-  gl.uniform4fv(loc("basis"), basis);
+  const toWorld = loc("toWorld"), aim = loc("aim");
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
   for (const key of [gl.TEXTURE_MAG_FILTER, gl.TEXTURE_MIN_FILTER]) {
     gl.texParameteri(gl.TEXTURE_2D, key, gl.NEAREST);
   }
   let data = new Float32Array(0);
-  return (view, width, height, rad) => {
+  return (view, width, height, rad, scale, camera, target, struck) => {
     const { n, angle, cells } = view;
     if (data.length !== n * 4) data = new Float32Array(n * 4);
+    gl.uniformMatrix3fv(toWorld, false, axes(camera));
+    let heatAtPoint = 0;
+    if (target && struck) {
+      // The flaw has one preloaded unit. Localise only the added
+      // unit while present, leaving any transported heat on its cell.
+      const cell = cells[target.site];
+      heatAtPoint = Math.min(1, Math.max(0, cell.heat - cell.flaw));
+    }
+    const tip = target && locate(target.point, camera, angle);
+    if (tip?.visible) {
+      gl.uniform4f(aim, width / 2 + rad * tip.u, height / 2 + rad * tip.v,
+        scale, struck ? 2 + heatAtPoint : 1);
+    } else {
+      gl.uniform4f(aim, 0, 0, scale, 0);
+    }
     const bands = [0, 0, 0];
     for (let i = 0; i < n; ++i) {
       const c = cells[i];
-      data.set([c.flaw, c.heat, c.strain, 0], i * 4);
+      const heat = i === target?.site ? c.heat - heatAtPoint : c.heat;
+      data.set([c.flaw, heat, c.strain, 0], i * 4);
       for (let j = 0; j < 3; j++) bands[j] += c.light[j];
     }
     gl.uniform3fv(beam, bands);
@@ -172,7 +204,7 @@ export function createGlass(canvas) {
   if (!gl) return null;
   const paint = renderer(gl);
   let presented;
-  function draw(view) {
+  function draw(view, camera = home(), target = null, struck = false) {
     const { width, height } = canvas.getBoundingClientRect();
     if (!width || !height) return;
     const scale = Math.min(devicePixelRatio, 2, Math.sqrt(2200000 / (width * height)));
@@ -180,16 +212,36 @@ export function createGlass(canvas) {
     if (canvas.width !== w) canvas.width = w;
     if (canvas.height !== h) canvas.height = h;
     const r = radius(w, h);
-    paint(view, w, h, r);
-    presented = { w, h, r, angle: view.angle, n: view.n };
+    paint(view, w, h, r, scale, camera, target, struck);
+    presented = { w, h, r, camera, angle: view.angle, n: view.n };
+  }
+  function screen(clientX, clientY) {
+    const { w, h, r } = presented;
+    const box = canvas.getBoundingClientRect();
+    return [
+      ((clientX - box.left) / box.width - .5) * w / r,
+      (.5 - (clientY - box.top) / box.height) * h / r,
+    ];
   }
   function pick(clientX, clientY) {
     if (!presented) return null;
-    const { w, h, r, angle, n } = presented;
-    const box = canvas.getBoundingClientRect();
-    const u = ((clientX - box.left) / box.width - .5) * w / r;
-    const v = (.5 - (clientY - box.top) / box.height) * h / r;
-    return address(u, v, angle, n);
+    const { camera, angle, n } = presented;
+    return select(...screen(clientX, clientY), camera, angle, n);
   }
-  return { draw, pick };
+  function project(point) {
+    if (!presented) return null;
+    const { w, h, r, camera, angle } = presented;
+    const { u, v, visible } = locate(point, camera, angle);
+    const box = canvas.getBoundingClientRect();
+    return {
+      x: box.left + box.width * (.5 + u * r / w),
+      y: box.top + box.height * (.5 - v * r / h),
+      visible,
+    };
+  }
+  function drag(camera, x0, y0, x1, y1) {
+    if (!presented) return camera;
+    return rotate(camera, screen(x0, y0), screen(x1, y1));
+  }
+  return { draw, pick, drag, project };
 }
