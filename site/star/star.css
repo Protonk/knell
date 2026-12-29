@@ -161,7 +161,7 @@ body.frozen canvas {
   touch-action: none;
   cursor: grab;
 }
-body.frozen canvas:active {
+body.frozen:not(.armed) canvas:active {
   cursor: grabbing;
 }
 body.armed canvas {
@@ -230,4 +230,33 @@ body.armed canvas {
     padding: .25em .5em;
     font-size: 12px;
   }
+}
+
+#mark {
+  position: fixed;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  color: white;
+  box-shadow: 0 0 0 2px black, inset 0 0 0 1px black;
+}
+#mark:not(.struck)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px black;
+}
+#mark.struck {
+  width: 20px;
+  height: 20px;
+  color: #ffbd59;
 }

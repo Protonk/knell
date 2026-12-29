@@ -39,7 +39,7 @@ same counts. A bright point alone cannot locate its source.
    the material. A failed read gives no result.
 
 For a separate check, run this in the console of the
-[full view](https://protonk.github.io/knell/star/). It takes an
+[full view](https://protonk.github.io/knell/star/?v=3). It takes an
 independent copy of the latest single departure, clears all its
 bands and sends it to the same camera with no mark. The returned
 count covers the entire frame, including the surrounding black.
@@ -143,20 +143,27 @@ disk of radius 0.395 times the shorter drawing dimension. For a point
 (*u*, *v*) in disk radii, take the near intersection at depth
 √(1 − *u*² − *v*²). Undo the viewing rotation and the displayed
 spin to recover a point in the crust. A tangent counts. A point
-outside has no address. Freeze and drag to turn the view. The unit
-quaternion stores the viewing rotation separately from the material
-state.
+outside has no address. The unit quaternion stores the viewing
+rotation separately from the material state.
 
-Arm and tap a spot. The ring and dot mark that point until Punch.
-You can move the mark before striking. The [projector](../site/star/screen.mjs)
-keeps it with the material, hiding it behind the limb. Only the cell
-index enters the physical experiment. Punch adds one erg at the
-current contact, which may be later than selection. The dot goes
-away and a thin ring remains. Both runs advance four encounters for
-the first comparison. A frozen camera holds its angle. During play
-each 192 encounters correspond to one displayed turn. Interpolation
-changes only the viewing angle. Broken bolts and spent impulses are
-checked from the two runs independently of the image.
+Command holds the spin and Release resumes it. While disarmed, drag
+the held star to turn the view freely. The spinning star ignores
+touches until you arm.
+
+Press Arm and touch the star, still or spinning. A ring and dot
+appear over the chosen point at once. Slide or touch again to aim
+elsewhere. While armed, dragging only aims. The
+[projector](../site/star/screen.mjs) keeps the mark with the material,
+hiding it behind the limb. Only the cell index enters the physical
+experiment.
+
+Punch adds one erg at the current contact, which may be later than
+selection. The ring shrinks and turns amber. Both runs
+advance four encounters for the first comparison, with the viewing
+angle held. During play, 192 encounters correspond to one displayed
+turn. Interpolation changes only the viewing angle. Broken bolts and
+spent impulses are checked from the two runs independently of the
+image.
 
 ## The original belt control
 

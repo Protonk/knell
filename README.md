@@ -1,7 +1,7 @@
 # Knell · NA64* in your pocket
 
 [Visit Knell](https://protonk.github.io/knell/) ·
-[Punch the star](https://protonk.github.io/knell/star/) ·
+[Punch the star](https://protonk.github.io/knell/star/?v=3) ·
 [Read the paper](https://protonk.github.io/knell/paper/) ·
 [Try the optical bench](https://protonk.github.io/knell/paper/bench/)
 
@@ -9,16 +9,23 @@ Can a disturbance open a passage that was closed when it set out?
 The blue light on this star comes from a current flowing through the
 crust. Give one patch an erg and watch what escapes through the gas.
 
-Press **Arm**, then tap or click a spot. Tap again to move the mark.
-**Freeze** lets you drag the star to see the far side. **Release**
-resumes the spin from that view. Your mark travels with the crust,
-even out of sight. Only **Punch** spends the erg. A frozen punch
-shows the first four exchanges and holds the view. Reset with the
-arrow at the upper right. Reduced motion starts the view frozen.
+Press **Command** to hold the spin or **Release** to resume it.
+While disarmed, you can drag the held star to turn it freely. The
+spinning star ignores touches until you arm. With reduced motion,
+the star starts still.
 
-With the star focused, Space freezes or releases the view. Turn the
-frozen star with the arrow keys. Press A to arm, Enter to mark the
-centre, P to punch and R to reset.
+Press **Arm** to aim whether the star is still or spinning. Touch or
+click the star and a ring and dot mark the spot immediately. Slide
+or touch again to move the mark. While armed, dragging only aims.
+The mark follows the crust, even out of sight.
+
+Only **Punch** adds one erg. A smaller amber ring marks the strike.
+If the star is held, you see the first four exchanges and the view
+stays put. Reset with the arrow at the upper right.
+
+With the star focused, Space holds or releases the spin. The arrow
+keys turn a held, disarmed star. Press A to arm, Enter to aim at the
+centre while armed, P to punch and R to reset.
 
 ## Reproduce a strike
 

@@ -107,18 +107,25 @@ surrounding medium. Once packets merge we can count them by band
 but can lose their individual routes.
 
 The [camera][light] samples neighbouring cells, mixes bands and
-compresses bright values. The targeting ring is a separate overlay.
+compresses bright values. The ring and dot are a separate overlay.
 A screen pixel may include light from several cells. Use the cell
 readings on the bench to check the numbers. The reserves are finite.
 An open lane with an empty reserve can still pass grains in the dark.
 
 ## 3. One erg
 
-In the [live view][star], press Arm and tap the crust. Freeze and
-drag to inspect the mark. Release resumes the spin. The mark follows
-the material, even over the limb. Only Punch deposits the erg, at
-the contact then on display. The machine keeps an untouched copy
-of that state and advances it alongside the struck one.
+In the [live view][star], Command holds the spin and Release resumes
+it. While disarmed, you can drag the held star to turn it freely.
+The spinning star ignores touches until you arm.
+
+Press Arm, then touch the crust, still or spinning. A ring and dot
+mark the point at once. Slide or touch again to aim elsewhere.
+While armed, dragging only aims. The mark follows the material,
+even over the limb.
+
+Only Punch deposits the erg, at the contact then on display. A
+smaller amber ring marks the strike. The machine keeps an untouched
+copy of that state and advances it alongside the struck one.
 
 The test for a **quake** is loss of a loaded bolt with release where
 the matched bolt holds. Let *P* count the grains in the crust of one
@@ -186,7 +193,7 @@ At the 192-exchange comparison they have lost two and four bolts.
 
 The viewing angle advances one turn per 192 exchanges. Punch takes
 a fresh exposure of four exchanges **with the angle held**, even
-when frozen. Release resumes from that angle. A full turn after the
+when paused. Release resumes from that angle. A full turn after the
 first response therefore ends 196 exchanges after the strike. The
 table compares at 192 from the strike. Neither count controls the
 material. The viewing turn gives no evidence of rigid rotation of
@@ -466,7 +473,7 @@ new particles.
 [Knell][home] · [Star][star] · [Bench][bench] · [Belt lab][lab] · [Source][repo]
 
 [home]: https://protonk.github.io/knell/
-[star]: https://protonk.github.io/knell/star/
+[star]: https://protonk.github.io/knell/star/?v=3
 [lab]: https://protonk.github.io/knell/star/?lab
 [punch]: https://protonk.github.io/knell/star/?site=0
 [close]: https://protonk.github.io/knell/star/?site=0&path=close

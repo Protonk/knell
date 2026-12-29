@@ -70,29 +70,27 @@ function play(run, from = 0) {
   paint();
 }
 
+const marker = find("#mark");
 function paint() {
   if (!glass) return;
+  function draw(frame) {
+    glass.draw(frame, camera);
+    const projected = target && selected !== "control" &&
+      glass.project(target.point);
+    marker.hidden = !projected?.visible;
+    if (marker.hidden) return;
+    marker.classList.toggle("struck", Boolean(intervention));
+    marker.style.left = projected.x + "px";
+    marker.style.top = projected.y + "px";
+  }
   if (!lab) {
     const { state, light } = running.live;
     const angle = position * 2 * Math.PI / flow.circuitSize;
-    glass.draw(
-      { graph: state.graph, light, angle },
-      camera,
-      target,
-      !!intervention,
-    );
-    return;
+    return draw({ graph: state.graph, light, angle });
   }
   const index = Math.floor(position);
   const here = frames[index];
   const next = frames[index + 1];
-  const draw = (frame) =>
-    glass.draw(
-      frame,
-      camera,
-      selected === "control" ? null : target,
-      Boolean(intervention && selected !== "control"),
-    );
   if (!next) return draw(here);
   // A tween belongs to its departure contact. Interpolate completed travel
   // across the wrap in the signed direction of each course.
@@ -198,7 +196,7 @@ export function read() {
 Object.defineProperty(canvas, "read", { value: read });
 
 function controls() {
-  freeze.textContent = paused ? "Release" : "Freeze";
+  freeze.textContent = paused ? "Release" : "Command";
   punch.textContent = armed ? "Punch" : "Arm";
   punch.disabled = armed && !target;
   punch.hidden = Boolean(intervention);
@@ -228,7 +226,7 @@ function reset() {
 }
 
 freeze.onclick = () => {
-  gesture = null;
+  cancel();
   paused = !paused;
   previous = null;
   controls();
@@ -258,8 +256,9 @@ function mark(x, y) {
   if (!armed || !glass) return;
   const picked = glass.pick(x, y);
   if (!picked) return;
+  const first = !target;
   target = picked;
-  controls();
+  if (first) controls();
   paint();
 }
 
@@ -270,31 +269,27 @@ function rotate(x, y, u, v) {
 
 // WebKit can deliver both pointer and touch streams for one finger.
 // Prefer native touch once it arrives. Only the owning stream can finish.
-function beginGesture(point, time, tolerance) {
-  gesture = {
-    x: point.clientX,
-    y: point.clientY,
-    time,
-    tolerance,
-    moved: false,
-  };
+function beginGesture(point) {
+  if (!armed && !paused) return;
+  gesture = { x: point.clientX, y: point.clientY, prior: target };
+  if (armed) mark(gesture.x, gesture.y);
 }
-
 function move(point) {
-  const g = gesture;
   const x = point.clientX, y = point.clientY;
-  if (!g.moved && Math.hypot(x - g.x, y - g.y) < g.tolerance) return;
-  g.moved = true;
-  if (paused && glass) rotate(g.x, g.y, x, y);
-  g.x = x;
-  g.y = y;
+  if (x === gesture.x && y === gesture.y) return;
+  if (armed) mark(x, y);
+  else if (paused && glass) rotate(gesture.x, gesture.y, x, y);
+  gesture.x = x;
+  gesture.y = y;
 }
-
-function finish(point, time) {
-  move(point);
-  const g = gesture;
+function cancel() {
+  const prior = gesture?.prior;
   gesture = null;
-  if (!g.moved && time - g.time < 550) mark(point.clientX, point.clientY);
+  if (armed && prior !== undefined && target !== prior) {
+    target = prior;
+    controls();
+    paint();
+  }
 }
 
 window.addEventListener("pointerdown", (e) => {
@@ -302,16 +297,19 @@ window.addEventListener("pointerdown", (e) => {
     if (gesture && e.isPrimary && gesture.pointerId === undefined) {
       gesture.pointerId = e.pointerId;
     } else {
-      gesture = null;
+      cancel();
     }
     return;
   }
-  const conflict = gesture && gesture.pointerId !== e.pointerId;
-  gesture = null;
+  if (gesture) {
+    cancel();
+    return;
+  }
   if (
-    conflict || fingers || !glass || e.target !== canvas || !e.isPrimary ||
+    fingers || !glass || e.target !== canvas || !e.isPrimary ||
     e.button !== 0
   ) return;
+  if (!armed && !paused) return;
   if (e.isTrusted && e.pointerType !== "touch") {
     try {
       canvas.setPointerCapture?.(e.pointerId);
@@ -319,7 +317,8 @@ window.addEventListener("pointerdown", (e) => {
       // Window listeners still cover releases within this document.
     }
   }
-  beginGesture(e, e.timeStamp, e.pointerType === "touch" ? 10 : 5);
+  beginGesture(e);
+  if (!gesture) return;
   gesture.pointerId = e.pointerId;
   gesture.mouse = e.pointerType === "mouse";
 });
@@ -332,27 +331,28 @@ window.addEventListener("pointermove", (e) => {
   if (owns(e)) move(e);
 });
 window.addEventListener("pointerup", (e) => {
-  if (owns(e)) finish(e, e.timeStamp);
+  if (!owns(e)) return;
+  move(e);
+  gesture = null;
 });
 function cancelPointer(e) {
-  if (owns(e)) gesture = null;
+  if (owns(e)) cancel();
 }
 window.addEventListener("pointercancel", (e) => {
-  if (gesture?.pointerId === e.pointerId) gesture = null;
+  if (gesture?.pointerId === e.pointerId) cancel();
 });
 canvas.addEventListener("lostpointercapture", cancelPointer);
 
 window.addEventListener("touchstart", (e) => {
-  const prior = gesture;
   fingers = e.touches.length;
-  gesture = null;
-  if (fingers !== 1 || e.target !== canvas || !glass) return;
+  if (fingers !== 1 || e.target !== canvas || !glass || gesture?.mouse) {
+    cancel();
+    return;
+  }
   const finger = e.touches[0];
-  if (prior?.mouse) return;
-  // Capture can end before touchend. Retain the ID for explicit cancellation.
-  beginGesture(finger, e.timeStamp, 10);
-  gesture.touchId = finger.identifier;
-  gesture.pointerId = prior?.pointerId;
+  // Keep the original rollback point when upgrading a pointer.
+  if (!gesture) beginGesture(finger);
+  if (gesture) gesture.touchId = finger.identifier;
 }, { passive: true });
 
 function changed(e) {
@@ -368,15 +368,17 @@ window.addEventListener("touchmove", (e) => {
 window.addEventListener("touchend", (e) => {
   fingers = e.touches.length;
   const finger = changed(e);
-  if (!fingers && finger) finish(finger, e.timeStamp);
-  gesture = null;
+  if (!fingers && finger) {
+    move(finger);
+    gesture = null;
+  } else cancel();
 });
 window.addEventListener("touchcancel", (e) => {
   fingers = e.touches.length;
-  gesture = null;
+  cancel();
 });
 window.addEventListener("blur", () => {
-  gesture = null;
+  cancel();
   fingers = 0;
 });
 canvas.oncontextmenu = (e) => e.preventDefault();
@@ -391,7 +393,7 @@ globalThis.addEventListener("keydown", (e) => {
   if (dialog.open || !glass || e.altKey || e.ctrlKey || e.metaKey) return;
   const b = canvas.getBoundingClientRect();
   const x = b.left + b.width / 2, y = b.top + b.height / 2;
-  if (paused && Object.hasOwn(arrows, e.key)) {
+  if (!armed && paused && Object.hasOwn(arrows, e.key)) {
     const [dx, dy] = arrows[e.key];
     const step = Math.min(b.width, b.height) * .06;
     rotate(x, y, x + step * dx, y + step * dy);
@@ -444,8 +446,9 @@ function surface() {
 }
 canvas.addEventListener("webglcontextlost", (event) => {
   event.preventDefault();
-  gesture = null;
   glass = null;
+  cancel();
+  marker.hidden = true;
   surface();
 });
 canvas.addEventListener("webglcontextrestored", () => {

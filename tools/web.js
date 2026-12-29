@@ -52,80 +52,150 @@
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   click("fresh");
   const initial = read();
-  if (!initial.frozen) click("freeze");
-  const start = read();
+  if (initial.frozen) click("freeze");
+  const releasedStart = read();
+  check(
+    !releasedStart.frozen && find("#freeze").textContent === "Command",
+    "Release label",
+  );
+  const targetBefore = releasedStart.target;
   tap(x, y);
-  check(!read().target && !read().record, "Unarmed tap acted");
-  click("punch");
-  tap(1, 1);
-  pointer("pointerdown");
-  pointer("pointercancel");
-  pointer("pointerup");
-  pointer("pointerdown");
-  pointer("pointerdown", x, y, 2);
-  pointer("pointerup", x, y, 2);
-  pointer("pointerup");
-  check(
-    !read().target && find("#punch").disabled,
-    "Void or cancelled touch selected",
-  );
-  touch("touchstart", [finger(73, x, y)]);
-  touch("touchcancel", [finger(73, x, y)]);
-  check(!read().target && find("#punch").disabled, "touchcancel selected");
-  pointer("pointerdown");
-  touch("touchstart", [finger(73, x, y)]);
-  pointer("pointercancel");
-  touch("touchend", [finger(73, x, y)]);
-  check(!read().target, "Cancelled pointer selected on touchend");
-  touch("touchstart", [finger(74, x, y), finger(75, x + 4, y)]);
-  touch("touchend", [finger(74, x, y), finger(75, x + 4, y)]);
-  check(!read().target && find("#punch").disabled, "multitouch selected");
+  check(same(targetBefore, read().target), "Unarmed released tap selected");
+  const cameraReleased = read().camera;
   pointer("pointerdown", x, y);
-  pointer("pointermove", x + 6, y + 2);
-  pointer("pointerup", x + 6, y + 2);
-  const first = read().target;
+  pointer("pointermove", x + step, y + step);
+  pointer("pointerup", x + step, y + step);
+  check(same(cameraReleased, read().camera), "Unarmed released drag rotated");
+  click("freeze");
+  const heldStart = read();
   check(
-    first && !find("#punch").disabled,
-    "Small finger movement lost the mark",
+    heldStart.frozen && find("#freeze").textContent === "Release",
+    "Command label",
   );
-  // WebKit may deliver both streams. Pointer-up must not commit the pointer
-  // coordinates after touchstart has taken ownership. Touchend commits once.
-  pointer("pointerdown", x - step, y + step);
-  touch("touchstart", [finger(71, x - step, y + step)]);
-  pointer("pointerup", x - step + 1, y + step);
-  pointer("lostpointercapture");
-  check(same(first, read().target), "Pointer end committed a mixed gesture");
-  touch("touchend", [finger(71, x - step + 6, y + step + 2)]);
-  const second = read().target;
-  check(second && !same(first, second), "Touchend did not retarget");
-  touch("touchstart", [finger(74, x, y)]);
-  touch("touchmove", [finger(74, x + step, y)]);
-  touch("touchend", [finger(74, x, y)]);
-  check(same(second, read().target), "Drag selected");
-  pointer("pointerdown");
+  pointer("pointerdown", x, y);
+  pointer("pointermove", x + step, y + step);
   pointer("pointerup", x + step, y + step);
   check(
-    !same(start.camera, read().camera) && same(start.state, read().state),
-    "Drag moved matter or missed rotation",
+    !same(heldStart.camera, read().camera) &&
+      same(heldStart.state, read().state),
+    "Unarmed held drag did not rotate the view alone",
   );
+  const heldCamera = read().camera, heldState = read().state;
+  click("punch");
+  check(
+    read().armed && find("#punch").textContent === "Punch" &&
+      find("#punch").disabled,
+    "Arm should wait for contact",
+  );
+  pointer("pointerdown", x + step, y);
+  let target = read().target;
+  check(
+    target && find("#mark") && !find("#mark").hidden,
+    "Held armed contact did not mark immediately",
+  );
+  const marker = find("#mark").getBoundingClientRect();
+  check(
+    Math.abs(marker.left + marker.width / 2 - (x + step)) < 3 &&
+      Math.abs(marker.top + marker.height / 2 - y) < 3,
+    "Marker missed picked screen point",
+  );
+  pointer("pointermove", x + step + 30, y + 12);
+  const retarget = read().target;
+  check(
+    retarget && !same(target, retarget) && same(heldCamera, read().camera) &&
+      same(heldState, read().state),
+    "Armed slide failed to retarget or changed camera/material",
+  );
+  pointer("pointerup", x + step + 30, y + 12);
+  target = retarget;
+  pointer("pointerdown", 1, 1);
+  pointer("pointerup", 1, 1);
+  check(same(target, read().target), "Void tap lost prior mark");
+  pointer("pointerdown", x, y);
+  const duringCancel = read().target;
+  check(
+    duringCancel && !same(target, duringCancel),
+    "Primary cancel did not start a new mark",
+  );
+  pointer("pointercancel");
+  pointer("pointerup");
+  check(
+    same(target, read().target),
+    "Primary cancellation did not restore prior mark",
+  );
+  pointer("pointerdown", x, y);
+  const duringTwo = read().target;
+  check(
+    duringTwo && !same(target, duringTwo),
+    "Primary pointer did not set two-finger rollback point",
+  );
+  pointer("pointerdown", x + 2, y, 2);
+  pointer("pointerup", x + 2, y, 2);
+  pointer("pointerup", x, y);
+  check(same(target, read().target), "Two fingers did not restore prior mark");
+  pointer("pointerdown", x - step, y + step);
+  const mixedStart = read().target;
+  check(
+    mixedStart && !same(mixedStart, target),
+    "Mixed pointer did not mark on down",
+  );
+  touch("touchstart", [finger(76, x - step, y + step)]);
+  pointer("pointerup", x - step + 2, y + step + 1);
+  pointer("lostpointercapture");
+  check(
+    same(mixedStart, read().target),
+    "Early pointer-up changed mixed target",
+  );
+  touch("touchmove", [finger(76, x - step + 30, y + 12)]);
+  const mixedMoved = read().target;
+  check(
+    mixedMoved && !same(mixedMoved, mixedStart) &&
+      same(heldCamera, read().camera),
+    "Mixed touchmove failed to retarget without rotation",
+  );
+  touch("touchend", [finger(76, x - step + 30, y + 12)]);
+  target = read().target;
+  check(same(target, mixedMoved), "Mixed touchend changed final target");
+  touch("touchstart", [finger(77, x, y)]);
+  const cancelledTarget = read().target;
+  check(
+    cancelledTarget && !same(cancelledTarget, target),
+    "Touch cancel setup failed",
+  );
+  touch("touchcancel", [finger(77, x, y)]);
+  check(same(target, read().target), "Touchcancel did not restore prior mark");
   click("freeze");
+  check(!read().frozen, "Release failed while armed");
   touch("touchstart", [finger(72, x - step, y)]);
+  const spinningTarget = read().target;
+  check(
+    spinningTarget && !same(spinningTarget, target) &&
+      same(heldCamera, read().camera),
+    "Armed spinning contact did not retarget without rotating",
+  );
+  target = spinningTarget;
   touch("touchend", [finger(72, x - step, y)]);
-  const target = read().target;
-  check(target && !same(target, second), "Tap while spinning missed");
-  for (let i = 0; i < 100 && read().position === 0; i++) await wait(50);
+  for (let i = 0; i < 100 && read().position === releasedStart.position; i++) {
+    await wait(50);
+  }
   click("freeze");
   const before = read();
   check(
-    before.frozen && before.position > 0 && same(before.target, target),
-    "Release failed to advance with the same target",
+    before.frozen && before.position > releasedStart.position &&
+      same(before.target, target),
+    "Release did not advance while preserving the target",
   );
+  const markerBeforeStrike = find("#mark").getBoundingClientRect();
   click("punch");
   const hit = read();
+  const markerAfterStrike = find("#mark").getBoundingClientRect();
   check(
     hit.frozen && hit.record.site === target.site &&
-      same(hit.record.point, target.point),
-    "Wrong strike point or lost freeze",
+      same(hit.record.point, target.point) &&
+      find("#mark").classList.contains("struck") &&
+      markerAfterStrike.width < markerBeforeStrike.width &&
+      getComputedStyle(find("#mark")).color === "rgb(255, 189, 89)",
+    "Wrong strike point, marker state or lost freeze",
   );
   if (hit.mode === "flow") {
     const { at, exposure, live, control, changed } = hit.state;
