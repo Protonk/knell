@@ -178,7 +178,7 @@ function strikeBelt(start, site, key = "forward", from = 0) {
 
 const freeze = find("#freeze"), punch = find("#punch");
 let camera, target, armed, intervention, gesture;
-const active = new Set();
+let fingers = 0;
 const current = () => running.contacts[Math.floor(position)];
 
 export function read() {
@@ -208,7 +208,7 @@ function controls() {
 
 function reset() {
   gesture = null;
-  active.clear();
+  fingers = 0;
   camera = home();
   armed = false;
   target =
@@ -234,7 +234,7 @@ freeze.onclick = () => {
   controls();
 };
 punch.onclick = () => {
-  if (intervention || !glass || active.size) return;
+  if (intervention || !glass || gesture || fingers) return;
   if (!armed) {
     armed = true;
     controls();
@@ -268,54 +268,116 @@ function rotate(x, y, u, v) {
   paint();
 }
 
-// Commit selection only on a short single-pointer release.
-globalThis.addEventListener("pointerdown", (e) => {
-  active.add(e.pointerId);
-  gesture = null;
-  if (
-    !glass || e.target !== canvas || active.size !== 1 || !e.isPrimary ||
-    e.button !== 0
-  ) return;
-  if (e.isTrusted) canvas.setPointerCapture(e.pointerId);
+// WebKit can deliver both pointer and touch streams for one finger.
+// Prefer native touch once it arrives. Only the owning stream can finish.
+function beginGesture(point, time, tolerance) {
   gesture = {
-    id: e.pointerId,
-    x: e.clientX,
-    y: e.clientY,
-    start: e.timeStamp,
+    x: point.clientX,
+    y: point.clientY,
+    time,
+    tolerance,
     moved: false,
   };
-});
-function move(e) {
+}
+
+function move(point) {
   const g = gesture;
-  if (!g || g.id !== e.pointerId) return;
-  const x = e.clientX, y = e.clientY;
-  if (!g.moved && Math.hypot(x - g.x, y - g.y) < 5) return;
+  const x = point.clientX, y = point.clientY;
+  if (!g.moved && Math.hypot(x - g.x, y - g.y) < g.tolerance) return;
   g.moved = true;
   if (paused && glass) rotate(g.x, g.y, x, y);
   g.x = x;
   g.y = y;
 }
-globalThis.addEventListener("pointermove", move);
-globalThis.addEventListener("pointerup", (e) => {
-  active.delete(e.pointerId);
-  move(e);
+
+function finish(point, time) {
+  move(point);
   const g = gesture;
   gesture = null;
-  if (g && g.id === e.pointerId && !g.moved && e.timeStamp - g.start < 550) {
-    mark(e.clientX, e.clientY);
+  if (!g.moved && time - g.time < 550) mark(point.clientX, point.clientY);
+}
+
+window.addEventListener("pointerdown", (e) => {
+  if (fingers && (e.pointerType === "touch" || e.pointerType === "pen")) {
+    if (gesture && e.isPrimary && gesture.pointerId === undefined) {
+      gesture.pointerId = e.pointerId;
+    } else {
+      gesture = null;
+    }
+    return;
   }
+  const conflict = gesture && gesture.pointerId !== e.pointerId;
+  gesture = null;
+  if (
+    conflict || fingers || !glass || e.target !== canvas || !e.isPrimary ||
+    e.button !== 0
+  ) return;
+  if (e.isTrusted && e.pointerType !== "touch") {
+    try {
+      canvas.setPointerCapture?.(e.pointerId);
+    } catch {
+      // Window listeners still cover releases within this document.
+    }
+  }
+  beginGesture(e, e.timeStamp, e.pointerType === "touch" ? 10 : 5);
+  gesture.pointerId = e.pointerId;
+  gesture.mouse = e.pointerType === "mouse";
 });
-globalThis.addEventListener("pointercancel", (e) => {
-  active.delete(e.pointerId);
+
+function owns(e) {
+  return gesture && gesture.touchId === undefined &&
+    gesture.pointerId === e.pointerId;
+}
+window.addEventListener("pointermove", (e) => {
+  if (owns(e)) move(e);
+});
+window.addEventListener("pointerup", (e) => {
+  if (owns(e)) finish(e, e.timeStamp);
+});
+function cancelPointer(e) {
+  if (owns(e)) gesture = null;
+}
+window.addEventListener("pointercancel", (e) => {
+  if (gesture?.pointerId === e.pointerId) gesture = null;
+});
+canvas.addEventListener("lostpointercapture", cancelPointer);
+
+window.addEventListener("touchstart", (e) => {
+  const prior = gesture;
+  fingers = e.touches.length;
+  gesture = null;
+  if (fingers !== 1 || e.target !== canvas || !glass) return;
+  const finger = e.touches[0];
+  if (prior?.mouse) return;
+  // Capture can end before touchend. Retain the ID for explicit cancellation.
+  beginGesture(finger, e.timeStamp, 10);
+  gesture.touchId = finger.identifier;
+  gesture.pointerId = prior?.pointerId;
+}, { passive: true });
+
+function changed(e) {
+  if (gesture?.touchId === undefined) return;
+  return Array.from(e.changedTouches).find((t) =>
+    t.identifier === gesture.touchId
+  );
+}
+window.addEventListener("touchmove", (e) => {
+  const finger = changed(e);
+  if (finger) move(finger);
+}, { passive: true });
+window.addEventListener("touchend", (e) => {
+  fingers = e.touches.length;
+  const finger = changed(e);
+  if (!fingers && finger) finish(finger, e.timeStamp);
   gesture = null;
 });
-canvas.addEventListener("lostpointercapture", (e) => {
-  active.delete(e.pointerId);
+window.addEventListener("touchcancel", (e) => {
+  fingers = e.touches.length;
   gesture = null;
 });
-globalThis.addEventListener("blur", () => {
+window.addEventListener("blur", () => {
   gesture = null;
-  active.clear();
+  fingers = 0;
 });
 canvas.oncontextmenu = (e) => e.preventDefault();
 

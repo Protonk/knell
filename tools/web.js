@@ -34,6 +34,21 @@
     pointer("pointerdown", u, v);
     pointer("pointerup", u, v);
   }
+  function touch(type, points) {
+    // Desktop WebKit exposes the listeners without Touch constructors.
+    const event = new w.Event(type, { bubbles: true });
+    const ended = type === "touchend" || type === "touchcancel";
+    Object.assign(event, {
+      touches: ended ? [] : points,
+      changedTouches: points,
+    });
+    canvas.dispatchEvent(event);
+  }
+  const finger = (identifier, clientX, clientY) => ({
+    identifier,
+    clientX,
+    clientY,
+  });
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   click("fresh");
   const initial = read();
@@ -54,15 +69,39 @@
     !read().target && find("#punch").disabled,
     "Void or cancelled touch selected",
   );
-  tap(x - step, y + step);
-  const first = read().target;
-  tap(x + step, y - step);
-  const target = read().target;
-  check(first && target && !same(first, target), "Retarget failed");
+  touch("touchstart", [finger(73, x, y)]);
+  touch("touchcancel", [finger(73, x, y)]);
+  check(!read().target && find("#punch").disabled, "touchcancel selected");
   pointer("pointerdown");
-  pointer("pointermove", x + step, y);
-  pointer("pointerup", x, y);
-  check(same(target, read().target), "Drag selected");
+  touch("touchstart", [finger(73, x, y)]);
+  pointer("pointercancel");
+  touch("touchend", [finger(73, x, y)]);
+  check(!read().target, "Cancelled pointer selected on touchend");
+  touch("touchstart", [finger(74, x, y), finger(75, x + 4, y)]);
+  touch("touchend", [finger(74, x, y), finger(75, x + 4, y)]);
+  check(!read().target && find("#punch").disabled, "multitouch selected");
+  pointer("pointerdown", x, y);
+  pointer("pointermove", x + 6, y + 2);
+  pointer("pointerup", x + 6, y + 2);
+  const first = read().target;
+  check(
+    first && !find("#punch").disabled,
+    "Small finger movement lost the mark",
+  );
+  // WebKit may deliver both streams. Pointer-up must not commit the pointer
+  // coordinates after touchstart has taken ownership. Touchend commits once.
+  pointer("pointerdown", x - step, y + step);
+  touch("touchstart", [finger(71, x - step, y + step)]);
+  pointer("pointerup", x - step + 1, y + step);
+  pointer("lostpointercapture");
+  check(same(first, read().target), "Pointer end committed a mixed gesture");
+  touch("touchend", [finger(71, x - step + 6, y + step + 2)]);
+  const second = read().target;
+  check(second && !same(first, second), "Touchend did not retarget");
+  touch("touchstart", [finger(74, x, y)]);
+  touch("touchmove", [finger(74, x + step, y)]);
+  touch("touchend", [finger(74, x, y)]);
+  check(same(second, read().target), "Drag selected");
   pointer("pointerdown");
   pointer("pointerup", x + step, y + step);
   check(
@@ -70,12 +109,16 @@
     "Drag moved matter or missed rotation",
   );
   click("freeze");
-  await wait(1100);
+  touch("touchstart", [finger(72, x - step, y)]);
+  touch("touchend", [finger(72, x - step, y)]);
+  const target = read().target;
+  check(target && !same(target, second), "Tap while spinning missed");
+  for (let i = 0; i < 100 && read().position === 0; i++) await wait(50);
   click("freeze");
   const before = read();
   check(
-    before.position > 0 && same(before.target, target),
-    "Release lost target",
+    before.frozen && before.position > 0 && same(before.target, target),
+    "Release failed to advance with the same target",
   );
   click("punch");
   const hit = read();

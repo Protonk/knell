@@ -165,6 +165,7 @@ body.frozen canvas:active {
   cursor: grabbing;
 }
 body.armed canvas {
+  touch-action: none;
   cursor: crosshair;
 }
 #fresh,
