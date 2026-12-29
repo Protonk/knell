@@ -1,0 +1,14 @@
+body { padding-block: 1.1rem 2rem; line-height: 1.4; }
+nav { display: flex; justify-content: space-between; font-size: 1rem; }
+h1 { margin-block: .58em; font-size: clamp(1.8rem, 5.4vw, 2.6rem); text-wrap: balance; }
+canvas { display: block; width: 100%; height: min(100vw - 2rem, 25rem, 48svh); background: black; cursor: crosshair; }
+div { display: grid; grid-template-columns: 1fr 1.35fr 1fr 1.25fr; border: 1px solid #a7bacb; border-top: 0; }
+button { background: white; color: var(--link); font: inherit; font-size: clamp(.9rem, 4vw, 1.1rem); cursor: pointer; min-height: 2.9rem; border: 0; padding: .25rem; }
+button + button { border-left: 1px solid #a7bacb; }
+button[aria-pressed=true] { background: var(--link); color: white; }
+button:focus-visible { z-index: 1; }
+section { padding-block: .8em; margin-bottom: .85em; border-bottom: 1px solid #c9ced3; font-variant-numeric: tabular-nums lining-nums; }
+strong { font-weight: 400; color: #103c61; font-size: 1.08em; }
+#detail { margin-top: .2em; font-size: 1rem; }
+hr { margin-top: 1.5em; }
+body > p:last-of-type { font-size: 1rem; }

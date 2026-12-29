@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where does the light come from? · Knell</title>
+  <link rel="stylesheet" href="../paper.css">
+  <link rel="stylesheet" href="bench.css">
+</head>
+<body>
+  <nav><a href="../">Knell · Paper</a> &nbsp; <a href="../../star/">Live star</a></nav>
+  <h1>Where does the light come from?</h1>
+  <main hidden>
+    <canvas tabindex="0" role="button" aria-label="Choose a cell. Use arrow keys to move and Enter to return to the centre."></canvas>
+    <div role="group" aria-label="Exposure">
+      <button id="open">Open</button>
+      <button id="seal">Seal vent</button>
+      <button id="zero">Zero</button>
+      <button id="uniform">Uniform</button>
+    </div>
+    <section aria-live="polite" aria-atomic="true">
+      <strong id="value"></strong>
+      <p id="detail"></p>
+    </section>
+    <p>Tap the globe or use the arrow keys to choose a vent. The ring marks one cell. Its counts measure light escaping above it. Each screen pixel can blend several cells.</p>
+    <p>Seal the vent from launch. Light can still arrive through the gas from a neighbour. Zero and Uniform replace only the camera inputs and hide the ring.</p>
+  </main>
+  <p id="error">This experiment needs JavaScript and WebGL 2.</p>
+  <hr>
+  <p>On a flat crystal, eight grains leave a blue trail. Plug one vent and it shifts one address east. Follow the <a href="https://github.com/Protonk/knell/blob/main/paper/CURRENT.md">eight grains</a> or inspect the <a href="https://github.com/Protonk/knell/blob/main/paper/LIGHT.md">camera</a>.</p>
+  <script type="module" src="bench.mjs"></script>
+</body>
+</html>

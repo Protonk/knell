@@ -1,126 +1,203 @@
-# A piece of crust and a travelling light
+# What reaches the camera?
 
-Follow the orange split to the right in the [live view](https://protonk.github.io/knell/star/).
-A blue crest crosses it heading left. At the far side, which one will
-you recognise first? In the [lab](https://protonk.github.io/knell/star/?lab)
-try the [bridge](https://protonk.github.io/knell/star/?site=0)
-and then [closure](https://protonk.github.io/knell/star/?site=0&path=close).
-The same incoming light can leave with six red units or none.
+Try the [optical bench](https://protonk.github.io/knell/paper/bench/).
+The centre cell, 980, sends out 43 blue quanta in four encounters.
+**Seal vent** there and the count rises to 61. Supply from the sides
+can reach the gas above a sealed vent. Closing this one from launch
+changes the four-encounter total in at least one band at 4,804 of
+the 9,600 cells.
 
-## Three records
+| Cell 980 | 125 | 126 | 127 | 128 | Blue sum |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Open | 30 | 9 | 2 | 2 | 43 |
+| Sealed | 11 | 48 | 2 | 0 | 61 |
 
-The [engine](../site/star/engine.mjs) carries tooth zero to the next
-positive socket on a slip. The orange fissure stays on that tooth. Its
-brightness depends on the preload relative to eight. The packet moves
-through the sockets in the opposite direction.
+At cell 1 the blue sum falls from two to zero when we seal vent 1.
+The [witness](WITNESS.md) follows the debit and escape there. At a
+merger the records keep counts by band. Several histories can give the
+same counts. A bright point alone cannot locate its source.
 
-The disturbance advances to the preceding socket on reception or
-priming. Its three light stocks travel together along this negative
-guide. This is a closed one-dimensional transport law with one occupied
-socket. At a hop the donor empties and the empty receiver gets its whole
-contents in each band. There is no loss to the camera. The travelling
-disturbance and the light have the same route here. Their records
-differ because the red inventory can change while the route stays fixed.
+## How to check the picture
 
-| Receiving contact after the first slip from zero | Tooth zero | Packet | Red, green, blue |
+1. In **Open** tap a different patch. Its reading counts quanta in the
+   column under the dot. **Seal vent** repeats the same preparation
+   through encounter 128 with that column's outward grain passage closed.
+   Compare with **Open** again. The number of cells that changed includes
+   the far side. Arrow keys over the focused globe move the mark.
+   Enter returns it to the centre.
+2. Choose **Zero**. Replace all the incoming camera samples by zero.
+   The ring goes away. The [bench](../site/paper/bench/bench.mjs)
+   reads the WebGL drawing buffer with `readPixels`. A lit pixel has
+   at least one positive RGB byte. Expect zero lit.
+3. Choose **Uniform**. Put 12 in each band at every address. The whole
+   disk should light up with one colour. The counter also reports how
+   many RGB triples match the first disk pixel byte for byte.
+4. Resize or turn the phone and repeat. Only pixel centres strictly
+   inside the disk count. The denominator can change. At 716 × 716
+   drawing pixels in WebKit we saw 0 of 251,264 lit with Zero and
+   251,264 identical lit triples with Uniform. Neither test changes
+   the material. A failed read gives no result.
+
+For a separate check, run this in the console of the
+[full view](https://protonk.github.io/knell/star/). It takes an
+independent copy of the latest single departure, clears all its
+bands and sends it to the same camera with no mark. The returned
+count covers the entire frame, including the surrounding black.
+
+```js
+(async () => {
+  const { begin } = await import("./exposure.mjs");
+  const { createGlass } = await import("./glass.mjs");
+  const { state } = begin().live;
+  const c = document.createElement("canvas");
+  c.style.cssText = "position:fixed;width:640px;height:360px;opacity:0";
+  document.body.append(c);
+  try {
+    const camera = createGlass(c);
+    const light = state.light.slice().fill(0);
+    camera.draw({ graph: state.graph, light, angle: 0 });
+    const gl = c.getContext("webgl2");
+    const b = new Uint8Array(4*c.width*c.height);
+    gl.readPixels(0, 0, c.width, c.height, gl.RGBA, gl.UNSIGNED_BYTE, b);
+    if (gl.isContextLost() || gl.getError() || !b.length) throw Error("Read failed");
+    let lit = 0;
+    for (let i = 0; i < b.length; i += 4) if (b[i] || b[i+1] || b[i+2]) lit++;
+    return { lit, pixels: b.length/4 };
+  } finally {
+    c.remove();
+  }
+})()
+```
+
+At 1,280 × 720 the cleared array gave zero lit pixels. The
+[opening image](../site/knell.png) comes directly from the reset
+WebKit canvas at that size. Its four departures together supplied
+0 red, 3,077 green and 221,758 blue quanta around the whole sphere.
+The visible disk had 250,609 lit pixels out of 254,116.
+
+## From columns to colour
+
+The [current](CURRENT.md) vents grains from the crystal into the gas.
+Heat and elastic release supply red. Axial overflow supplies blue and
+transverse passage supplies green. At a column of gas, light can
+return to the material, move on to another column or escape. Only
+that last share enters the [exposure](../site/star/exposure.mjs).
+The camera reads a copy of the outward tally. It takes no second
+debit. Each address keeps the sum of its four most recent departing
+triples, through the latest completed encounter. The opening follows
+128 exchanges in the dark.
+
+The [shell](../site/star/shell.mjs) uses six 40 × 40 charts. Number
+cells east first from the southwest corner of each face. Face order
+and local axes follow this table.
+
+| Outward | East | North |
+| --- | --- | --- |
+| +Z | +X | +Y |
+| +X | −Z | +Y |
+| −Z | −X | +Y |
+| −X | +Z | +Y |
+| +Y | +X | −Z |
+| −Y | +X | +Z |
+
+Project the squares radially onto the unit sphere. For a point, take
+the face of greatest absolute component, breaking ties in Z, X, Y
+order. Divide the two signed local coordinates by that magnitude.
+Each now lies in [−1, 1]. Split each interval into 40 equal bins,
+giving internal boundaries to the higher bin. For face number *f*
+and bin indices *x*, *y*, the address is 1600*f* + 40*y* + *x*.
+
+Every cell has four lateral neighbours. Carry a heading through an
+edge by continuing opposite its return port in the next chart. The
+local east direction can change abruptly. Eight points join three
+cells each. All other junctions join four. Guides and flow can show
+the resulting lattice structure. Cells have different solid angles
+and the display treats a count per column as its sample value.
+
+[Glass](../site/star/glass.mjs) converts the sums to single precision
+for display. It reads the four surrounding samples, interpolating
+linearly first east then north in chart coordinates. A sample beyond
+a side uses the actual adjacent cell. At a corner the missing diagonal
+sample uses the mean of the three incident cells. Exactly on a shared
+edge both charts average the same opposing pairs. At the vertex all
+three give the same mean. The weights sum to one and stay nonnegative.
+
+For an interpolated triple (*r*, *g*, *b*) form three responses.
+
+| Display channel | Response *x* |
+| --- | --- |
+| Red | 1.6*r* + 0.02*g* + 0.125*b* |
+| Green | 0.28*r* + 1.6*g* + 0.6*b* |
+| Blue | 0.05*r* + 0.38*g* + 1.6*b* |
+
+Output *x* / (24 + *x*) in each channel. This fixed false colour
+and compression make small departures visible beside bright ones.
+The camera assigns no extra light by position, orientation, distance
+from the limb or state of the bolt. A dark exposure stays dark.
+Adding up display bytes cannot recover the escaping energy.
+
+## How the mark moves
+
+The [camera](../site/star/orbit.mjs) sends parallel rays through a
+disk of radius 0.395 times the shorter drawing dimension. For a point
+(*u*, *v*) in disk radii, take the near intersection at depth
+√(1 − *u*² − *v*²). Undo the viewing rotation and the displayed
+spin to recover a point in the crust. A tangent counts. A point
+outside has no address. Freeze and drag to turn the view. The unit
+quaternion stores the viewing rotation separately from the material
+state.
+
+Arm and tap a spot. The ring and dot mark that point until Punch.
+You can move the mark before striking. The [projector](../site/star/screen.mjs)
+keeps it with the material, hiding it behind the limb. Only the cell
+index enters the physical experiment. Punch adds one erg at the
+current contact, which may be later than selection. The dot goes
+away and a thin ring remains. Both runs advance four encounters for
+the first comparison. A frozen camera holds its angle. During play
+each 192 encounters correspond to one displayed turn. Interpolation
+changes only the viewing angle. Broken bolts and spent impulses are
+checked from the two runs independently of the image.
+
+## The original belt control
+
+The [lab](https://protonk.github.io/knell/star/?lab) still runs the
+[48-tooth engine](../site/star/engine.mjs). It directly displays
+its stocks by sector. A single packet carries all three bands at the
+socket facing one tooth. Add each tooth's heat to its red reading
+and a quarter of the brace stock to blue on the split.
+Apply *x* / (1 + *x*) to each resulting channel. This diagnostic can
+show heat and load even in the absence of light.
+
+| First reception after one slip from zero | Tooth zero | Packet | Red, green, blue |
 | --- | ---: | ---: | --- |
 | Untouched | 1 | 47 | 1, 1, 1 |
-| Bridge | 1 | 47 | 6, 1, 1 |
-| Closure | 1 | 47 | 0, 1, 1 |
+| [Bridge](https://protonk.github.io/knell/star/?site=0) | 1 | 47 | 6, 1, 1 |
+| [Closure](https://protonk.github.io/knell/star/?site=0&path=close) | 1 | 47 | 0, 1, 1 |
 
-In the middle row the [face rule](FLOW.md) takes five from the brace
-and credits red once. Closure deposits the original red unit as heat
-instead. The two warm sectors after a bridge are teeth 0 and 47.
-At this reception the packet faces tooth 46. In the [turn](TURN.md)
-they next meet at the opposite socket before both return to zero.
+The [face rule](FLOW.md) takes five from the brace in the middle row.
+Closure deposits the original red as heat. Both place the packet
+opposite tooth 46. During a displayed slip the readings belong to
+the departure contact. For a picked point round longitude to the
+nearest sector, halfway to the next, and use sector zero at either
+pole. Latitude has no effect in this lab. A replay keeps the full
+point when supplied. The [turn study](TURN.md) follows both paths.
 
-## What the camera receives
-
-The engine's view puts the light on the material cell facing the packet.
-[Glass](../site/star/glass.mjs) sums those samples by band and projects
-them around the supplied packet longitude. This works only because
-one socket carries all three bands. Two packets would need two addresses.
-A Gaussian profile gives green and blue a sharp crest. The broader
-red skirt uses the square of red stock to set display contrast. Bright
-pixels are a false-colour reading. Summing them would give a wrong bill.
-
-## A point on the crust
-
-Freeze the picture and drag to turn the star. The [camera](../site/star/orbit.mjs)
-keeps this rotation in a unit quaternion. Release resumes the original
-motion from the new view. Turning the picture advances neither the
-packet nor a tooth.
-
-Press Arm and tap a spot. The glass intersects a parallel ray with
-the visible hemisphere of the round control. Undo the viewing rotation,
-then the displayed spin, to get a point in crust coordinates. The
-point follows the same piece of material, even behind the limb.
-A tangent ray counts. A tap outside the limb has no address. Tap
-another spot to change the target before pressing Punch.
-
-Divide the point's longitude by the angular pitch and round to the
-nearest sector modulo 48. Halfway goes to the next sector. At a pole,
-where longitude is undefined, use sector 0. The figure keeps all three
-coordinates of the mark.
-Only the sector enters the mechanical calculation. Latitude cannot
-change a permission.
-
-The [circuit](../site/star/circuit.mjs) computes complete continuations
-without a canvas. The [projector](../site/star/screen.mjs) interpolates
-the two signed travels between successive receiving contacts. An
-intermediate image belongs to its departure contact. Pressing Punch
-deposits one erg at the selected sector on the contact then displayed.
-That contact can be many slips after the tap. The lab keeps the sector,
-point and punch contact for replay. The interpolation fraction belongs
-only to the presentation. The viewing rate cannot resolve a competition.
-The lab's exact replay link includes the point when you picked one.
-The worked examples specify the sector directly and omit the point.
-
-The ring and dot follow the marked point. After the punch the display
-assigns up to one unit of heat above the sector's preload to a glow
-at that point. It subtracts this unit from the sector's ordinary amber
-spot south of the belt. At the split, priming moves one unit to tooth
-47 and leaves one at 0. The glow goes out and a small
-mark stays at the point of contact. The machine tracks quantities
-of heat in each sector, so individual units have no identity.
-
-Bent sheets of sines and cosines give the surface its ridges. Three
-families of planes cut the sheets. The hot limb, fixed illumination,
-fine cuts and apparent width of the split are drawing choices. None
-adds a neighbour or supplies a light stock. In the lab the visitor can
-inspect the first completed circuit while its display is still in progress.
-
-## Red Sky
+## Red Sky and checks
 
 We used [Red Sky](https://github.com/Protonk/redsky/tree/13713a47876b8eeec84f505fe189aba436d3afec)
-at 13713a47876b8eeec84f505fe189aba436d3afec. The following paths refer to that revision.
+at 13713a47876b8eeec84f505fe189aba436d3afec. Its `site/light-field.js`
+keeps energy by cell, heading and band and `site/refraction.js` splits
+directional bins. Here the gas sets the direction after bands merge.
+Its `site/following.js` and `site/bearing.js` use exposure differences
+and gradients to guide attention. In Knell the visitor picks a point.
+The camera history only integrates the escaping counts. As in Red
+Sky's `experiments/boundaries.mjs`, the direction of dependencies
+matters. Both Knell machines run without a renderer.
 
-* `site/light-field.js` stores integrated energy by cell, heading and
-  band. Axial transport divides it among two neighbours and a retained
-  fraction. Knell grants a whole transfer along one permitted link per
-  encounter and drops the transverse and retained fractions.
-* `site/refraction.js` divides an incoming angular interval between
-  reflected and transmitted bins. Knell has one directed guide, no
-  refracting boundary and no claim to reproduce that split.
-* `site/following.js` uses changes across exposures to guide attention.
-  `site/bearing.js` gathers local gradient products to orient a stroke.
-  Here the visitor does the following. The crystal's directions come
-  from material coordinates. No exposure memory directs a stroke.
-* `experiments/boundaries.mjs` checks which modules may read others.
-  Here the machine imports the face rule alone. The projector reads
-  the machine and the glass. The engine has no drawing dependency.
-
-## Check the passage
-
-Run `node tools/turn.mjs --site 0` from the checkout. It compares
-the browser circuit with independent action traces across all 48
-sectors at the opening contact and checks a preparation that fails to
-return. Run `node tools/orbit.mjs` for the [camera tests](../tools/orbit.mjs).
-These project picked points back to the image, including points on the
-limb. They also check pole and sector ties and a sequence of 10,000 drags.
-With Deno replace `node` by `deno run` in either command.
-
-To exercise the visible controls, evaluate [tools/web.js](../tools/web.js)
-in the browser console on a fresh front page or the full view. It checks
-that dragging preserves the target, that the punch uses the later
-contact and that a second punch needs a reset.
+Run `deno run tools/shell.mjs` for reciprocal ports, junction counts,
+projected cell centres and camera samples, including edge and corner
+values. Run `deno run tools/orbit.mjs` for pole and sector ties, limb
+picks and 10,000 drags. Run `deno run tools/witness.mjs` to check
+the transfers without a camera. With Node, replace `deno run` by
+`node`. Evaluate [tools/web.js](../tools/web.js) in the full view
+to test the controls and obtain a strike record for headless replay.
