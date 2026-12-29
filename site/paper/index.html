@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Knell · What can one erg open?</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="paper.css" />
+</head>
+<body>
+<h1 id="knell">Knell</h1>
+<p><em>What can one erg open?</em></p>
+<p>Give <a href="https://protonk.github.io/knell/star/?site=0">the split in the crust</a> one erg. A red glow travels away carrying <strong>five more ergs</strong> than it brought. Try <a href="https://protonk.github.io/knell/star/?site=0&amp;path=close">closure</a> at the very same contact. This time the red light disappears into the crust.</p>
+<p>Can a disturbance open a passage that was closed when it set out? Can it make that passage necessary? In this arithmetic experiment a single hop opens the way. Both endings above survive even when we specify every integer in the preparation. To force the first ending we can change what the arriving light carries. Whether a second disturbance inside the running star can do that job remains open.</p>
+<h2 id="1-what-counts-as-a-quake">1. What counts as a quake?</h2>
+<p>Number 48 teeth around a rigid belt from 0 to 47. Give the surrounding medium a separate ring of 48 sockets. Between the courses place a brace at tooth 0, the split. It stores 12 ergs. Each of its two jaws needs four to hold. We supply both before assigning any excess.</p>
+<p>A <strong>quake</strong> is a release that leaves fewer than eight ergs in the brace, so it loses this double grip. For a <strong>quiet return</strong> the grip must hold, any punch at the split must be resolved by closure, and tooth 0 must come back after one positive winding. A circuit with the struck split still waiting is unresolved. A jam can prevent a circuit altogether.</p>
+<p>These are rules for a small machine. Its rigidity, lossless slip, jaw threshold and energy stores are postulates. One integer unit counts as one erg. We make no prediction about the crust of a neutron star.</p>
+<h2 id="2-a-turn-without-a-clock">2. A turn without a clock</h2>
+<p>Start tooth 0 and a light packet at socket 0, ready to receive. The packet has one erg in each of red, green and blue. Green and blue must both be present for motion. The catch has three positions.</p>
+<ol type="1">
+<li><strong>Receive.</strong> The packet hops one socket in the negative direction. The receiving socket now permits a slip.</li>
+<li><strong>Slip.</strong> The belt advances one tooth in the positive direction. This sets the catch to send.</li>
+<li><strong>Send.</strong> The catch rearms reception.</li>
+</ol>
+<p>This ordinary cycle has one successor at each step. A prepared tang gives the belt its direction. The packet moves through the exterior sockets in the opposite direction. The catch carries the phase between encounters. Remove blue and even the first hop fails.</p>
+<p>Write <em>a</em> for the socket facing tooth 0 and <em>p</em> for the packet socket. At reception the packet faces tooth <em>p</em> − <em>a</em> modulo 48. After <em>k</em> ordinary cycles, <em>a</em> = <em>k</em> and <em>p</em> = −<em>k</em> modulo 48. Their first reunion after departure is at 24. Tooth 0 has then only gone halfway round.</p>
+<p>After <strong>48 slips</strong> and the last send, tooth 0 has passed 1, 2, …, 47 in order and returned to 0. The packet and catch have returned too. The <a href="https://github.com/Protonk/knell/blob/main/tools/turn.mjs">turn test</a> checks adjacent contacts and sums their signs. Twenty-four excursions from 0 to 1 and back score zero. The untouched machine restores its entire state and can repeat the circuit.</p>
+<h2 id="3-the-first-hop-changes-the-next-move">3. The first hop changes the next move</h2>
+<p>Join each pair of successive teeth to both poles to make a triangulated sphere. Across the two northern faces incident on the edge from the pole to 0, replace that edge by the diagonal from 47 to 1. This bond supplies the guide for a bridge. Install a shutter, seal the gate and put one erg of heat at 0, none elsewhere. Including the brace and packet, we have 12 + 3 + 1 = 16 ergs.</p>
+<p>A punch adds one erg of heat at the chosen tooth. The <a href="https://github.com/Protonk/knell/blob/main/site/star/engine.mjs">machine</a> records the tooth, socket, <em>a</em>, <em>p</em> and catch position. Only a sealed split with at least two heat units can prime when the packet faces it. Punch 0 at the starting contact. Its heat rises to two and priming replaces the ordinary receive step.</p>
+<p><strong>Prime.</strong> The packet hops to 47 before the belt slips. Heat passes across the face from 0 to 47, changing (2, 0) to (1, 1). Now the receiving tooth is warm and the catch is primed. Neither of its two responses was legal before the hop.</p>
+<p><strong>Bridge, then release.</strong> The guide and the received heat permit the bridge. This consumes the primed catch and opens a face from the brace to the packet's red band. Release is now the only move. It changes (brace, red) from (12, 1) to (7, 6). The gate is spent.</p>
+<p><strong>Close.</strong> The shutter can instead consume the same primed catch. It absorbs the packet's red unit as heat at 47 and locks the gate. The brace keeps all twelve ergs.</p>
+<p>Either exit permits slip. Compare at one winding, with the packet back at 0 and the catch again ready to receive. The light column lists red, green and blue in order.</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th style="text-align: right;">Brace</th>
+<th style="text-align: right;">Heat</th>
+<th style="text-align: right;">Light</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://protonk.github.io/knell/star/?site=0&amp;path=control">Untouched</a></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1, 1, 1</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td><a href="https://protonk.github.io/knell/star/?site=1">Punch 1</a></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1, 1, 1</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr>
+<td><a href="https://protonk.github.io/knell/star/?site=0&amp;path=close">Punch 0, close</a></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0, 1, 1</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr>
+<td><a href="https://protonk.github.io/knell/star/?site=0">Punch 0, bridge</a></td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6, 1, 1</td>
+<td style="text-align: right;">17</td>
+</tr>
+</tbody>
+</table>
+<p>The punch is the only boundary input. Nothing escapes the two courses. At 1 the added erg stays at 1. At 0 the hop shares the heat equally. Closure adds a second unit at 47. The five extra units of red in the bridge run come entirely from the brace. The <a href="https://github.com/Protonk/knell/blob/main/site/star/glass.mjs">display</a> weights the broad red glow by the square of this stock. Brightness adds nothing to the account.</p>
+<h2 id="4-why-five">4. Why five?</h2>
+<p>For ordered natural stocks <em>a</em> ≥ <em>b</em> on a permitted face, let <em>d</em> = <em>a</em> − <em>b</em>. The <a href="https://github.com/Protonk/knell/blob/main/paper/FLOW.md">face calculation</a> starts with the mass flux in A Pulso. With equal capacities and zero advection the current is <em>cd</em>/2. For positive contrast we postulate a dimensionless speed <em>c</em> = <em>d</em> and an aperture 1/<em>d</em> for that encounter. The resulting allowance is <em>d</em>/2. Take the largest whole transfer it permits, zero at equality.</p>
+<blockquote>
+<p><em>q</em> = ⌊(<em>a</em> − <em>b</em>) / 2⌋</p>
+<p>(<em>a</em>, <em>b</em>) → (<em>a</em> − <em>q</em>, <em>b</em> + <em>q</em>)</p>
+</blockquote>
+<p>For (12, 1) the gap is eleven. Five pass and one remains as the difference between seven and six. The odd unit is already counted. Passing nothing would also conserve thirteen. The assumed flux and rounding select five.</p>
+<p><a href="https://github.com/Protonk/knell/blob/main/Knell/Face.lean">Lean</a> proves for every ordered natural pair that the debit is affordable, the sum is unchanged and the final gap is the original gap modulo two. The <a href="https://github.com/Protonk/knell/blob/main/tools/face.mjs">comparison</a> checks the <a href="https://github.com/Protonk/knell/blob/main/site/star/face.mjs">live operation</a> against Lean on all 2,145 ordered pairs through 64, including both exchanges above. The contact law, gate permissions, winding and JavaScript execution lie outside the proof.</p>
+<h2 id="5-four-witnesses-and-a-refusal">5. Four witnesses and a refusal</h2>
+<p>Leave the loaded brace and geometry in place. Load one erg of heat from feeder H and the three bands from feeder L. These two operations have disjoint stores and can run in either order. The <a href="https://github.com/Protonk/knell/blob/main/tools/turn.mjs">preparation test</a> compares every field, including the exhausted feeders. The resulting states agree exactly. Give each the same punch at 0.</p>
+<table>
+<thead>
+<tr>
+<th>Loading order</th>
+<th>Quake</th>
+<th>Quiet return</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H then L</td>
+<td>Prime, bridge, release</td>
+<td>Prime, close</td>
+</tr>
+<tr>
+<td>L then H</td>
+<td>Prime, bridge, release</td>
+<td>Prime, close</td>
+</tr>
+</tbody>
+</table>
+<p>Each cell continues with slip and send, then 47 ordinary cycles. The two responses compete for one catch. After either, the gate cannot prime again. This exhausts the alternatives through the first turn. The <a href="https://github.com/Protonk/knell/blob/main/site/star/circuit.mjs">replay</a> names one path and keeps the other available. For any of the other 47 teeth, the split never reaches two and only quiet return survives. The untouched course cannot quake in this preparation, so a quiet punch supplies no evidence of prevention.</p>
+<p>Restore the original polar edge at the same cost. Priming still works, but only closure survives. Remove the shutter alone with the guide in place and only the bridge survives. Remove both and the <a href="https://github.com/Protonk/knell/blob/main/tools/search.mjs">search</a> finds no legal move at the primed catch. That is a jam.</p>
+<p>Move the split alone to 1 and punch there. Reception visits only even teeth since <em>p</em> − <em>a</em> = −2<em>k</em>. A full turn completes with the punch unresolved. Moving the packet with the split restores both endings.</p>
+<h3 id="which-triangles-matter">Which triangles matter?</h3>
+<p>The distinction between a <a href="https://geodesy.noaa.gov/GEOID/geoid_def.html">reference ellipsoid and a geoid</a> suggests keeping a round control. Here we use only neighbour counts. Each triangulation has 50 vertices, 144 edges and 96 faces. Summing six minus degree gives 6 × 50 − 2 × 144 = 12 in both cases. In a separate profile test, give each belt vertex height four minus its degree. All heights start at zero. The flip raises 0 by one and lowers 47 and 1 by one each. Such a dent leaves the <a href="https://mathworld.wolfram.com/HairyBallTheorem.html">hairy ball obstruction</a> to a continuous nonvanishing tangent field intact. Our direction lives on a discrete belt. The display keeps a round surface. Changing the drawing triangles alone grants no permission.</p>
+<h3 id="how-much-work">How much work?</h3>
+<p>Count one permitted operation as one step. The two feeder operations cost two steps with a longest prerequisite chain of one. The brace, geometry, catch and directions are given in advance. We have no cost model for building them. Count the punch separately as one deposit.</p>
+<p>The untouched turn costs 48 × 3 = 144 operations. Closure replaces one receive by two moves, giving 145. The bridge replaces it by three, giving 146. A single catch serializes each path, so the longest chain equals the work along that path. The shutterless cascade also costs 146 and releases five ergs with <strong>no choice at all</strong>. Enumerating alternatives is work done by the tools.</p>
+<h3 id="what-must-cross-the-contact">What must cross the contact?</h3>
+<p>Prepare equal-cost packets (1, 1, 1) and (0, 2, 1). Run one ordinary cycle and strike 0 at the next reception. The <a href="https://protonk.github.io/knell/star/?site=0&amp;at=1">live replay</a> shows the first packet. The <a href="https://github.com/Protonk/knell/blob/main/tools/turn.mjs">turn test</a> tries both. The packet is at 47 and the marked tooth at 1. After 23 more cycles they meet at 24. Priming carries the packet to socket 23 over tooth 47.</p>
+<p>On the crust side of the contact everything agrees. The packet total also agrees. With red present, closure is possible. Without red, only the bridge is legal and release shares (12, 0) as (6, 6). Any rule that must recover the <strong>set of legal responses</strong> from this contact needs at least two distinguishable reports from the packet. A single bit saying whether red is present suffices for this pair.</p>
+<p>That bit travelled from the preparation. The harder experiment is to generate a closing event elsewhere during the run and show which distinction must reach this contact before closure. The present machine has no such second event.</p>
+<h2 id="6-repeat-the-experiment">6. Repeat the experiment</h2>
+<p>In a <a href="https://github.com/Protonk/knell">checkout</a> with Lean 4.33.1 and Deno 2 or Node 22+, run <a href="https://github.com/Protonk/knell/blob/main/check">the checks</a> from the root. The second command prints the worked contact and both endings.</p>
+<pre><code>./check
+deno run tools/turn.mjs --site 0</code></pre>
+<p>With Node use <code>node tools/turn.mjs --site 0</code>. The turn test compares the <a href="https://github.com/Protonk/knell/blob/main/site/star/circuit.mjs">browser's circuit</a> with a separate headless traversal of the same rules on all 48 patches. In the <a href="https://protonk.github.io/knell/star/?site=0">live view</a>, inspect the completed turn, switch to closure and compare the control. The <a href="https://github.com/Protonk/knell/blob/main/tools/web.js">browser check</a> exercises the controls on a fresh page.</p>
+<p>The companion studies give the source paths, full revisions and changes of assumption. <a href="https://github.com/Protonk/knell/blob/main/paper/ROOTS.md">What came back?</a> follows Ordinary, Swirl and Widdershins. <a href="https://github.com/Protonk/knell/blob/main/paper/FLOW.md">What crosses one face?</a> follows A Pulso. <a href="https://github.com/Protonk/knell/blob/main/paper/LIGHT.md">A piece of crust and a travelling light</a> follows Red Sky. <a href="https://github.com/Protonk/knell/blob/main/paper/TURN.md">One course, two ways home</a> gives the geometry, retracing and packet controls.</p>
+<p>Regenerate this <a href="https://protonk.github.io/knell/paper/">reading copy</a> from the <a href="https://github.com/Protonk/knell/blob/main/paper/KNELL.md">manuscript</a> with Pandoc 3.12.1.</p>
+<pre><code>pandoc -s -f gfm -M lang=en \
+  -M pagetitle=&#39;Knell · What can one erg open?&#39; \
+  --css paper.css --wrap=none \
+  paper/KNELL.md -o site/paper/index.html</code></pre>
+<hr />
+<p><strong>NA64*.</strong> The name borrows a number from <a href="https://en.wikipedia.org/wiki/NA63_experiment">NA63</a> and adds one. In the <a href="https://cds.cern.ch/record/2847545/files/Publication.pdf">CERN measurement</a> a 200 GeV electron beam met an aligned germanium crystal. The <a href="https://link.aps.org/pdf/10.1103/PhysRevLett.130.071601">beam</a> supplied the relativistic boost. <a href="https://home.cern/science/experiments/na63/">The experiment</a> suggested a question about what alignment can make accessible at fixed incident energy. Here the gain comes from a prepared brace. <a href="https://home.cern/science/experiments/na64/">CERN's NA64</a> searches for new particles.</p>
+<p><a href="https://protonk.github.io/knell/">Knell</a> · <a href="https://protonk.github.io/knell/star/">Punch the star</a> · <a href="https://github.com/Protonk/knell">Source</a></p>
+</body>
+</html>
