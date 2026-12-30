@@ -11,6 +11,8 @@
   <meta property="og:image:alt" content="Blue light escaping through the atmosphere of a crystal star.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="page.css">
+  <!-- Keep this on the parent document. Without it, iPhone WebKit delivers only mouse events to the star iframe. -->
+  <script>document.addEventListener("touchstart", () => {}, {passive: true})</script>
 </head>
 <body>
 <main>
