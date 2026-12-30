@@ -49,6 +49,8 @@ jobs:
           node tools/specimen.mjs
           node tools/reach.mjs
           node tools/square.mjs
+          node tools/square-audit.mjs
+          node tools/remnants.mjs
           node tools/divert.mjs
           node tools/threshold.mjs
       - name: Replay the turn, both responses and the untouched control

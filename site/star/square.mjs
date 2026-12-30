@@ -61,14 +61,71 @@ function difference(xs, ys) {
   );
 }
 
-function trial(model, approach) {
+// Look for different load paths left by a single preparation at rest.
+// Match the entire record except the two occupancies, including the sky
+// and escaped grains. The discovery tree supplies short example histories.
+function retest(g, paths) {
+  const groups = new Map(), parent = [];
+  for (const [i, node] of g.nodes.entries()) {
+    for (const e of node.edges) parent[e.to] ??= { from: i, action: e.action };
+    if (node.edges.length || !node.supported) continue;
+    const { teeth: _teeth, ...rest } = node.state;
+    const k = JSON.stringify(rest);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(i);
+  }
+  const pairs = [...groups.values()].filter((group) => group.length === 2);
+  if (pairs.length !== 1) return null;
+  const rows = pairs[0].map((i) => {
+    const end = g.nodes[i].state;
+    const steps = [];
+    for (;;) {
+      const { state, supported, restorable } = g.nodes[i];
+      steps.push({
+        state,
+        supported,
+        restorable,
+        action: i ? parent[i].action : null,
+      });
+      if (!i) break;
+      i = parent[i].from;
+    }
+    const [middle, deep] = end.teeth;
+    const label = "Rest · " + middle + " middle, " + deep + " deep";
+    const pathIndex = paths.length;
+    paths.push({ steps: steps.reverse(), label, loss: false, loop: null });
+    // Start a new paired experiment. Neither copy receives another visitor.
+    const control = explore(end, { moves, supported });
+    const hit = explore(punch(structuredClone(end)), { moves, supported });
+    return {
+      teeth: end.teeth,
+      pathIndex,
+      verdict: hit.verdict,
+      nodes: hit.nodes.length,
+      control: control.verdict,
+      controlNodes: control.nodes.length,
+    };
+  });
+  const [a, b] = rows.map((r) => paths[r.pathIndex].steps);
+  let prefix = 0;
+  while (a[prefix + 1] && a[prefix + 1].action === b[prefix + 1]?.action) {
+    prefix++;
+  }
+  const { sky, away } = a.at(-1).state;
+  return { prefix, sky, away, rows };
+}
+
+function trial(model, approach, withRetest = false) {
   const g = graph(model, approach, false);
   const controls = new Set(
     g.nodes.filter((n) => !n.edges.length).map((n) => mechanics(n.state)),
   );
   const control = report(g, controls);
-  const hit = report(graph(model, approach, true), controls);
+  const struck = graph(model, approach, true);
+  const hit = report(struck, controls);
+  const match = withRetest && retest(struck, hit.paths);
   return {
+    ...(match ? { fork: { model, approach, ...match } } : {}),
     model,
     approach,
     hit,
@@ -78,7 +135,7 @@ function trial(model, approach) {
 }
 
 export function run(model, approach, hit) {
-  const pair = trial(model, approach);
+  const pair = trial(model, approach, model === "A" && approach === "contact");
   return hit ? pair.hit : pair.control;
 }
 
@@ -91,7 +148,7 @@ export function square() {
     b0 = trial("B", "alone"),
     b1 = trial("B", "contact");
   const prediction = predict(a0.hit.bit, b0.hit.bit, b1.hit.bit);
-  const a1 = trial("A", "contact");
+  const { fork = null, ...a1 } = trial("A", "contact", true);
   const trials = [a0, a1, b0, b1];
   // Separate, retrospective binary questions. Neither supplies a missing
   // bit for the original test.
@@ -107,6 +164,7 @@ export function square() {
   }
   return {
     trials,
+    fork,
     prediction,
     observed: a1.hit.bit,
     residual: difference(

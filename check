@@ -20,6 +20,8 @@ run tools/local-feed.mjs
 run tools/specimen.mjs
 run tools/reach.mjs
 run tools/square.mjs
+run tools/square-audit.mjs
+run tools/remnants.mjs
 run tools/divert.mjs
 run tools/threshold.mjs
 run tools/witness.mjs

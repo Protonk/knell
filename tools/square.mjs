@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
 import { horizon, predict, square } from "../site/star/square.mjs";
-import { inventory } from "../site/star/specimen.mjs";
+import {
+  inventory,
+  moves,
+  prepare,
+  punch,
+  supported,
+} from "../site/star/specimen.mjs";
+import { explore, openingCounts } from "../site/star/reach.mjs";
 
 const bits = (i) => [0, 1, 2, 3].map((j) => (i >> j) & 1);
 const tables = new Set();
@@ -35,6 +42,18 @@ assert.deepEqual(
   ],
 );
 for (const t of [...trials, ...misses]) {
+  // Selecting a different example path is harmless. Changing what the
+  // material can do when we list the moves backwards would be fatal.
+  for (const mode of ["hit", "control"]) {
+    const s = prepare(t);
+    const g = explore(mode === "hit" ? punch(s) : s, {
+      moves: (state) => moves(state).reverse(),
+      supported,
+    });
+    assert.equal(g.verdict, t[mode].verdict);
+    assert.equal(g.nodes.length, t[mode].nodes);
+    assert.deepEqual(openingCounts(g, horizon), t[mode].counts);
+  }
   assert.deepEqual(t.control.counts, [0]);
   assert.equal(t.control.verdict, "never");
   assert.deepEqual(t.control.endings, ["quiet"]);
