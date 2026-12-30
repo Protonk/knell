@@ -1,146 +1,77 @@
-# Knell · NA64* in your pocket
+# Knell
 
-[Visit Knell](https://protonk.github.io/knell/) ·
-[Punch the star](https://protonk.github.io/knell/star/?v=4) ·
-[Read the paper](https://protonk.github.io/knell/paper/) ·
-[Try the optical bench](https://protonk.github.io/knell/paper/bench/) ·
-[Open the fourth corner](https://protonk.github.io/knell/paper/square/)
+[**Punch a neutron star**](https://protonk.github.io/knell/) · [Read the paper](https://protonk.github.io/knell/paper/) · [Try the fourth corner](https://protonk.github.io/knell/paper/square/)
 
-Two stars give off the same light at every corresponding patch.
-They have identical energy and grain counts. Give cell 2928 one erg.
-In [one star](https://protonk.github.io/knell/star/?v=4&hold&aim=2928&reverse=2928)
-one bar breaks. In [the other](https://protonk.github.io/knell/star/?v=4&hold&aim=2928&reverse=2928,2968)
-79 break. The struck patch starts in exactly the same state. The
-[difference](paper/FORMATION.md) lies one patch away.
+What can you tell about a star’s past from the light it gives off?
 
-Both links open with the same target held. Press **Punch** in each,
-then **Release** to continue. Reload a link to repeat that setup.
-The front page opens [star A](https://protonk.github.io/knell/star/?v=4).
+When you punch NA64\*, Knell puts one erg into the patch you chose. You see the struck star. Behind the scenes, the model also follows a copy that never received the punch.
 
-Press **Command** to hold the spin or **Release** to resume it.
-While disarmed, you can drag the held star to turn it freely. The
-spinning star ignores touches until you arm. With reduced motion,
-the star starts still.
+## Give two stars the same punch
 
-Press **Arm** to aim whether the star is still or spinning. Touch or
-click the star and a ring and dot mark the spot immediately. Slide
-or touch again to move the mark. While armed, dragging only aims.
-The mark follows the crust, even out of sight.
+Open each link. Both stars are held with cell **2928** marked. Press **Punch**, then **Release**. Reset clears the mark. Reload the link to restore it.
 
-Only **Punch** adds one erg. A smaller amber ring marks the strike.
-If the star is held, you see the first four exchanges and the view
-stays put. Reset with the arrow at the upper right.
-
-With the star focused, Space holds or releases the spin. The arrow
-keys turn a held, disarmed star. Press A to arm, Enter to aim at the
-centre while armed, P to punch and R to reset.
-
-## Can a repair open the next layer?
-
-On the [two-layer specimen](https://protonk.github.io/knell/paper/square/),
-step through **B · Encounter**. At move 5 a repair restores support and
-releases 96 quanta. At move 6 they open the deep jaw. Switch to the
-untouched control or try a path that avoids loss.
-
-Then **Reveal** A and **Compare two remnants**. Let the loose grain
-escape on one path and seat it on the other. Both end with exactly
-the same total light. Only one can lose support under a fresh punch
-in isolation. The [experiment](paper/SQUARE.md) traces the two
-histories and checks what a record of individual flashes would show.
-The [original plan](paper/FOUR-CORNERS.md) gives the wager.
-
-```sh
-deno run tools/square.mjs
-deno run tools/remnants.mjs
-deno run tools/divert.mjs
-deno run tools/threshold.mjs
-```
-
-**Run the sphere** on that page to divert the shock from 2928 into
-the specimen. The front page keeps the original connection to 2968.
-
-## Reproduce a strike
-
-For the published experiment, download the [source archive](https://protonk.github.io/knell/knell.zip)
-or check out the [published revision](https://protonk.github.io/knell/revision.txt).
-From the source root use a POSIX shell, Elan with the
-[project toolchain](lean-toolchain) installed, and Deno 2 or Node 22+.
-The check calls Lean from a trusted local script and needs no packages.
-
-```sh
-./check
-```
-
-The [plate test](tools/formation.mjs) checks capture and the first
-decision at every cell. The [inlet test](tools/local-feed.mjs)
-compares all sixteen subsets of the four addresses that failed in
-star B. Those addresses were chosen after observing B.
-
-```sh
-deno run tools/formation.mjs
-deno run tools/twins.mjs
-deno run tools/local-feed.mjs
-deno run tools/browser.mjs --site 2928 --reverse 2928
-deno run tools/browser.mjs --site 2928 --reverse 2928,2968
-```
-
-With Node replace `deno run` by `node`. The last two commands reverse
-the listed inlets before launch. They strike at the opening after
-128 exchanges and follow the struck and untouched runs for another
-192. The first four exchanges after each strike make one exposure.
-One erg equals 256 quanta.
-
-| Preparation at cell 2928 | Losses after 4 | After 32 | After 192 |
+| Preparation | Bars broken after 4 exchanges | After 32 | After 192 |
 | --- | ---: | ---: | ---: |
-| [A](https://protonk.github.io/knell/star/?v=4&hold&aim=2928) | 0 | 0 | 0 |
-| [B](https://protonk.github.io/knell/star/?v=4&model=B&hold&aim=2928) | 4 | 4 | 4 |
-| A with inlet 2928 reversed | 1 | 1 | 1 |
-| A with inlets 2928 and 2968 reversed | 4 | 79 | 79 |
+| [Reverse the inlet at 2928](https://protonk.github.io/knell/star/?v=4&hold&aim=2928&reverse=2928) | 1 | 1 | 1 |
+| [Also reverse its neighbour at 2968](https://protonk.github.io/knell/star/?v=4&hold&aim=2928&reverse=2928,2968) | 4 | 79 | 79 |
 
-For the first two rows replace `--reverse` and its list with
-`--model A` or `--model B`. A and B reverse the orientation of
-every loading inlet relative to one another. The [Lean proof](Knell/Formation.lean)
-establishes the common strain energy for the two specified sets of
-rest positions.
+The inlets guide grains **during formation**. Both preparations start from [star A](https://protonk.github.io/knell/star/?v=4) with the indicated inlets reversed before loading. At the opening, all 28,800 light readings agree between the two preparations. Even the struck patch is identical. One patch away, two catches have exchanged their resting positions.
 
-The [browser test](tools/web.js) runs in the console on the front
-page, full view or belt lab and resets the run. To inspect your own
-strike in the full view, evaluate
-`JSON.stringify(document.querySelector("canvas").read().record)`.
-Pass that JSON as a single argument after `--record` to
-`deno run tools/browser.mjs`. The [replay](tools/browser.mjs) checks
-the point and receipt, repeats the exchanges in reverse traversal
-order and compares all stocks and each outgoing band at every cell.
+The picture shows escaping light. The [calculation](tools/local-feed.mjs) counts broken bars. We chose these addresses after seeing a fracture and tried all sixteen ways of reversing the four inlets involved. [Follow a quarter erg to the neighbour.](paper/FORMATION.md#change-one-neighbour)
 
-## Follow the light
+## Try to recover the history
 
-1. The [material](site/star/current.mjs) moves grains through the ocean,
-   crystal and gas. The optical bench uses the [original preloaded star](https://protonk.github.io/knell/star/?v=4&model=legacy)
-   with its [twelve-erg bolts](paper/CURRENT.md). Use `--model legacy`
-   for that control.
-2. The [witness](paper/WITNESS.md) follows a blue packet through a vent.
-   [Block it](tools/witness.mjs), turn the guide or make the gas
-   transparent while keeping the same starting inventory.
-3. [Lean](Knell/Current.lean) proves that scattering accounts for the
-   whole packet. The [comparison](tools/balance.mjs) checks the live
-   operation through 4,096 quanta.
-4. The [camera](paper/LIGHT.md) receives the [last four departures](site/star/exposure.mjs)
-   at each cell. The [address check](tools/browser-pair.mjs) strikes
-   two latitudes with the same longitude.
+In [the fourth corner](https://protonk.github.io/knell/paper/square/), a small crystal can repair itself. Choose **Reveal**, then **Compare two remnants**. Start both paths at move 5, just after a grain has restored support. One loose grain remains. Follow each path to the end. The table reports what can happen when we give each remnant a fresh erg in isolation.
 
-## The original control
+| Its next move | Red quanta per flash | Total | Permanent loss of support |
+| --- | --- | ---: | --- |
+| Escape | 192 + 96 + 96 | 384 | Possible, as is repair. |
+| Take a seat | 192 + 96 + 48 + 48 | 384 | Unreachable. |
 
-In the [48-tooth belt lab](https://protonk.github.io/knell/star/?lab)
-try [the bridge](https://protonk.github.io/knell/star/?site=0)
-and [closure](https://protonk.github.io/knell/star/?site=0&path=close)
-from the same contact. Run `deno run tools/turn.mjs --site 0`.
-The [turn study](paper/TURN.md) and [alternative search](tools/search.mjs)
-explain the two legal responses. The [face derivation](paper/FLOW.md)
-connects the [balance proof](Knell/Face.lean) to that instrument.
-[Earlier experiments](paper/ROOTS.md) supply the small controls.
+Both remnants have also emitted 288 green quanta and lost one grain. The [paired search](tools/remnants.mjs) asks whether any paths to these two remnants can produce the same sequence of flashes. None can. Adding the flashes hides a difference that the next punch can expose.
 
-Knell is an arithmetic experiment. The name adds one to
-[NA63](https://en.wikipedia.org/wiki/NA63_experiment), which supplied
-the question about alignment at fixed energy.
-[CERN's NA64](https://home.cern/science/experiments/na64/) has its
-own programme.
+[Read the plan](paper/FOUR-CORNERS.md) · [See the measurements and limits](paper/SQUARE.md) · [Divert a shock from the sphere](https://protonk.github.io/knell/paper/square/#sphere)
+
+## Run the comparisons
+
+From the repository root, use Deno 2 or replace `deno run` with `node` on Node 22 or newer. These three checks need no packages.
+
+```sh
+deno run tools/local-feed.mjs
+deno run tools/remnants.mjs
+deno run tools/square.mjs
+```
+
+For the full suite, run [`./check`](check) in a POSIX shell with the [pinned Lean toolchain](lean-toolchain) installed. To match the public site, use the [published revision](https://protonk.github.io/knell/revision.txt) or [download its source](https://protonk.github.io/knell/knell.zip).
+
+<details>
+<summary>Choose a different patch or replay your own punch</summary>
+
+[Full view](https://protonk.github.io/knell/star/?v=4) opens the default star. **Command** holds the spin. Drag while held and disarmed to turn it. **Release** resumes the spin. With reduced motion the star starts held.
+
+Press **Arm**, then touch the held or spinning star to mark a spot. Tap again or slide to move the mark. **Punch** adds one erg, 256 quanta. The arrow at the upper right resets the run.
+
+With the star focused, Space holds or releases it. Use the arrow keys to turn it while held and disarmed. A arms, Enter marks the centre, P punches and R resets.
+
+After the strike, run `JSON.stringify(document.querySelector("canvas").read().record)` in the full view’s console. Pass the result as one argument after `--record` to `deno run tools/browser.mjs`. The [replay](tools/browser.mjs) reverses traversal order and checks the recorded strike against the headless calculation.
+
+</details>
+
+<details>
+<summary>Find the rules, controls and proofs</summary>
+
+| Question | Try it | Inspect it |
+| --- | --- | --- |
+| How did the crystal form? | [Opening comparison](tools/twins.mjs) | [Capture](site/star/formation.mjs) · [Strain proof](Knell/Formation.lean) |
+| What reaches the camera? | [Optical bench](https://protonk.github.io/knell/paper/bench/) | [Flow](site/star/current.mjs) · [Exposure](paper/LIGHT.md) · [Scattering proof](Knell/Current.lean) |
+| Can a repair open the next layer? | [Visitor energy sweep](tools/threshold.mjs) | [Specimen](site/star/specimen.mjs) · [All paths](site/star/reach.mjs) · [Bounds](Knell/Threshold.lean) |
+| Can three corners predict the fourth? | [Square audit](tools/square-audit.mjs) | [Calculation](site/star/square.mjs) · [Parity proof](Knell/Square.lean) |
+| Can one contact have two legal responses? | [Original belt lab](https://protonk.github.io/knell/star/?lab) | [Turn study](paper/TURN.md) · [Earlier experiments](paper/ROOTS.md) |
+
+</details>
+
+## About NA64\*
+
+Knell is an arithmetic experiment. Its stars carry a history in the arrangements of their grains. The small specimen tests support across two jaws. The visitor is a single grain carrying an impulse. Those rules give no criterion for the collapse of a neutron star.
+
+CERN’s [NA64](https://home.cern/science/experiments/na64/) has its own programme, which you should look into! We chose our name because the number 64 is fun, NA64 looks like N64, and stars should have stars.

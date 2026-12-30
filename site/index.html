@@ -3,13 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Knell · NA64* in your pocket</title>
-  <meta name="description" content="A neutron star you can punch. Turn it in your hands, mark a spot and give it one erg. What happens to the light?">
+  <title>Knell · Punch a neutron star</title>
+  <meta name="description" content="Give NA64* one erg. Two model stars shine alike, patch for patch. How much can you tell from their light about where they will break?">
   <meta property="og:title" content="Knell">
-  <meta property="og:description" content="Can a disturbance open its own way through a star?">
+  <meta property="og:description" content="Punch a neutron star. What does the light leave out?">
   <meta property="og:image" content="https://protonk.github.io/knell/knell.png">
   <meta property="og:image:alt" content="Blue light escaping through the atmosphere of a crystal star.">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="stylesheet" href="page.css">
   <!-- Keep this on the parent document. Without it, iPhone WebKit delivers only mouse events to the star iframe. -->
   <script>document.addEventListener("touchstart", () => {}, {passive: true})</script>
@@ -18,15 +20,15 @@
 <main>
   <header>
     <h1>Knell</h1>
-    <p>NA64<a href="#alignment" aria-label="About the name">*</a> in your pocket</p>
+    <p>Punch a neutron star.</p>
   </header>
 
   <figure>
     <div class="plate">
-      <iframe src="star/?v=4#figure" title="Knell, a neutron star you can punch"></iframe>
+      <iframe src="star/?v=4#figure" title="NA64*, a neutron star you can punch"></iframe>
     </div>
     <figcaption>
-      <span><b>Figure 1.</b> Press Arm, touch the star to aim, then press Punch.</span>
+      <span><b>Figure 1.</b> <i><a href="#alignment" aria-label="NA64*, about the name">NA64*</a>.</i> Press Arm, touch the star to aim, then press Punch.</span>
       <a id="full" href="star/?v=4">Full view</a>
     </figcaption>
   </figure>
@@ -34,31 +36,37 @@
   <article>
     <section id="star">
       <h2>0. One erg</h2>
-      <p>Before you arm, the spinning <a href="star/?v=4">star</a> ignores touches. Command holds it still so you can drag it freely. Release resumes the spin.</p>
-      <p>Arm lets you aim whether the star is still or spinning. Slide or touch again to move the mark. It travels with the crust. Only Punch spends the erg.</p>
-      <p>Try the centre. Reset with the arrow at the upper right and try a spot near the rim. Can you tell from the first flash how far a crack will travel?</p>
+      <p>Command holds the spin. Before you arm, drag the still star to turn it. Release lets it spin again. You can aim either way. Touch again to move the mark.</p>
+      <p>Your punch gives one patch of the model star one erg. We let a copy of the star go on untouched. How far can we follow the difference?</p>
+    </section>
+
+    <section id="twins">
+      <h2>1. One bar or 79?</h2>
+      <p>Open <a href="star/?v=4&amp;hold&amp;aim=2928&amp;reverse=2928">one star</a> and <a href="star/?v=4&amp;hold&amp;aim=2928&amp;reverse=2928,2968">the other</a>. Their light agrees patch for patch. Even the crystal under the mark is the same. Press Punch in each, then Release.</p>
+      <p>The same bar breaks in both stars. In the first, the fracture stops there. In the second, <a href="paper/#one-neighbour">79 bars break</a> within 192 exchanges. You see the escaping light. The calculation counts the breaks.</p>
+      <p>We chose the marked patch and its neighbour after seeing a fracture. Before the grains settled in the second star, we reversed the inlet at that neighbour.</p>
     </section>
 
     <section id="paper">
-      <h2>1. The paper</h2>
-      <p>Two stars have the same energy. Their light agrees patch for patch. Give the same spot on each star one erg. In one star a single bar breaks. In the other, 79 break.</p>
-      <p>What happened as the grains settled into the crystal?</p>
-      <p>In <a href="paper/square/">the fourth corner</a>, one repair can leave two different arrangements. Can you tell them apart by their light?</p>
+      <h2>2. The paper</h2>
+      <p>What does the light leave out? In <a href="paper/square/">the fourth corner</a>, choose Reveal, then Compare two remnants.</p>
+      <p>In one run a loose grain escapes from a small crystal. In the other it settles back in. Add up the flashes of red light in quanta.</p>
+      <p class="flashes">192 + 96 + 96 = 384<br>
+      192 + 96 + 48 + 48 = 384</p>
+      <p>Keep only the total and you lose track of the grain. If we give each crystal another erg in isolation, which one can lose support for good?</p>
       <p class="citation"><cite>Knell · What can one erg open?</cite><br><a href="paper/">Read the paper</a> &ensp;·&ensp; <a href="https://github.com/Protonk/knell/blob/main/paper/KNELL.md">Manuscript</a></p>
-      <p class="citation" id="alignment">* The name nods to <a href="https://en.wikipedia.org/wiki/NA63_experiment">NA63</a> and its question about alignment at fixed incident energy. Knell is an arithmetic experiment. CERN’s <a href="https://home.cern/science/experiments/na64/">NA64</a> has its own programme.</p>
     </section>
 
     <section id="library">
-      <h2>2. The library</h2>
-      <p>Sixteen units of blue light meet the gas. Two return to the crystal, twelve travel sideways and two escape. The <a href="https://github.com/Protonk/knell/blob/main/site/star/current.mjs">live calculation</a> keeps this account for every packet.</p>
-      <pre><code>theorem split (p : Nat) :
-    reflect p + carry p ≤ p ∧
-    reflect p + carry p + escape p = p ∧
-    (0 &lt; p → 0 &lt; escape p) := by
-  unfold escape reflect carry
-  omega</code></pre>
-      <p class="links"><a href="https://github.com/Protonk/knell/blob/main/Knell/Current.lean">Lean proof</a> &ensp;·&ensp; <a href="https://github.com/Protonk/knell/blob/main/tools/balance.mjs">Check the correspondence</a> &ensp;·&ensp; <a href="https://github.com/Protonk/knell/blob/main/tools/witness.mjs">Trace the light</a></p>
+      <h2>3. The library</h2>
+      <p>Three catches hold a bar. Reversing the inlet exchanges the resting positions of the first two. At every whole displacement <i>x</i>, the bar stores the same strain energy either way.</p>
+      <pre><code>theorem samePosition (x : Int) :
+    energyA x = energyB x := by
+  rw [energyIdentityA, energyIdentityB]</code></pre>
+      <p>The next blow lands on the left catch.</p>
+      <p class="links"><a href="https://github.com/Protonk/knell/blob/main/Knell/Formation.lean">Lean proof</a> &ensp;·&ensp; <a href="https://github.com/Protonk/knell/blob/main/site/star/formation.mjs">Loading</a> &ensp;·&ensp; <a href="https://github.com/Protonk/knell/blob/main/tools/local-feed.mjs">Bar count</a></p>
     </section>
+    <p class="citation" id="alignment">* CERN’s <a href="https://home.cern/science/experiments/na64/">NA64</a> has its own programme, which you should look into! We chose our name because the number 64 is fun, NA64 looks like N64, and stars should have stars.</p>
   </article>
 </main>
 <footer>

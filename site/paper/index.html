@@ -28,6 +28,9 @@
     }
   </style>
   <link rel="stylesheet" href="paper.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
 </head>
 <body>
 <h1 id="knell">Knell</h1>
@@ -412,9 +415,10 @@ deno run tools/turn.mjs --site 0</code></pre>
 <pre><code>pandoc -s -f gfm -M lang=en \
   -M pagetitle=&#39;Knell · What can one erg open?&#39; \
   --css paper.css --wrap=none \
+  --include-in-header=paper/icons.html \
   paper/KNELL.md -o site/paper/index.html</code></pre>
 <hr />
-<p><strong>NA64*.</strong> The name borrows a number from <a href="https://en.wikipedia.org/wiki/NA63_experiment">NA63</a> and adds one. In the <a href="https://cds.cern.ch/record/2847545/files/Publication.pdf">CERN measurement</a> a 200 GeV electron beam met an aligned germanium crystal. The <a href="https://link.aps.org/pdf/10.1103/PhysRevLett.130.071601">beam</a> supplied the relativistic boost. <a href="https://home.cern/science/experiments/na63/">The experiment</a> suggested a question about what alignment can make accessible at fixed incident energy. Here the gain comes from stores in the preparation. <a href="https://home.cern/science/experiments/na64/">CERN's NA64</a> searches for new particles.</p>
+<p><strong><a href="https://protonk.github.io/knell/#alignment">NA64*</a>.</strong> In the <a href="https://cds.cern.ch/record/2847545/files/Publication.pdf">CERN measurement</a> by <a href="https://en.wikipedia.org/wiki/NA63_experiment">NA63</a>, a 200 GeV electron beam met an aligned germanium crystal. The <a href="https://link.aps.org/pdf/10.1103/PhysRevLett.130.071601">beam</a> supplied the relativistic boost. <a href="https://home.cern/science/experiments/na63/">The experiment</a> suggested a question about what alignment can make accessible at fixed incident energy. Here the gain comes from stores in the preparation. <a href="https://home.cern/science/experiments/na64/">CERN's NA64</a> searches for new particles.</p>
 <p><a href="https://protonk.github.io/knell/">Knell</a> · <a href="https://protonk.github.io/knell/star/?v=4">A</a> · <a href="https://protonk.github.io/knell/star/?v=4&amp;model=B">B</a> · <a href="https://protonk.github.io/knell/paper/bench/">Bench</a> · <a href="https://protonk.github.io/knell/star/?lab">Belt lab</a> · <a href="https://github.com/Protonk/knell">Source</a></p>
 </body>
 </html>

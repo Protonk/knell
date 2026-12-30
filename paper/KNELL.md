@@ -629,13 +629,14 @@ with Pandoc 3.12.1.
 pandoc -s -f gfm -M lang=en \
   -M pagetitle='Knell · What can one erg open?' \
   --css paper.css --wrap=none \
+  --include-in-header=paper/icons.html \
   paper/KNELL.md -o site/paper/index.html
 ```
 
 ---
 
-**NA64\*.** The name borrows a number from [NA63][na63] and adds
-one. In the [CERN measurement][publication] a 200 GeV electron beam
+**[NA64\*](https://protonk.github.io/knell/#alignment).** In the
+[CERN measurement][publication] by [NA63][na63], a 200 GeV electron beam
 met an aligned germanium crystal. The [beam][journal] supplied the
 relativistic boost. [The experiment][cern] suggested a question about
 what alignment can make accessible at fixed incident energy. Here the

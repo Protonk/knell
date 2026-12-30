@@ -29,7 +29,7 @@ a {
   text-decoration-thickness: 0.055em;
   text-underline-offset: 0.18em;
 }
-header a { text-decoration: none; }
+figcaption i a { text-decoration: none; }
 a:hover { color: var(--ink); }
 :focus-visible { outline: 2px solid #277eae; outline-offset: 4px; }
 figure {
@@ -64,7 +64,7 @@ figcaption {
   color: #333941;
 }
 figcaption b { margin-right: 0.25em; }
-figcaption > span { max-width: 42rem; }
+figcaption > span { max-width: 42rem; text-wrap: balance; }
 #full { white-space: nowrap; }
 article, footer { width: min(var(--measure), 100% - 3rem); margin-inline: auto; }
 article {
@@ -80,6 +80,8 @@ h2 {
   margin-bottom: 0.65em;
 }
 .links, .citation { font-size: 0.95em; }
+.flashes { font-variant-numeric: tabular-nums; }
+#alignment { margin-top: 2.5em; font-size: 0.9em; }
 pre {
   margin-block: 1.3em;
   padding: 1.1em 0 1.1em 1.3em;
