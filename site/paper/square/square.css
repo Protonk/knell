@@ -1,0 +1,161 @@
+@import url("../paper.css");
+
+:root {
+  --rule: #a8b9c6;
+  --light: #d6e1e8;
+  --navy: #153e5c;
+  --slate: #425766;
+  --copper: #923d14;
+  --teal: #166253;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+body {
+  width: min(57rem, 100% - 2rem);
+  padding-top: 1.3rem;
+}
+nav, footer, .trial, .route, figcaption, .stops { display: flex; align-items: center; }
+nav, .trial, .route, figcaption, .stops { justify-content: space-between; }
+nav, footer { font-size: 1rem; }
+nav { border-bottom: 1px solid var(--rule); padding-bottom: .7rem; }
+header { padding: 1.7rem 0 2rem; }
+h1 { font-size: clamp(2.38rem, 6vw, 3.5rem); }
+header p { margin: .3em 0 0; font-size: clamp(1.07rem, 4vw, 1.38rem); }
+h2 { margin: 0 0 .55em; font-size: 1.34em; }
+section + section { margin-top: 0; }
+p { line-height: 1.45; }
+.small, #key, .prediction, .narrative, #ledger { font-size: 1rem; }
+.small, #key, #choices { color: var(--slate); }
+p + p { margin-top: .65em; }
+[hidden] { display: none !important; }
+
+.experiment {
+  display: grid;
+  grid-template-columns: 4fr 5fr;
+  grid-template-rows: auto 1fr;
+  gap: 1.4rem clamp(1.6rem, 4vw, 3.6rem);
+}
+#specimen { grid-column: 2; grid-row: 1 / span 2; min-width: 0; }
+#pair { padding-top: 1rem; border-top: 1px solid var(--rule); }
+table { margin-block: 1rem .65rem; }
+td, th { font-weight: 400; }
+th { color: var(--slate); }
+th[scope=col] { font-size: .93em; }
+th[scope=row] { color: var(--ink); }
+td, th:not(:first-child) { text-align: right; }
+button, select, input { cursor: pointer; font: inherit; color: var(--link); margin: 0; }
+button, select {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  min-height: 2.6rem;
+  padding: .35rem .64rem;
+}
+button[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: white; }
+button:disabled { opacity: .47; cursor: default; }
+button:focus-visible, select:focus-visible { outline-offset: 1px; }
+button.link {
+  color: var(--link);
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: .17em;
+  background: none;
+  border: 0;
+  min-height: 2rem;
+}
+@media (hover:hover) {
+  button:not([aria-pressed=true],:disabled,.link):hover, select:hover { background-color: #e4edf4; }
+  button.link:hover { color: var(--ink); }
+}
+#corners { table-layout: fixed; }
+#corners th { padding-inline: 0; }
+#corners th[scope=col]:first-child { width: 25%; }
+#corners th:not(:first-child) { text-align: center; }
+#corners th span { font-size: .81em; display: block; color: var(--slate); }
+#corners td { padding: .28rem .1rem .28rem .33rem; }
+#corners td:last-child { padding-right: 0; }
+#corners button { width: 100%; min-height: 3.35rem; font-size: 1.04em; }
+#corners .covered {
+  background: repeating-linear-gradient(-50deg, #edf3f7 0 4px, #e0eaf1 4px 5px);
+  border-color: var(--link);
+  font-style: italic;
+}
+#corners .covered:hover { background: #dce9f2; }
+.prediction { margin-top: .8rem; }
+#cover { margin-top: .35rem; }
+#compare { margin-left: .7rem; white-space: nowrap; }
+
+.trial { gap: .5rem; }
+.trial h2 { margin: 0; }
+.trial [role=group] { display: flex; }
+.trial button { font-size: 1rem; }
+.trial button + button { border-left: 0; }
+figure { width: 100%; margin: .75rem auto 0; }
+svg { width: 100%; height: auto; display: block; background: #f1f6f8; }
+svg text { font-size: 15px; fill: var(--ink); }
+svg .note { font: 12.5px var(--sans); fill: var(--slate); }
+svg .warm { fill: var(--copper); font-weight: 600; }
+figcaption {
+  gap: .2rem;
+  border-block: 1px solid var(--rule);
+  margin: 0;
+  padding-block: .6rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+#support { color: var(--teal); }
+#support[data-state=gap], #support[data-state=lost] { color: var(--copper); }
+#inventory { font: .83rem/1.4 var(--sans); color: var(--slate); }
+.route { gap: .25rem .5rem; margin: .65rem 0; font-size: 1rem; flex-wrap: wrap; }
+select { max-width: 100%; font-family: inherit; height: 2.65rem; }
+select:disabled { color: var(--ink); opacity: 1; border: 0; cursor: default; }
+.transport { display: flex; gap: .76rem; }
+.transport button { min-width: 2.8rem; min-height: 2.75rem; }
+input { min-width: 0; flex: 1; accent-color: var(--link); }
+.stops { font-size: .95rem; }
+.narrative { margin-top: .5rem; min-height: 5.5rem; }
+#action { font-size: 1.08rem; }
+#choices { margin-top: .25rem; }
+#back { font-size: 1rem; }
+
+#ledger, #difference, #method, #sphere, footer, #error { width: min(100%, var(--measure)); margin: 1.9rem auto 0; }
+#wire { margin-top: .7rem; }
+#transfer:not(:empty) { margin-top: .7rem; }
+#ledger, #difference { border-block: 1px solid var(--rule); padding: .65rem 0; }
+summary { color: var(--link); cursor: pointer; padding-block: .25rem; }
+#ledger-title { margin-top: .75rem; }
+#ledger tbody tr:last-child > * { font-weight: bold; }
+#difference { padding-block: 1.5rem; border-top: 0; }
+#difference caption { text-align: left; padding-bottom: .3rem; }
+#fork { border-block: 1px solid var(--rule); padding-block: 1.35rem; margin-bottom: 1.6rem; scroll-margin-top: 1rem; }
+#fork th[scope=row] { padding-block: .25rem; }
+#fork td:last-child { color: var(--navy); font-weight: bold; }
+#fork button { min-height: 2.75rem; min-width: 5.2rem; font-size: 1rem; }
+footer { flex-wrap: wrap; padding-bottom: 0; }
+
+@media (max-width: 46rem) {
+  body { max-width: 30rem; padding-top: .8rem; }
+  header { padding: 1.12rem 0 1.5rem; }
+  .experiment { display: block; }
+  #specimen, #pair { margin-top: 1.15rem; }
+  #specimen { border-top: 1px solid var(--rule); padding-top: 1rem; }
+  h2 { font-size: 1.24em; }
+  #intro { font-size: 1rem; }
+  .trial h2 { font-size: clamp(1.04rem, 5vw, 1.3rem); }
+  .trial button { padding: .2rem .52rem; }
+  #corners button { padding-inline: .1em; min-height: 2.94rem; }
+  #corners th { padding-block: .32rem; }
+  #corners th[scope=row], #corners th[scope=col] { font-size: 1rem; }
+  #key, .prediction { font-size: .97rem; }
+  #inventory { font-size: .77rem; }
+  .route { margin-block: .4rem; }
+  #pair { margin-top: .7rem; }
+}
+@media (max-width: 22rem) {
+  .trial button { padding: .15rem .35rem; }
+  figcaption { font-size: .91rem; }
+  .route label { font-size: .9rem; }
+}
+@media print {
+  nav, #cover, .transport, .stops { display: none; }
+  svg, button { print-color-adjust: exact; }
+}

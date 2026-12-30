@@ -3,7 +3,8 @@
 [Visit Knell](https://protonk.github.io/knell/) ·
 [Punch the star](https://protonk.github.io/knell/star/?v=4) ·
 [Read the paper](https://protonk.github.io/knell/paper/) ·
-[Try the optical bench](https://protonk.github.io/knell/paper/bench/)
+[Try the optical bench](https://protonk.github.io/knell/paper/bench/) ·
+[Open the fourth corner](https://protonk.github.io/knell/paper/square/)
 
 Two stars give off the same light at every corresponding patch.
 They have identical energy and grain counts. Give cell 2928 one erg.
@@ -33,6 +34,30 @@ stays put. Reset with the arrow at the upper right.
 With the star focused, Space holds or releases the spin. The arrow
 keys turn a held, disarmed star. Press A to arm, Enter to aim at the
 centre while armed, P to punch and R to reset.
+
+## Can a repair open the next layer?
+
+On the [two-layer specimen](https://protonk.github.io/knell/paper/square/),
+step through **B · Encounter**. At move 5 a repair restores support and
+releases 96 quanta. At move 6 they open the deep jaw. Switch to the
+untouched control or try a path that avoids loss.
+
+Then **Reveal** A and **Compare two remnants**. Let the loose grain
+escape on one path and seat it on the other. Both end with exactly
+the same total light. Only one can lose support under a fresh punch
+in isolation. The [experiment](paper/SQUARE.md) traces the two
+histories and checks what a record of individual flashes would show.
+The [original plan](paper/FOUR-CORNERS.md) gives the wager.
+
+```sh
+deno run tools/square.mjs
+deno run tools/remnants.mjs
+deno run tools/divert.mjs
+deno run tools/threshold.mjs
+```
+
+**Run the sphere** on that page to divert the shock from 2928 into
+the specimen. The front page keeps the original connection to 2968.
 
 ## Reproduce a strike
 

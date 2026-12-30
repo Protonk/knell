@@ -129,8 +129,47 @@ Knowing the entire local state fixes the response. In the smaller
 [belt experiment][lab] two different responses can survive even
 when we specify every integer.
 
-Knell is arithmetic. We make no prediction about the crust of a
-neutron star.
+### Can a repair open the next layer?
+
+The bars on the sphere break once. Try a [smaller specimen][square]
+that can catch a freed grain again. Its two jaws lie in series under
+one cap. Each needs at least one grain to carry the load.
+
+Start in **B · Encounter**. Two grains sit in the middle jaw and
+one in the deep jaw. The punch delivers 256 quanta. Let another
+grain arrive with 128 before the cap moves. The cap passes down
+half of 384. The middle jaw spends all 192 freeing its two grains.
+
+Step to move 5. A grain seats again. **Both jaws hold.** The 96
+quanta released in the repair are waiting at the deep jaw.
+One more step opens it. Let the deep grain escape. No grain
+still in the specimen can reach that empty seat.
+
+Choose **Avoids loss** to try another order. Leave out the visitor
+altogether and no order can break this specimen with one erg.
+
+Now **Reveal** the other preparation, A. Choose **Compare two
+remnants**. Follow both paths from the same repair. Let the
+last loose grain escape in one and seat it in the other.
+
+| Move after the repair | Red flashes | Middle at rest | Deep at rest |
+| --- | --- | ---: | ---: |
+| Escape | 192 + 96 + 96 | 1 | 2 |
+| Seat | 192 + 96 + 48 + 48 | 2 | 1 |
+
+Each has emitted 384 red and 288 green quanta and lost one grain.
+Keep untouched copies. Give each remnant a fresh erg in isolation.
+The first can lose support permanently. The second cannot.
+The [paired search][remnants] asks if the two histories can still
+look alike when we retain every flash. They cannot.
+
+The [plan][wager] asks what could be inferred about when a star
+acquired its load. The [measurements][squarestudy] give all eight
+accounts, including a prediction the experiment could not make.
+They also follow the quarter erg from 2928 into the specimen.
+The visitor is a grain carrying an impulse. Failure here means
+loss of a path through two jaws. We have no test for the collapse
+of a neutron star.
 
 ## 1. Where the blue came from
 
@@ -547,6 +586,10 @@ Run the plate and sphere comparisons, then repeat the strike at
 deno run tools/formation.mjs
 deno run tools/twins.mjs
 deno run tools/local-feed.mjs
+deno run tools/square.mjs
+deno run tools/remnants.mjs
+deno run tools/divert.mjs
+deno run tools/threshold.mjs
 deno run tools/browser.mjs --site 2928 --reverse 2928
 deno run tools/browser.mjs --site 2928 --reverse 2928,2968
 deno run tools/browser.mjs --model A --site 2928 --at 128 --after 192
@@ -617,6 +660,10 @@ new particles.
 [formedproof]: https://github.com/Protonk/knell/blob/main/Knell/Formation.lean
 [twincheck]: https://github.com/Protonk/knell/blob/main/tools/formation.mjs
 [local]: https://github.com/Protonk/knell/blob/main/tools/local-feed.mjs
+[square]: https://protonk.github.io/knell/paper/square/
+[wager]: https://github.com/Protonk/knell/blob/main/paper/FOUR-CORNERS.md
+[squarestudy]: https://github.com/Protonk/knell/blob/main/paper/SQUARE.md
+[remnants]: https://github.com/Protonk/knell/blob/main/tools/remnants.mjs
 [lab]: https://protonk.github.io/knell/star/?lab
 [punch]: https://protonk.github.io/knell/star/?site=0
 [close]: https://protonk.github.io/knell/star/?site=0&path=close

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The fourth corner · Knell</title>
+  <meta name="description" content="Try a one-erg punch on two small specimens. Compare the paths with a visiting companion and without one.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="square.css">
+</head>
+<body>
+  <nav aria-label="Knell">
+    <a href="../">← Knell · Paper</a>
+    <a href="../../star/?v=4">Live star</a>
+  </nav>
+  <header>
+    <h1>The fourth corner</h1>
+    <p>Can a late arrival save a loaded specimen?</p>
+  </header>
+  <p id="error">This experiment needs JavaScript. You can also <a href="https://github.com/Protonk/knell/blob/main/paper/SQUARE.md">read the measurements</a>.</p>
+  <main hidden>
+    <div class="experiment">
+      <section id="question" aria-labelledby="prompt">
+        <h2 id="prompt">Will support be lost for good?</h2>
+        <p id="intro"></p>
+        <table id="corners" aria-labelledby="prompt">
+          <thead>
+            <tr><th scope="col">One erg</th><th scope="col">Alone</th><th scope="col">Encounter</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">A <span id="A-label"></span></th>
+              <td><button id="A-alone"></button></td>
+              <td><button id="A-contact"></button></td>
+            </tr>
+            <tr>
+              <th scope="row">B <span id="B-label"></span></th>
+              <td><button id="B-alone"></button></td>
+              <td><button id="B-contact"></button></td>
+            </tr>
+          </tbody>
+        </table>
+        <p id="key"></p>
+        <div class="prediction">
+          <p aria-live="polite" id="prediction"></p>
+          <button id="cover" class="link" hidden>Cover A again</button>
+          <a href="#fork" id="compare" hidden>Compare two remnants</a>
+        </div>
+      </section>
+
+      <section id="specimen" aria-labelledby="trial">
+        <div class="trial">
+          <h2 id="trial"></h2>
+          <div role="group" aria-label="Run">
+            <button id="hit">Punch</button>
+            <button id="control">Control</button>
+          </div>
+        </div>
+        <figure>
+          <svg viewBox="0 0 360 224" role="img" aria-labelledby="diagram-title diagram-text">
+            <title id="diagram-title">Section through the loaded specimen</title>
+            <desc id="diagram-text"></desc>
+            <defs>
+              <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(37)">
+                <path d="M0 0 V4" stroke="#95aec0" stroke-width="1.5"/>
+              </pattern>
+              <marker id="point" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto">
+                <path d="M0 0 8 4 0 8 2 4Z" fill="#ac481a"/>
+              </marker>
+            </defs>
+            <g id="cut"></g>
+          </svg>
+          <figcaption>
+            <span id="support"></span>
+            <span id="inventory"></span>
+          </figcaption>
+        </figure>
+        <div class="route">
+          <label for="route">Example path</label>
+          <select id="route"></select>
+        </div>
+        <div class="transport">
+          <button id="previous" aria-label="Previous step">←</button>
+          <input id="step" type="range" min="0" aria-label="Path step">
+          <button id="next" aria-label="Next step" aria-describedby="choices">→</button>
+        </div>
+        <div class="stops">
+          <button id="load" class="link">Loading</button>
+          <button id="start" class="link">Punch</button>
+          <button id="end" class="link">End</button>
+        </div>
+        <div class="narrative" aria-live="polite" aria-atomic="true">
+          <p id="action"></p>
+          <p id="choices"></p>
+        </div>
+        <a href="#fork" id="back" hidden>Back to the two remnants</a>
+      </section>
+
+      <section id="pair" aria-labelledby="comparison">
+        <h2 id="comparison"></h2>
+        <table>
+          <thead><tr><th scope="col">Run</th><th scope="col">Loss</th><th scope="col">Openings</th></tr></thead>
+          <tbody id="accounts"></tbody>
+        </table>
+        <p class="small" id="excess"></p>
+        <p class="small" id="search"></p>
+      </section>
+    </div>
+
+    <details id="ledger">
+      <summary>Grains and energy at this step</summary>
+      <p id="ledger-title"></p>
+      <table>
+        <thead><tr><th scope="col">Location</th><th scope="col">Grains</th><th scope="col">Quanta</th></tr></thead>
+        <tbody id="stores"></tbody>
+      </table>
+      <p id="escaped"></p>
+    </details>
+
+    <section id="sphere">
+      <h2>Follow a quarter erg</h2>
+      <p>On the original sphere, a break at 2928 sends a shock towards 2968. Divert that shock to this specimen and follow what it can do.</p>
+      <button id="wire">Run the sphere</button>
+      <p id="transfer" aria-live="polite"></p>
+    </section>
+
+    <div id="difference" hidden>
+      <section id="fork" aria-labelledby="fork-title" tabindex="-1" hidden>
+        <h2 id="fork-title">One repair, two remnants</h2>
+        <p id="split"></p>
+        <table>
+          <caption>Grains at rest and permanent loss on a fresh punch</caption>
+          <thead><tr><th scope="col">Trace</th><th scope="col">Middle</th><th scope="col">Deep</th><th scope="col">Loss</th></tr></thead>
+          <tbody id="remnants"></tbody>
+        </table>
+        <p id="totals" class="small"></p>
+        <p>We give a copy of each resting specimen a fresh one-erg punch with no visitor. The live star stays untouched.</p>
+      </section>
+      <section>
+        <h2>What changed with the visitor?</h2>
+        <p>After seeing the results, try two narrower questions. Call a yes one and a no zero. The parity rule predicts an even number of ones across the four cells.</p>
+        <table>
+          <caption>A with a visitor</caption>
+          <thead><tr><th scope="col">Permanent loss</th><th scope="col">Predicted</th><th scope="col">Measured</th></tr></thead>
+          <tbody id="recoded"></tbody>
+        </table>
+        <p id="interaction"></p>
+        <p id="miss"></p>
+      </section>
+    </div>
+
+    <section id="method">
+      <h2>How to read the figure</h2>
+      <p>Choose a corner to inspect it. Compare the one-erg punch with the untouched control. The slider reaches back through loading. Each arrow follows one move along the selected example. Switch paths to see how the same starting state can have different endings.</p>
+      <p>In an encounter the visitor brings one loose grain and the impulse shown beside it. Both runs receive this visitor. The punch adds one erg to the cap.</p>
+      <p>Both jaws must hold the load. An impulse can open a jaw if it pays for every seated grain there. A loose grain can settle again or escape. An empty jaw means a gap. Loss becomes irreversible when no legal sequence can restore support.</p>
+      <p>Each verdict considers all legal paths. A path can avoid loss by ending safely or by repeating a state that still permits repair. The opening counts include every possible number of paid openings in the first <span id="horizon"></span> moves, stopping earlier if nothing can move.</p>
+      <p>The <a href="https://github.com/Protonk/knell/blob/main/paper/FOUR-CORNERS.md">original question</a> posed an illustrative square. The table here comes from the specimen. It gives no stellar time or collapse criterion.</p>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/Protonk/knell/blob/main/paper/SQUARE.md">Methods and results</a>
+    <a href="https://github.com/Protonk/knell/blob/main/site/star/specimen.mjs">Material</a>
+    <a href="https://github.com/Protonk/knell/blob/main/site/star/square.mjs">Calculation</a>
+    <a href="./square.mjs">Figure source</a>
+  </footer>
+  <script type="module" src="./square.mjs"></script>
+  <script type="module" src="./wire.mjs"></script>
+</body>
+</html>

@@ -107,7 +107,38 @@
 <p>At the opening of each star, the <a href="https://github.com/Protonk/knell/blob/main/tools/formation.mjs">comparison</a> checks all 28,800 outgoing counts, three per cell. They sum to 0 red, 3,256 green and 139,135 blue quanta. Each star accounts for 76,800 grains and 10,098,278,400 quanta including escape.</p>
 <p>After the punch at 2928 the four broken bars in B have paid eight ergs. The changed passages keep redirecting the current. By 192 exchanges after the strike, the latest exposure differs from its untouched counterpart at 7,702 cells. Over the whole run <strong>9,832 fewer quanta have escaped</strong>. More energy is still inside.</p>
 <p>The star on the front page is <a href="https://protonk.github.io/knell/star/?v=4">A</a>. In the <a href="https://protonk.github.io/knell/star/?v=4&amp;model=B">other star</a> you can try any patch under the same rules. We supply the sliding mechanism, the orientation of its inlet and the pressure threshold. The rule for release reads the geometry that the flow has made. Knowing the entire local state fixes the response. In the smaller <a href="https://protonk.github.io/knell/star/?lab">belt experiment</a> two different responses can survive even when we specify every integer.</p>
-<p>Knell is arithmetic. We make no prediction about the crust of a neutron star.</p>
+<h3 id="can-a-repair-open-the-next-layer">Can a repair open the next layer?</h3>
+<p>The bars on the sphere break once. Try a <a href="https://protonk.github.io/knell/paper/square/">smaller specimen</a> that can catch a freed grain again. Its two jaws lie in series under one cap. Each needs at least one grain to carry the load.</p>
+<p>Start in <strong>B · Encounter</strong>. Two grains sit in the middle jaw and one in the deep jaw. The punch delivers 256 quanta. Let another grain arrive with 128 before the cap moves. The cap passes down half of 384. The middle jaw spends all 192 freeing its two grains.</p>
+<p>Step to move 5. A grain seats again. <strong>Both jaws hold.</strong> The 96 quanta released in the repair are waiting at the deep jaw. One more step opens it. Let the deep grain escape. No grain still in the specimen can reach that empty seat.</p>
+<p>Choose <strong>Avoids loss</strong> to try another order. Leave out the visitor altogether and no order can break this specimen with one erg.</p>
+<p>Now <strong>Reveal</strong> the other preparation, A. Choose <strong>Compare two remnants</strong>. Follow both paths from the same repair. Let the last loose grain escape in one and seat it in the other.</p>
+<table>
+<thead>
+<tr>
+<th>Move after the repair</th>
+<th>Red flashes</th>
+<th style="text-align: right;">Middle at rest</th>
+<th style="text-align: right;">Deep at rest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Escape</td>
+<td>192 + 96 + 96</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Seat</td>
+<td>192 + 96 + 48 + 48</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>Each has emitted 384 red and 288 green quanta and lost one grain. Keep untouched copies. Give each remnant a fresh erg in isolation. The first can lose support permanently. The second cannot. The <a href="https://github.com/Protonk/knell/blob/main/tools/remnants.mjs">paired search</a> asks if the two histories can still look alike when we retain every flash. They cannot.</p>
+<p>The <a href="https://github.com/Protonk/knell/blob/main/paper/FOUR-CORNERS.md">plan</a> asks what could be inferred about when a star acquired its load. The <a href="https://github.com/Protonk/knell/blob/main/paper/SQUARE.md">measurements</a> give all eight accounts, including a prediction the experiment could not make. They also follow the quarter erg from 2928 into the specimen. The visitor is a grain carrying an impulse. Failure here means loss of a path through two jaws. We have no test for the collapse of a neutron star.</p>
 <h2 id="1-where-the-blue-came-from">1. Where the blue came from</h2>
 <p>Keep the <a href="https://protonk.github.io/knell/star/?v=4&amp;model=legacy">original preloaded star</a> as an optical control. Its bolts carry twelve ergs apiece from the outset. Close the vent at the centre. <strong>More blue light gets out there.</strong> In the opening exposure, 43 blue quanta escape. With that vent sealed from the start, 61 escape. The gas can bring light from a neighbour.</p>
 <p>Try it on the <a href="https://protonk.github.io/knell/paper/bench/">optical bench</a>. At cell 980 switch between Open and Seal vent. Then try Zero. Give this camera no light and the whole surface disappears.</p>
@@ -363,6 +394,10 @@
 deno run tools/formation.mjs
 deno run tools/twins.mjs
 deno run tools/local-feed.mjs
+deno run tools/square.mjs
+deno run tools/remnants.mjs
+deno run tools/divert.mjs
+deno run tools/threshold.mjs
 deno run tools/browser.mjs --site 2928 --reverse 2928
 deno run tools/browser.mjs --site 2928 --reverse 2928,2968
 deno run tools/browser.mjs --model A --site 2928 --at 128 --after 192
