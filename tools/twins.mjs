@@ -14,6 +14,12 @@ assert.equal([...a.jig].filter(Boolean).length, 213);
 assert.equal([...b.jig].filter(Boolean).length, 213);
 assert.equal([...a.bound].reduce((x, y) => x + y), 28161);
 assert.equal([...b.bound].reduce((x, y) => x + y), 28161);
+assert.equal([...a.jig].filter((x, i) => x !== b.jig[i]).length, 213);
+assert.notDeepEqual(a.seat, b.seat);
+assert.deepEqual(
+  { ...a, model: null, seat: null, jig: null },
+  { ...b, model: null, seat: null, jig: null },
+);
 
 function fork(source, model = source.model) {
   const run = structuredClone(opened[model]);
