@@ -44,6 +44,11 @@ jobs:
           node tools/browser.mjs --site 2928 --at 128 --after 192
           node tools/browser.mjs --site 2928 --at 128 --after 192 --model B
           node tools/browser.mjs --site 2928 --at 128 --after 192 --reverse 2928,2968
+      - name: Reproduce the four corners and the untouched continuations
+        run: |
+          node tools/specimen.mjs
+          node tools/reach.mjs
+          node tools/square.mjs
       - name: Replay the turn, both responses and the untouched control
         run: node tools/turn.mjs --site 0
       - name: Check the jam and search for contrary continuations
