@@ -1,6 +1,8 @@
 # What reaches the camera?
 
-Try the [optical bench](https://protonk.github.io/knell/paper/bench/).
+The [optical bench](https://protonk.github.io/knell/paper/bench/)
+keeps the [original preloaded star](https://protonk.github.io/knell/star/?v=4&model=legacy).
+The [two new preparations](FORMATION.md) use the same camera.
 The centre cell, 980, sends out 43 blue quanta in four encounters.
 **Seal vent** there and the count rises to 61. Supply from the sides
 can reach the gas above a sealed vent. Closing this one from launch
@@ -39,16 +41,16 @@ same counts. A bright point alone cannot locate its source.
    the material. A failed read gives no result.
 
 For a separate check, run this in the console of the
-[full view](https://protonk.github.io/knell/star/?v=3). It takes an
+[full view](https://protonk.github.io/knell/star/?v=4&model=legacy). It takes an
 independent copy of the latest single departure, clears all its
 bands and sends it to the same camera with no mark. The returned
 count covers the entire frame, including the surrounding black.
 
 ```js
 (async () => {
-  const { begin } = await import("./exposure.mjs");
+  const { begin } = await import("./exposure.mjs?v=4");
   const { createGlass } = await import("./glass.mjs");
-  const { state } = begin().live;
+  const { state } = begin(undefined, { model: "legacy" }).live;
   const c = document.createElement("canvas");
   c.style.cssText = "position:fixed;width:640px;height:360px;opacity:0";
   document.body.append(c);
@@ -69,11 +71,21 @@ count covers the entire frame, including the surrounding black.
 })()
 ```
 
-At 1,280 × 720 the cleared array gave zero lit pixels. The
-[opening image](../site/knell.png) comes directly from the reset
-WebKit canvas at that size. Its four departures together supplied
-0 red, 3,077 green and 221,758 blue quanta around the whole sphere.
-The visible disk had 250,609 lit pixels out of 254,116.
+At 1,280 × 720 the cleared array gave zero lit pixels. We captured
+the [opening image](../site/knell.png) from the WebKit canvas at
+that size, with a 640 × 360 viewport and two drawing pixels per
+CSS pixel on each axis. The [A](https://protonk.github.io/knell/star/?v=4&hold)
+and [B](https://protonk.github.io/knell/star/?v=4&model=B&hold)
+captures gave identical PNGs. No pixel outside the disk was lit.
+
+| Preparation | Red | Green | Blue | Lit of 254,116 |
+| --- | ---: | ---: | ---: | ---: |
+| A or B | 0 | 3,256 | 139,135 | 237,072 |
+| Preloaded | 0 | 3,077 | 221,758 | 250,609 |
+
+The band counts cover the four departures around the entire sphere.
+The pixel counts cover the visible disk. The [formation test](../tools/formation.mjs)
+compares all three counts at each cell before display.
 
 ## From columns to colour
 

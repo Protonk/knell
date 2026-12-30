@@ -1,6 +1,6 @@
 // The camera remembers light received on recent contacts. Neither its
 // memory nor the contact count is an input to a material exchange.
-import { copy, inspect, prepare, punch, step, trace } from "./current.mjs";
+import { copy, inspect, prepare, punch, step, trace } from "./current.mjs?v=4";
 import { sphere } from "./shell.mjs";
 
 export const depth = 4;
@@ -38,10 +38,11 @@ export function advance(run, contacts) {
 }
 
 export function begin(graph = sphere(), options = {}) {
-  return advance(
-    { at: 0, live: camera(prepare(graph, options)), control: null },
-    opening,
-  );
+  const run = { at: 0, live: camera(prepare(graph, options)), control: null };
+  if (options.reverseInlets?.length) {
+    run.reverseInlets = options.reverseInlets.toSorted((a, b) => a - b);
+  }
+  return advance(run, opening);
 }
 
 function sample(view, site) {
@@ -61,10 +62,10 @@ function contrast(live, control) {
   let failures = 0, released = 0, red = 0;
   for (let i = 0; i < live.graph.M; i++) {
     if (
-      live.broken[i] && !control.broken[i] && live.load[i] < control.load[i]
+      live.broken[i] && !control.broken[i]
     ) {
       failures++;
-      released += control.load[i] - live.load[i];
+      released += live.discharge[i];
     }
     red += live.beam[3 * i];
   }
@@ -73,18 +74,33 @@ function contrast(live, control) {
   const equal = (a, b) => a.every((x, i) => x === b[i]);
   const sameFlow = equal(live.fluid, control.fluid) &&
     equal(live.fall, control.fall) && equal(live.vane, control.vane);
+  const sameMaterial = [
+    "jig",
+    "x",
+    "seat",
+    "broken",
+    "bound",
+    "mobile",
+    "work",
+    "load",
+  ].every(
+    (key) => live[key] === control[key] || equal(live[key], control[key]),
+  );
   const status = failures
     ? (impulse ? "quake, impulse in flight" : "quake, arrested")
-    : !impulse && sameFlow && !live.broken.some(Boolean)
+    : !impulse && sameFlow && sameMaterial && !live.broken.some(Boolean)
     ? "quiet"
+    : !impulse
+    ? "altered"
     : "unresolved";
-  return { failures, released, impulse, red, sameFlow, status };
+  return { failures, released, impulse, red, sameFlow, sameMaterial, status };
 }
 
 export function reading(run) {
   const { live, control, at } = run;
   const { graph, site } = live.state;
   const frame = {
+    model: live.state.model,
     side: graph.side,
     at,
     exposure: depth,
@@ -111,7 +127,8 @@ export function reading(run) {
 export function strike(run, site) {
   if (run.control) throw Error("Reset for another punch");
   const { state } = run.live;
-  const contact = { side: state.graph.side, at: run.at };
+  const contact = { model: state.model, side: state.graph.side, at: run.at };
+  if (run.reverseInlets) contact.reverseInlets = [...run.reverseInlets];
   const before = sample(run.live, site);
   const untouched = copy(state);
   punch(state, site);

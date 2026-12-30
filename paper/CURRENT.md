@@ -4,8 +4,11 @@ A blue packet leaves column 10 of an eight-by-four torus. Its immediate
 source lies below column 2. Plug the throat there. The luminous trail
 moves one address east. Try the [experiment](../tools/current.mjs) with
 `deno run tools/current.mjs` or `node tools/current.mjs`.
-This study uses the [same exchanges](../site/star/current.mjs) on the
-torus and on the closed shell.
+This study describes the [original preloaded star](https://protonk.github.io/knell/star/?v=4&model=legacy).
+Use `model: "legacy"` for these [exchanges](../site/star/current.mjs).
+The [optical bench](https://protonk.github.io/knell/paper/bench/) keeps
+this preparation. [How the crystal takes a strain](FORMATION.md)
+describes the catches in the two new stars.
 
 ## Set the terms first
 

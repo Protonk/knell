@@ -1,7 +1,8 @@
 import { home, sector } from "./orbit.mjs";
 import { n, prepare, view } from "./engine.mjs";
 import { circuit, compare, receipt } from "./circuit.mjs";
-import * as flow from "./exposure.mjs";
+import * as flow from "./exposure.mjs?v=4";
+import { centre, sphere } from "./shell.mjs";
 import { createGlass } from "./glass.mjs";
 
 const find = (selector) => document.querySelector(selector);
@@ -20,7 +21,29 @@ const sum = (array) => array.reduce((a, b) => a + b, 0);
 const names = { control: "Control", close: "Closure", forward: "Forward" };
 const query = new URLSearchParams(location.search);
 const lab = query.has("lab") || query.has("site");
-const opening = lab ? circuit(prepare()) : flow.begin();
+const requested = query.get("model");
+const model = requested === "B" || requested === "legacy" ? requested : "A";
+const graph = lab ? null : sphere();
+function address(value) {
+  return /^(0|[1-9]\d*)$/.test(value) && Number(value) < graph.M;
+}
+function inlets() {
+  const values = query.getAll("reverse");
+  if (!values.length || lab) return [];
+  if (values.length !== 1 || (requested !== null && requested !== "A")) {
+    return null;
+  }
+  if (query.getAll("model").length > 1) return null;
+  const sites = values[0].split(",");
+  if (new Set(sites).size !== sites.length || !sites.every(address)) {
+    return null;
+  }
+  return sites.map(Number);
+}
+const reverseInlets = inlets();
+const opening = lab
+  ? circuit(prepare())
+  : flow.begin(graph, { model, reverseInlets: reverseInlets ?? [] });
 let trial, selected, running, frames, position, previous;
 let paused;
 
@@ -421,6 +444,21 @@ find("#change").onclick = () => {
 find("#control").onclick = () =>
   select(selected === "control" ? "forward" : "control");
 reset();
+// A worked example opens before the strike. Reset clears the suggested aim.
+if (!lab && query.has("hold")) {
+  paused = true;
+  const aims = query.getAll("aim");
+  if (reverseInlets && aims.length === 1 && address(aims[0])) {
+    const site = Number(aims[0]);
+    const point = centre(site, graph.side);
+    if (glass?.project(point)?.visible) {
+      target = { site, point };
+      armed = true;
+    }
+  }
+  controls();
+  paint();
+}
 const valid = (key) =>
   /^\d+$/.test(query.get(key)) && Number(query.get(key)) < n;
 if (valid("site")) {

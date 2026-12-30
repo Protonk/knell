@@ -1,8 +1,10 @@
 # Following a blue departure
 
-Run `deno run tools/witness.mjs` from the checkout. It checks a flat control,
-a live sphere sample, a sealed vent and matched strikes without calling
-the renderer.
+These readings use the [original preloaded star](https://protonk.github.io/knell/star/?v=4&model=legacy).
+Run `deno run tools/witness.mjs` from the checkout for the flat control,
+sphere sample, sealed vent and matched strikes. Try the same vent on
+the [optical bench](https://protonk.github.io/knell/paper/bench/).
+The [formation study](FORMATION.md) follows the new preparations.
 
 On `slab(8, 4)` with `wind: 0, jet: 8`, two blue quanta leave cell 2 at
 step 5. Sealing vent 2 removes that departure. Two blue quanta then leave

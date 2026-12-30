@@ -12,7 +12,12 @@ import {
 import { begin, opening } from "../site/star/exposure.mjs";
 
 function flatRun(options = {}, reverse = false) {
-  const s = prepare(slab(8, 4), { wind: 0, jet: 8, ...options });
+  const s = prepare(slab(8, 4), {
+    model: "legacy",
+    wind: 0,
+    jet: 8,
+    ...options,
+  });
   const total = inspect(s).total, frames = [];
   for (let k = 1; k <= 12; k++) {
     step(s, reverse);
@@ -78,7 +83,7 @@ function blueSources(s, target) {
 function sphereSample(blocked = -1, target = 980) {
   let prior;
   const g = sphere(),
-    s = prepare(g, { blocked }),
+    s = prepare(g, { model: "legacy", blocked }),
     total = inspect(s).total,
     samples = [];
   for (let t = 1; t <= opening; t++) {
@@ -125,7 +130,7 @@ assert.deepEqual(sealed980.samples.map((x) => x.outputBlue), sealedExposure);
 assert.equal(open980.samples.reduce((a, x) => a + x.outputBlue, 0), 43);
 assert.equal(sealed980.samples.reduce((a, x) => a + x.outputBlue, 0), 61);
 const g = sphere(),
-  initial = begin(g),
+  initial = begin(g, { model: "legacy" }),
   before = copy(initial.live.state),
   hit = copy(before),
   control = copy(before);
@@ -157,8 +162,8 @@ assert.deepEqual(one.map((r) => r.samples.map((x) => x.outputBlue)), [[
   0,
   2,
 ], [0, 0, 0, 0]]);
-const s = prepare(g);
-const clear = prepare(g, { air: false });
+const s = prepare(g, { model: "legacy" });
+const clear = prepare(g, { model: "legacy", air: false });
 for (let t = 1; t <= opening; t++) {
   step(s);
   step(clear);

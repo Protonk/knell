@@ -32,11 +32,85 @@
 <body>
 <h1 id="knell">Knell</h1>
 <p><em>What can one erg open?</em></p>
-<p>Close the vent at the centre of <a href="https://protonk.github.io/knell/star/?v=3">the star</a>. <strong>More blue light gets out there.</strong> In the opening exposure, 43 blue quanta escape. With that vent sealed from the start, 61 escape. The gas can bring light from a neighbour.</p>
-<p>Try it on the <a href="https://protonk.github.io/knell/paper/bench/">optical bench</a>. At cell 980 switch between Open and Seal vent. Then try Zero. Give this camera no light and the whole surface disappears.</p>
-<p>Can a disturbance open a passage that was closed when it set out? Can it make taking that passage necessary? We built two experiments. In the crystal, a failing bolt can release enough energy to break another bolt and change the route of a current. The local rules specify one response to each complete set of arrivals. In the smaller <a href="https://protonk.github.io/knell/star/?lab">belt experiment</a>, two different responses can survive even when we specify every integer.</p>
+<p>Open <a href="https://protonk.github.io/knell/star/?v=4&amp;hold&amp;aim=2928&amp;reverse=2928">one star</a> and <a href="https://protonk.github.io/knell/star/?v=4&amp;hold&amp;aim=2928&amp;reverse=2928,2968">the other</a>. Both are still. Both mark the same place, cell 2928, high on the right. Press <strong>Punch</strong> once in each. Then press <strong>Release</strong> to let them turn.</p>
+<p>The same bar breaks in each star. In one, the fracture stops there. In the other, <strong>79 bars break</strong>. The image shows the escaping light. The <a href="https://github.com/Protonk/knell/blob/main/tools/local-feed.mjs">comparison</a> counts the breaks.</p>
+<p>Each strike adds one erg. Before the strike the stars had the same number of grains, the same total energy and the same light escaping in each band at every cell. Even the struck patch was identical. The difference lay one patch away.</p>
+<h2 id="0-what-holds-the-star-together">0. What holds the star together?</h2>
+<p>Two courses of teeth slide past one another. When a grain lodges between them it makes a catch. Slide the courses again and the catch strains. A bar carries three such catches. We can start with empty bars and let a current supply the grains.</p>
+<p>Give the sliding mechanism five ergs. Call the offset between the courses <em>x</em>, measured in whole teeth. A catch made at offset <em>s</em> stores (<em>x</em> − <em>s</em>)² ergs. The mechanism pays for each increase and recovers each decrease. A grain keeps its own erg even while bound. Define one erg to be 256 quanta.</p>
+<h3 id="what-a-measurement-misses">What a measurement misses</h3>
+<p>Start with two simpler preparations. In <a href="https://protonk.github.io/knell/star/?v=4&amp;hold&amp;aim=2928">A</a> every inlet points one way. In <a href="https://protonk.github.io/knell/star/?v=4&amp;model=B&amp;hold&amp;aim=2928">B</a> we turn every inlet around. At 2928 the gas supplies one grain on each of exchanges 5, 6 and 7. The third trips the loading mechanism. Run it with the inlet the other way round and the first two catches trade places.</p>
+<table>
+<thead>
+<tr>
+<th>Star</th>
+<th style="text-align: right;">Left</th>
+<th style="text-align: right;">Middle</th>
+<th style="text-align: right;">Right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+1</td>
+<td style="text-align: right;">−1</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">+1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">−1</td>
+</tr>
+</tbody>
+</table>
+<p>These are the offsets at capture. At the last capture the first two catches have stretched by one tooth and two, in some order. That takes all five ergs. Returning the courses to zero puts three back in the mechanism. Both bars keep two.</p>
+<p>In fact, move either bar to <em>any</em> allowed offset while all catches hold. Its energy is always</p>
+<blockquote>
+<p><em>x</em>² + (<em>x</em> − 1)² + (<em>x</em> + 1)² = 3<em>x</em>² + 2 ergs.</p>
+</blockquote>
+<p><a href="https://github.com/Protonk/knell/blob/main/Knell/Formation.lean">Lean</a> proves this arithmetic. The sum loses the identity of the catch that took each strain. The next blow lands on the <strong>left</strong>.</p>
+<h3 id="one-tooth-matters">One tooth matters</h3>
+<p>The bar lets go only with all three catches engaged and a positive impulse. Add the number of grains waiting in the crust, the whole ergs of impulse and the stretch in teeth at the left catch. The sum must exceed four. This local rule is an assumption.</p>
+<p>At the opening, after 128 exchanges, three grains wait in the crust at 2928. In A, 3 + 1 + 0 = 4. In B, 3 + 1 + 1 = 5. Both spend the incoming erg on red light. B also frees three grains, gives one erg of strain to red and sends a quarter erg to each neighbour. This breaks the bar at 2968. Its neighbours 2967 and 3008 follow. After the fourth exchange no shock remains.</p>
+<p>The <a href="https://github.com/Protonk/knell/blob/main/paper/FORMATION.md">formation study</a> traces each delivery, the loading strokes and the payments. For each punch we also continue an untouched copy. Call a new failure with paid release a <strong>quake</strong>. For <strong>quiet</strong> require an intact structure, no outstanding impulse and agreement of the material and flow with that copy. A red flash can accompany either result.</p>
+<p>At <a href="https://protonk.github.io/knell/star/?v=4&amp;hold&amp;aim=1517">1517 in A</a> and <a href="https://protonk.github.io/knell/star/?v=4&amp;model=B&amp;hold&amp;aim=1517">1517 in B</a> the outcome reverses. One bar breaks in A. B stays quiet. At 980, in the centre of the disk, both stay quiet. Each of these comparisons starts afresh at exchange 128. Reload the links to repeat the aim. Reset clears it.</p>
+<h3 id="one-neighbour">One neighbour</h3>
+<p>Now return to the first two stars. Start each from A. In both, turn the inlet at 2928 before any grain moves. In the second, also turn the inlet at 2968, just to its north. Once the grains have lodged, the only mechanical difference between the preparations is the exchange of two rest positions at 2968.</p>
+<p>The first break sends 64 quanta to that neighbour. By the time they arrive, four grains wait in its crust. A quarter erg contributes zero whole ergs to the test. The impulse is positive, so the left catch decides. A relaxed catch holds at four. A stretch of one tooth makes five.</p>
+<table>
+<thead>
+<tr>
+<th>Reversed inlets in A</th>
+<th style="text-align: right;">Losses at 4</th>
+<th style="text-align: right;">At 16</th>
+<th style="text-align: right;">At 192</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://protonk.github.io/knell/star/?v=4&amp;hold&amp;aim=2928&amp;reverse=2928">2928</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><a href="https://protonk.github.io/knell/star/?v=4&amp;hold&amp;aim=2928&amp;reverse=2928,2968">2928 and 2968</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">79</td>
+</tr>
+</tbody>
+</table>
+<p>The first exposure covers the first four exchanges after the strike. In the longer run the last break occurs on exchange 25 after the strike. Each bar releases two ergs. All 158 ergs were in the bars before they broke. The <a href="https://github.com/Protonk/knell/blob/main/tools/local-feed.mjs">test</a> tries all sixteen subsets of the four addresses that broke in B. We chose those addresses after seeing B's result. These cases show what is possible. They give no estimate of how often a fracture will spread.</p>
+<h3 id="what-reaches-the-surface">What reaches the surface?</h3>
+<p>At the opening of each star, the <a href="https://github.com/Protonk/knell/blob/main/tools/formation.mjs">comparison</a> checks all 28,800 outgoing counts, three per cell. They sum to 0 red, 3,256 green and 139,135 blue quanta. Each star accounts for 76,800 grains and 10,098,278,400 quanta including escape.</p>
+<p>After the punch at 2928 the four broken bars in B have paid eight ergs. The changed passages keep redirecting the current. By 192 exchanges after the strike, the latest exposure differs from its untouched counterpart at 7,702 cells. Over the whole run <strong>9,832 fewer quanta have escaped</strong>. More energy is still inside.</p>
+<p>The star on the front page is <a href="https://protonk.github.io/knell/star/?v=4">A</a>. In the <a href="https://protonk.github.io/knell/star/?v=4&amp;model=B">other star</a> you can try any patch under the same rules. We supply the sliding mechanism, the orientation of its inlet and the pressure threshold. The rule for release reads the geometry that the flow has made. Knowing the entire local state fixes the response. In the smaller <a href="https://protonk.github.io/knell/star/?lab">belt experiment</a> two different responses can survive even when we specify every integer.</p>
 <p>Knell is arithmetic. We make no prediction about the crust of a neutron star.</p>
 <h2 id="1-where-the-blue-came-from">1. Where the blue came from</h2>
+<p>Keep the <a href="https://protonk.github.io/knell/star/?v=4&amp;model=legacy">original preloaded star</a> as an optical control. Its bolts carry twelve ergs apiece from the outset. Close the vent at the centre. <strong>More blue light gets out there.</strong> In the opening exposure, 43 blue quanta escape. With that vent sealed from the start, 61 escape. The gas can bring light from a neighbour.</p>
+<p>Try it on the <a href="https://protonk.github.io/knell/paper/bench/">optical bench</a>. At cell 980 switch between Open and Seal vent. Then try Zero. Give this camera no light and the whole surface disappears.</p>
 <p>Start with a flat crystal, eight columns across and four high. Number the first row 0 to 7 and the next 8 to 15. Opposite edges meet. Each address has an ocean below, a pierced guide in the crust and gas above. A grain can pass between neighbours and between layers. Put eight grains at address 0 heading east. The other columns have the same stores and empty lanes.</p>
 <p>One grain rises, then another. They meet in the eastbound lane at 2. The guide admits one straight through and vents the excess. The venting grain keeps its own energy. The column pays sixteen quanta from its reserve for a blue packet. In the gas, two quanta return to storage, two leave the system here and twelve travel north. On their next encounter those twelve leave through address 10.</p>
 <p>The <a href="https://github.com/Protonk/knell/blob/main/tools/current.mjs">plate test</a> changes one condition at a time. The entries count only escaping blue. Each column heading gives the exchange number and the address.</p>
@@ -78,7 +152,7 @@
 </table>
 <p>With the plug, the next vent east supplies the displaced trail. Turning the crystal leaves all sites dark in blue through the fourteen exchanges tested. Transparent gas lets all sixteen out at once. These are four ways of spending an identical initial inventory.</p>
 <p>For <em>p</em> quanta in one band meeting occupied gas, the <a href="https://github.com/Protonk/knell/blob/main/site/star/current.mjs">rule</a> returns ⌊<em>p</em>/8⌋, carries ⌊3<em>p</em>/4⌋ sideways and lets the rest escape. <a href="https://github.com/Protonk/knell/blob/main/Knell/Current.lean">Lean</a> proves that the first two shares fit, that all three add to <em>p</em> and that a positive arrival always lets something out. The <a href="https://github.com/Protonk/knell/blob/main/tools/balance.mjs">comparison</a> checks the running arithmetic against Lean for all 4,097 inputs from 0 through 4,096. The choice of shares, the fluid law, fracture and the picture lie outside this proof.</p>
-<h2 id="2-close-the-shell">2. Close the shell</h2>
+<h2 id="2-close-the-shell-of-the-control">2. Close the shell of the control</h2>
 <p>Use six <a href="https://github.com/Protonk/knell/blob/main/site/star/shell.mjs">square charts</a> of 40 × 40 columns. Carry the heading through the opposite port on entering a new chart. Every column starts with six grains heading east and two north in its local chart. Each grain brings one erg, or 256 quanta. Supply each column with a 12-erg bolt, a reserve of 1,048,576 quanta and an east-facing vane in the gas. All bolts hold. All guides run east–west. All outlets have the same capacity. There are 76,800 grains and <strong>10,115,481,600 quanta</strong> in the preparation.</p>
 <p>Ocean pairs meeting head-on turn onto the other axis. A lane of two or more lifts one grain. In the crust, a grain travelling along the guide can go straight. Excess grains can vent and supply blue light. Across the guide, venting supplies green. Excess beyond the vent's capacity must drop or turn. A bundle rising into the gas takes the direction of its vane. Each passing grain turns the vane a quarter turn for the next bundle. The gas sends grains back through the crust, retaining their arrival headings. <a href="https://github.com/Protonk/knell/blob/main/paper/CURRENT.md">The neighbour that shines</a> gives the full rules.</p>
 <p>Each encounter waits for a complete set of arrivals, including empty offers. Outgoing consignments belong to the next encounter. This is a strong synchronisation assumption. It lets us compare histories by counting completed exchanges. The <a href="https://github.com/Protonk/knell/blob/main/tools/browser.mjs">replay</a> also visits columns in reverse order and checks for the same stocks and departures. Neither the count nor the direction of the scan enters the local rule.</p>
@@ -86,11 +160,11 @@
 <p>At column 1 after 126 exchanges there are two eastbound grains and one westbound grain in the crust. One eastbound grain vents. The reserve falls from 1,048,113 to 1,048,097. On exchange 128 the gas returns two of the sixteen blue quanta to the reserve. Two escape. The <a href="https://github.com/Protonk/knell/blob/main/tools/witness.mjs">witness</a> repeats the calculation with this vent sealed from launch. The two escaping quanta disappear. Make the gas transparent instead and all sixteen escape.</p>
 <p>The <a href="https://github.com/Protonk/knell/blob/main/site/star/exposure.mjs">opening exposure</a> adds departures from exchanges 125 through 128 at each cell. At 1 the sum falls from two to zero when sealed. At 980 it rises from 43 to 61. A sealed cell cannot supply local blue. The light reaching us there had to pass through the surrounding medium. Once packets merge we can count them by band but can lose their individual routes.</p>
 <p>The <a href="https://github.com/Protonk/knell/blob/main/paper/LIGHT.md">camera</a> samples neighbouring cells, mixes bands and compresses bright values. The ring and dot are a separate overlay. A screen pixel may include light from several cells. Use the cell readings on the bench to check the numbers. The reserves are finite. An open lane with an empty reserve can still pass grains in the dark.</p>
-<h2 id="3-one-erg">3. One erg</h2>
-<p>In the <a href="https://protonk.github.io/knell/star/?v=3">live view</a>, Command holds the spin and Release resumes it. While disarmed, you can drag the held star to turn it freely. The spinning star ignores touches until you arm.</p>
+<h2 id="3-one-erg-in-the-preloaded-star">3. One erg in the preloaded star</h2>
+<p>In the <a href="https://protonk.github.io/knell/star/?v=4&amp;model=legacy">preloaded view</a>, Command holds the spin and Release resumes it. While disarmed, you can drag the held star to turn it freely. The spinning star ignores touches until you arm.</p>
 <p>Press Arm, then touch the crust, still or spinning. A ring and dot mark the point at once. Slide or touch again to aim elsewhere. While armed, dragging only aims. The mark follows the material, even over the limb.</p>
 <p>Only Punch deposits the erg, at the contact then on display. A smaller amber ring marks the strike. The machine keeps an untouched copy of that state and advances it alongside the struck one.</p>
-<p>The test for a <strong>quake</strong> is loss of a loaded bolt with release where the matched bolt holds. Let <em>P</em> count the grains in the crust of one column. Let <em>J</em> count the incident heat and incoming shocks in quanta. A loaded bolt fails precisely when</p>
+<p>In this control the test for a <strong>quake</strong> is loss of a loaded bolt with release where the matched bolt holds. Let <em>P</em> count the grains in the crust of one column. Let <em>J</em> count the incident heat and incoming shocks in quanta. A loaded bolt fails precisely when</p>
 <blockquote>
 <p><em>J</em> &gt; 0 and <em>P</em> + ⌊<em>J</em>/256⌋ &gt; 4.</p>
 </blockquote>
@@ -171,7 +245,7 @@
 </table>
 <p>The bolts released 1,094 × 3,072 = 3,360,768 quanta. The total grew by just 256. Returned light credits the reserves and can be spent again. Counting gross emission as a second boundary loss would overcharge the star.</p>
 <h3 id="what-moves">What moves?</h3>
-<p>The crystal has 9,600 addresses. A point in crust coordinates belongs to a cell on one of the six charts. The <a href="https://github.com/Protonk/knell/blob/main/tools/browser-pair.mjs">latitude test</a> strikes (0, 0.6, 0.8) and (0, −0.6, 0.8). In the belt both points mean tooth 0. Here they mean cells 1420 and 220, with four and five crust grains. At the 192-exchange comparison they have lost two and four bolts.</p>
+<p>The crystal has 9,600 addresses. A point in crust coordinates belongs to a cell on one of the six charts. The <a href="https://github.com/Protonk/knell/blob/main/tools/browser-pair.mjs">latitude test</a> strikes (0, 0.6, 0.8) and (0, −0.6, 0.8). In the belt both points mean tooth 0. In the preloaded star they mean cells 1420 and 220, with four and five crust grains. At the 192-exchange comparison they have lost two and four bolts.</p>
 <p>The viewing angle advances one turn per 192 exchanges. Punch takes a fresh exposure of four exchanges <strong>with the angle held</strong>, even when paused. Release resumes from that angle. A full turn after the first response therefore ends 196 exchanges after the strike. The table compares at 192 from the strike. Neither count controls the material. The viewing turn gives no evidence of rigid rotation of the fluid. The belt supplies a separate mechanical winding test.</p>
 <p>The fracture reaches neighbours under a single specified law. Once the arrivals are fixed, there is no contest between two responses. Nor does the size of the release measure a search. To see what it costs to preserve a genuine alternative, return to the control.</p>
 <h2 id="4-the-belt-experiment">4. The belt experiment</h2>
@@ -284,14 +358,21 @@
 <p>On the crust side of the contact everything agrees. The packet total also agrees. With red present, closure is possible. Without red, only the bridge is legal and release shares (12, 0) as (6, 6). Any rule that must recover the <strong>set of legal responses</strong> from this contact needs at least two distinguishable reports from the packet. A single bit saying whether red is present suffices for this pair.</p>
 <p>That bit travelled from the preparation. The harder experiment is to generate a closing event elsewhere during the run and show which distinction must reach this contact before closure. The belt has no such second event. The crystal can send a shock from another column, yet no shutter competes for its catch. Combining the two tests remains open.</p>
 <h2 id="6-repeat-the-experiment">6. Repeat the experiment</h2>
-<p>In a <a href="https://github.com/Protonk/knell">checkout</a> with Lean 4.33.1 and Deno 2 or Node 22+, run <a href="https://github.com/Protonk/knell/blob/main/check">the checks</a> from the root. The second command compares the upper-right strike with its control. The third prints the two belt endings.</p>
+<p>Use the <a href="https://protonk.github.io/knell/knell.zip">source archive</a> or check out the <a href="https://protonk.github.io/knell/revision.txt">published revision</a> in the <a href="https://github.com/Protonk/knell">repository</a>. With Lean 4.33.1 and Deno 2 or Node 22+, run <a href="https://github.com/Protonk/knell/blob/main/check">the checks</a> from the root. Run the plate and sphere comparisons, then repeat the strike at 2928 in each star. The last command prints the two belt endings.</p>
 <pre><code>./check
-deno run tools/browser.mjs --site 2928 --at 128 --after 192
+deno run tools/formation.mjs
+deno run tools/twins.mjs
+deno run tools/local-feed.mjs
+deno run tools/browser.mjs --site 2928 --reverse 2928
+deno run tools/browser.mjs --site 2928 --reverse 2928,2968
+deno run tools/browser.mjs --model A --site 2928 --at 128 --after 192
+deno run tools/browser.mjs --model B --site 2928 --at 128 --after 192
+deno run tools/browser.mjs --model legacy --site 2928 --at 128 --after 192
 deno run tools/turn.mjs --site 0</code></pre>
-<p>With Node replace <code>deno run</code> by <code>node</code>. Vary <code>--site</code> to test another cell. Set <code>--after 32</code> to catch the impulse in flight. The <a href="https://github.com/Protonk/knell/blob/main/tools/browser.mjs">comparison tool</a> checks the whole material state and each cell's exposure against an independent traversal at the stated contact, at the first response and at the requested horizon. The <a href="https://github.com/Protonk/knell/blob/main/tools/web.js">browser test</a> operates the live controls. The <a href="https://github.com/Protonk/knell/blob/main/README.md">README</a> gives the procedure to compare your browser receipt with the headless replay.</p>
+<p>With Node replace <code>deno run</code> by <code>node</code>. Vary <code>--site</code> to test another cell. Set <code>--after 32</code> in the preloaded run to catch its impulse in flight. The <a href="https://github.com/Protonk/knell/blob/main/tools/browser.mjs">comparison tool</a> checks the whole material state and each cell's exposure against an independent traversal at the stated contact, at the first response and at the requested horizon. The <a href="https://github.com/Protonk/knell/blob/main/tools/web.js">browser test</a> operates the live controls. The <a href="https://github.com/Protonk/knell/blob/main/README.md">README</a> gives the procedure to compare your browser receipt with the headless replay.</p>
 <p>The belt turn test compares the <a href="https://github.com/Protonk/knell/blob/main/site/star/circuit.mjs">browser's circuit</a> with a separate headless traversal of the same rules on all 48 sectors at the opening contact. The <a href="https://github.com/Protonk/knell/blob/main/tools/orbit.mjs">camera test</a> checks how a point maps to a sector.</p>
 <p>In the <a href="https://protonk.github.io/knell/star/?lab">belt lab</a> you can inspect a completed turn and compare its untouched control. Try the <a href="https://protonk.github.io/knell/star/?site=0">worked punch</a> there and switch to closure at the same contact.</p>
-<p>The <a href="https://github.com/Protonk/knell/blob/main/paper/CURRENT.md">crystal study</a> and the <a href="https://github.com/Protonk/knell/blob/main/paper/WITNESS.md">witness</a> trace the new exchanges. The companion studies give source paths, full revisions and changes of assumption. <a href="https://github.com/Protonk/knell/blob/main/paper/ROOTS.md">What came back?</a> follows Ordinary, Swirl and Widdershins. <a href="https://github.com/Protonk/knell/blob/main/paper/FLOW.md">What crosses one face?</a> follows A Pulso. The <a href="https://github.com/Protonk/knell/blob/main/paper/LIGHT.md">optical study</a> follows Red Sky. <a href="https://github.com/Protonk/knell/blob/main/paper/TURN.md">One course, two ways home</a> gives the geometry, retracing and packet controls.</p>
+<p>The <a href="https://github.com/Protonk/knell/blob/main/paper/CURRENT.md">crystal study</a> and the <a href="https://github.com/Protonk/knell/blob/main/paper/WITNESS.md">witness</a> trace the preloaded control. The companion studies give source paths, full revisions and changes of assumption. <a href="https://github.com/Protonk/knell/blob/main/paper/ROOTS.md">What came back?</a> follows Ordinary, Swirl and Widdershins. <a href="https://github.com/Protonk/knell/blob/main/paper/FLOW.md">What crosses one face?</a> follows A Pulso. The <a href="https://github.com/Protonk/knell/blob/main/paper/LIGHT.md">optical study</a> follows Red Sky. <a href="https://github.com/Protonk/knell/blob/main/paper/TURN.md">One course, two ways home</a> gives the geometry, retracing and packet controls.</p>
 <p>Regenerate this <a href="https://protonk.github.io/knell/paper/">reading copy</a> from the <a href="https://github.com/Protonk/knell/blob/main/paper/KNELL.md">manuscript</a> with Pandoc 3.12.1.</p>
 <pre><code>pandoc -s -f gfm -M lang=en \
   -M pagetitle=&#39;Knell · What can one erg open?&#39; \
@@ -299,6 +380,6 @@ deno run tools/turn.mjs --site 0</code></pre>
   paper/KNELL.md -o site/paper/index.html</code></pre>
 <hr />
 <p><strong>NA64*.</strong> The name borrows a number from <a href="https://en.wikipedia.org/wiki/NA63_experiment">NA63</a> and adds one. In the <a href="https://cds.cern.ch/record/2847545/files/Publication.pdf">CERN measurement</a> a 200 GeV electron beam met an aligned germanium crystal. The <a href="https://link.aps.org/pdf/10.1103/PhysRevLett.130.071601">beam</a> supplied the relativistic boost. <a href="https://home.cern/science/experiments/na63/">The experiment</a> suggested a question about what alignment can make accessible at fixed incident energy. Here the gain comes from stores in the preparation. <a href="https://home.cern/science/experiments/na64/">CERN's NA64</a> searches for new particles.</p>
-<p><a href="https://protonk.github.io/knell/">Knell</a> · <a href="https://protonk.github.io/knell/star/?v=3">Star</a> · <a href="https://protonk.github.io/knell/paper/bench/">Bench</a> · <a href="https://protonk.github.io/knell/star/?lab">Belt lab</a> · <a href="https://github.com/Protonk/knell">Source</a></p>
+<p><a href="https://protonk.github.io/knell/">Knell</a> · <a href="https://protonk.github.io/knell/star/?v=4">A</a> · <a href="https://protonk.github.io/knell/star/?v=4&amp;model=B">B</a> · <a href="https://protonk.github.io/knell/paper/bench/">Bench</a> · <a href="https://protonk.github.io/knell/star/?lab">Belt lab</a> · <a href="https://github.com/Protonk/knell">Source</a></p>
 </body>
 </html>

@@ -16,10 +16,23 @@ function ledger(s) {
   assert.equal(book.total, s.incoming);
   const add = (a, b) => a + b;
   assert.equal(s.emitted, book.received + book.escaped + s.beam.reduce(add, 0));
-  assert.equal(
-    book.stored,
-    12 * erg * (s.graph.M - book.broken) + s.reserve.reduce(add, 0),
-  );
+  assert.equal(book.excitation, s.reserve.reduce(add, 0));
+  if (s.jig) {
+    assert.equal(book.driver, s.work.reduce(add, 0));
+    assert.equal(book.elastic, s.load.reduce(add, 0));
+    assert.equal(book.hopper, s.mobile.reduce(add, 0));
+    assert.equal(book.bound, s.bound.reduce(add, 0));
+    assert.equal(
+      book.stored,
+      book.driver + book.elastic + book.excitation +
+        (book.hopper + book.bound) * erg,
+    );
+  } else {
+    assert.equal(
+      book.stored,
+      12 * erg * (s.graph.M - book.broken) + book.excitation,
+    );
+  }
   for (let i = 0; i < s.graph.M; i++) {
     const j = 4 * i;
     assert.equal(
@@ -83,7 +96,7 @@ for (const bad of [{ wind: 1 }, { feed: -1 }, { jet: 65 }, { axis: 2 }]) {
 }
 // Equality holds. Shift three grains, then four, into the vertical throat.
 for (const [wind, loss] of [[3, 0], [4, 1]]) {
-  const state = prepare(slab(4, 4), { wind: 0, jet: wind });
+  const state = prepare(slab(4, 4), { model: "legacy", wind: 0, jet: wind });
   state.fluid[0] = 0;
   state.fluid[6 * state.graph.M + 4] = wind;
   punch(state, 0);
@@ -91,7 +104,8 @@ for (const [wind, loss] of [[3, 0], [4, 1]]) {
   assert.equal(ledger(state).broken, loss);
 }
 
-const shell = sphere(40), opening = advance(prepare(shell), 128);
+const shell = sphere(40),
+  opening = advance(prepare(shell, { model: "legacy" }), 128);
 const control = copy(opening),
   quiet = punch(copy(opening), 820),
   active = punch(copy(opening), 4020);
@@ -113,7 +127,7 @@ console.log("Site 4020 broken counts at depths 1,2,4,8,16,24,48", counts);
 console.log("Control and site 820 intact. Inventory", ledger(active));
 
 // No incident energy and no carrier means darkness, even with a full reserve.
-const blank = advance(prepare(slab(5, 4), { wind: 0 }), 16);
+const blank = advance(prepare(slab(5, 4), { model: "legacy", wind: 0 }), 16);
 assert.equal(ledger(blank).emitted, 0);
 assert.equal(blank.light.some(Boolean), false);
 for (
@@ -123,7 +137,7 @@ for (
     jet: 64,
   }]
 ) {
-  const s = prepare(slab(5, 4), options);
+  const s = prepare(slab(5, 4), { model: "legacy", ...options });
   for (let h = 0; h < 64; h++) {
     if (h === 6) punch(s, 0);
     const before = s.load.reduce((x, y) => x + y);

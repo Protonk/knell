@@ -1,4 +1,4 @@
-import { begin, depth, opening } from "../../star/exposure.mjs";
+import { begin, depth, opening } from "../../star/exposure.mjs?v=4";
 import { createGlass } from "../../star/glass.mjs";
 
 const find = selector => document.querySelector(selector);
@@ -41,7 +41,7 @@ function start() {
   const glass = createGlass(canvas);
   if (!glass) return;
   const gl = canvas.getContext("webgl2");
-  const { state: { graph }, light } = begin().live;
+  const { state: { graph }, light } = begin(undefined, { model: "legacy" }).live;
   const test = new Float64Array(light.length);
   let mode = "open", target, sealed, changed;
   main.hidden = false;
@@ -64,7 +64,7 @@ function start() {
     }
     const { site } = target;
     if (mode === "seal" && !sealed) {
-      sealed = begin(graph, { blocked: site }).live.light;
+      sealed = begin(graph, { model: "legacy", blocked: site }).live.light;
       changed = 0;
       for (let i = 0; i < light.length; i += 3) {
         if (light[i] !== sealed[i] || light[i+1] !== sealed[i+1] || light[i+2] !== sealed[i+2]) changed++;

@@ -23,7 +23,27 @@ import {
 const args = typeof Deno === "undefined" ? process.argv.slice(2) : Deno.args;
 const value = (key) =>
   args.includes(key) ? args[args.indexOf(key) + 1] : undefined;
-const receipt = value("--record") ? JSON.parse(value("--record")) : null;
+const recordArg = value("--record");
+const receipt = recordArg ? JSON.parse(recordArg) : null;
+const reverseArg = value("--reverse");
+const parsedReverse = reverseArg === undefined
+  ? []
+  : reverseArg.split(",").map((site) => {
+    assert(/^(0|[1-9]\d*)$/.test(site), "--reverse needs integer site indices");
+    return Number(site);
+  });
+const reverseInlets = receipt?.contact?.reverseInlets ?? parsedReverse;
+assert(
+  reverseInlets.every(Number.isSafeInteger) &&
+    reverseInlets.every((site, i) =>
+      site >= 0 && site < 9600 &&
+      (!i || reverseInlets[i - 1] < site)
+    ),
+  "--reverse must list unique ascending site indices",
+);
+const model = receipt?.contact?.model ??
+  (receipt ? "legacy" : value("--model") ?? "A");
+const options = { model, ...(reverseInlets.length ? { reverseInlets } : {}) };
 const graph = sphere();
 const site = receipt?.site ??
   Number(value("--site") ?? cell([0, 0, 1], graph.side));
@@ -51,8 +71,8 @@ function match(view, state, contacts) {
   assert.deepEqual(view.light, light);
 }
 
-const run = advance(begin(graph), at - opening);
-const dark = prepare(graph);
+const run = advance(begin(graph, options), at - opening);
+const dark = prepare(graph, options);
 match(run.live, dark, at);
 
 const record = strike(run, site);
@@ -64,12 +84,6 @@ assert.equal(
 );
 assert.equal(record.after.at, at + depth);
 assert.throws(() => strike(run, site));
-if (receipt) {
-  const { point, ...observed } = receipt;
-  assert.equal(cell(point, graph.side), site);
-  assert.deepEqual(record, observed);
-}
-
 // Test an equal horizon from the strike on both branches. The display
 // charges its first four exchanges even if the view is held still.
 advance(run, after - depth);
@@ -84,6 +98,72 @@ for (const { totals } of [trial, baseline]) {
 assert.equal(frame.at, at + after);
 assert.equal(baseline.totals.broken, 0);
 assert.equal(trial.totals.broken, fracture.failures);
-assert.equal(fracture.released, fracture.failures * 12 * erg);
+assert.equal(
+  fracture.released,
+  trial.totals.released - baseline.totals.released,
+);
 assert.equal(trial.totals.total - baseline.totals.total, erg);
+if (receipt && !receipt.contact?.model) {
+  assert.equal(cell(receipt.point, graph.side), site);
+  const totals = (x) =>
+    Object.fromEntries([
+      "mass",
+      "total",
+      "incoming",
+      "escaped",
+      "returned",
+      "emitted",
+      "received",
+      "broken",
+      "stored",
+      "heat",
+      "moving",
+      "radiation",
+    ].map((key) => [key, x[key]]));
+  const patch = (x) =>
+    Object.fromEntries([
+      "site",
+      "broken",
+      "load",
+      "heat",
+      "light",
+      "ocean",
+      "crust",
+      "gas",
+    ].map((key) => [key, x[key]]));
+  const sample = (x) => ({
+    totals: totals(x.totals),
+    bands: x.bands,
+    patch: x.patch ? patch(x.patch) : null,
+  });
+  const fracture = (x) =>
+    Object.fromEntries([
+      "failures",
+      "released",
+      "impulse",
+      "red",
+      "sameFlow",
+      "status",
+    ].map((key) => [key, x[key]]));
+  const frame = (x) => ({
+    side: x.side,
+    at: x.at,
+    exposure: x.exposure,
+    live: sample(x.live),
+    control: sample(x.control),
+    fracture: x.fracture ? fracture(x.fracture) : undefined,
+    changed: x.changed,
+  });
+  assert.deepEqual({
+    point: receipt.point,
+    site: record.site,
+    contact: { side: record.contact.side, at: record.contact.at },
+    before: sample(record.before),
+    after: frame(record.after),
+  }, receipt);
+} else if (receipt) {
+  const { point, ...observed } = receipt;
+  assert.equal(cell(point, graph.side), site);
+  assert.deepEqual(record, observed);
+}
 console.log(JSON.stringify({ record, after, frame }, null, 2));

@@ -35,10 +35,15 @@ jobs:
           node tools/shell.mjs
       - name: Check the crystal, exterior, and matched camera exposures
         run: |
+          node tools/formation.mjs
           node tools/current.mjs
+          node tools/twins.mjs
+          node tools/local-feed.mjs
           node tools/witness.mjs
           node tools/browser-pair.mjs
           node tools/browser.mjs --site 2928 --at 128 --after 192
+          node tools/browser.mjs --site 2928 --at 128 --after 192 --model B
+          node tools/browser.mjs --site 2928 --at 128 --after 192 --reverse 2928,2968
       - name: Replay the turn, both responses and the untouched control
         run: node tools/turn.mjs --site 0
       - name: Check the jam and search for contrary continuations

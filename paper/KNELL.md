@@ -2,26 +2,147 @@
 
 *What can one erg open?*
 
-Close the vent at the centre of [the star][star]. **More blue light
-gets out there.** In the opening exposure, 43 blue quanta escape.
-With that vent sealed from the start, 61 escape. The gas can bring
-light from a neighbour.
+Open [one star][first] and [the other][second]. Both are still.
+Both mark the same place, cell 2928, high on the right. Press
+**Punch** once in each. Then press **Release** to let them turn.
 
-Try it on the [optical bench][bench]. At cell 980 switch between Open and Seal vent.
-Then try Zero. Give this camera no light and the whole surface disappears.
+The same bar breaks in each star. In one, the fracture stops there.
+In the other, **79 bars break**. The image shows the escaping light.
+The [comparison][local] counts the breaks.
 
-Can a disturbance open a passage that was closed when it set out?
-Can it make taking that passage necessary? We built two experiments.
-In the crystal, a failing bolt can release enough energy to break
-another bolt and change the route of a current. The local rules
-specify one response to each complete set of arrivals. In the smaller
-[belt experiment][lab], two different responses can survive even when
-we specify every integer.
+Each strike adds one erg. Before the strike the stars had the same
+number of grains, the same total energy and the same light escaping
+in each band at every cell. Even the struck patch was identical.
+The difference lay one patch away.
+
+## 0. What holds the star together?
+
+Two courses of teeth slide past one another. When a grain lodges
+between them it makes a catch. Slide the courses again and the
+catch strains. A bar carries three such catches. We can start with
+empty bars and let a current supply the grains.
+
+Give the sliding mechanism five ergs. Call the offset between the
+courses *x*, measured in whole teeth. A catch made at offset *s*
+stores (*x* − *s*)² ergs. The mechanism pays for each increase
+and recovers each decrease. A grain keeps its own erg even while
+bound. Define one erg to be 256 quanta.
+
+### What a measurement misses
+
+Start with two simpler preparations. In [A][testa] every inlet
+points one way. In [B][testb] we turn every inlet around.
+At 2928 the gas supplies one grain on each of exchanges 5, 6 and 7.
+The third trips the loading mechanism. Run it with the inlet the
+other way round and the first two catches trade places.
+
+| Star | Left | Middle | Right |
+| --- | ---: | ---: | ---: |
+| A | 0 | +1 | −1 |
+| B | +1 | 0 | −1 |
+
+These are the offsets at capture. At the last capture the first two
+catches have stretched by one tooth and two, in some order. That
+takes all five ergs. Returning the courses to zero puts three back
+in the mechanism. Both bars keep two.
+
+In fact, move either bar to *any* allowed offset while all catches
+hold. Its energy is always
+
+> *x*² + (*x* − 1)² + (*x* + 1)² = 3*x*² + 2 ergs.
+
+[Lean][formedproof] proves this arithmetic. The sum loses the
+identity of the catch that took each strain. The next blow lands
+on the **left**.
+
+### One tooth matters
+
+The bar lets go only with all three catches engaged and a positive
+impulse. Add the number of grains waiting in the crust, the whole
+ergs of impulse and the stretch in teeth at the left catch. The
+sum must exceed four. This local rule is an assumption.
+
+At the opening, after 128 exchanges, three grains wait in the crust
+at 2928. In A, 3 + 1 + 0 = 4. In B, 3 + 1 + 1 = 5. Both spend the
+incoming erg on red light. B also frees three grains, gives one erg
+of strain to red and sends a quarter erg to each neighbour. This
+breaks the bar at 2968. Its neighbours 2967 and 3008 follow. After
+the fourth exchange no shock remains.
+
+The [formation study][formation] traces each delivery, the loading
+strokes and the payments. For each punch we also continue an
+untouched copy. Call a new failure with paid release a **quake**.
+For **quiet** require an intact structure, no outstanding impulse
+and agreement of the material and flow with that copy. A red flash
+can accompany either result.
+
+At [1517 in A][aother] and [1517 in B][bother] the outcome reverses.
+One bar breaks in A. B stays quiet. At 980, in the centre of the
+disk, both stay quiet. Each of these comparisons starts afresh at
+exchange 128. Reload the links to repeat the aim. Reset clears it.
+
+### One neighbour
+
+Now return to the first two stars. Start each from A. In both, turn
+the inlet at 2928 before any grain moves. In the second, also turn
+the inlet at 2968, just to its north. Once the grains have lodged,
+the only mechanical difference between the preparations is the
+exchange of two rest positions at 2968.
+
+The first break sends 64 quanta to that neighbour. By the time
+they arrive, four grains wait in its crust. A quarter erg contributes
+zero whole ergs to the test. The impulse is positive, so the left
+catch decides. A relaxed catch holds at four. A stretch of one
+tooth makes five.
+
+| Reversed inlets in A | Losses at 4 | At 16 | At 192 |
+| --- | ---: | ---: | ---: |
+| [2928][first] | 1 | 1 | 1 |
+| [2928 and 2968][second] | 4 | 46 | 79 |
+
+The first exposure covers the first four exchanges after the strike.
+In the longer run the last break occurs on exchange 25 after the
+strike. Each bar releases two ergs. All 158 ergs were in the bars
+before they broke. The [test][local] tries all sixteen subsets of
+the four addresses that broke in B. We chose those addresses after
+seeing B's result. These cases show what is possible. They give no
+estimate of how often a fracture will spread.
+
+### What reaches the surface?
+
+At the opening of each star, the [comparison][twincheck] checks all
+28,800 outgoing counts, three per cell. They sum to 0 red, 3,256
+green and 139,135 blue quanta. Each star accounts for 76,800 grains
+and 10,098,278,400 quanta including escape.
+
+After the punch at 2928 the four broken bars in B have paid eight
+ergs. The changed passages keep redirecting the current. By 192
+exchanges after the strike, the latest exposure differs from its
+untouched counterpart at 7,702 cells. Over the whole run **9,832
+fewer quanta have escaped**. More energy is still inside.
+
+The star on the front page is [A][star]. In the [other star][twin]
+you can try any patch under the same rules. We supply the sliding
+mechanism, the orientation of its inlet and the pressure threshold.
+The rule for release reads the geometry that the flow has made.
+Knowing the entire local state fixes the response. In the smaller
+[belt experiment][lab] two different responses can survive even
+when we specify every integer.
 
 Knell is arithmetic. We make no prediction about the crust of a
 neutron star.
 
 ## 1. Where the blue came from
+
+Keep the [original preloaded star][legacy] as an optical control.
+Its bolts carry twelve ergs apiece from the outset. Close the vent
+at the centre. **More blue light gets out there.** In the opening
+exposure, 43 blue quanta escape. With that vent sealed from the
+start, 61 escape. The gas can bring light from a neighbour.
+
+Try it on the [optical bench][bench]. At cell 980 switch between
+Open and Seal vent. Then try Zero. Give this camera no light and
+the whole surface disappears.
 
 Start with a flat crystal, eight columns across and four high. Number
 the first row 0 to 7 and the next 8 to 15. Opposite edges meet.
@@ -61,7 +182,7 @@ to *p* and that a positive arrival always lets something out. The
 all 4,097 inputs from 0 through 4,096. The choice of shares, the fluid
 law, fracture and the picture lie outside this proof.
 
-## 2. Close the shell
+## 2. Close the shell of the control
 
 Use six [square charts][shell] of 40 × 40 columns. Carry the heading
 through the opposite port on entering a new chart. Every column starts
@@ -112,9 +233,9 @@ A screen pixel may include light from several cells. Use the cell
 readings on the bench to check the numbers. The reserves are finite.
 An open lane with an empty reserve can still pass grains in the dark.
 
-## 3. One erg
+## 3. One erg in the preloaded star
 
-In the [live view][star], Command holds the spin and Release resumes
+In the [preloaded view][legacy], Command holds the spin and Release resumes
 it. While disarmed, you can drag the held star to turn it freely.
 The spinning star ignores touches until you arm.
 
@@ -127,7 +248,7 @@ Only Punch deposits the erg, at the contact then on display. A
 smaller amber ring marks the strike. The machine keeps an untouched
 copy of that state and advances it alongside the struck one.
 
-The test for a **quake** is loss of a loaded bolt with release where
+In this control the test for a **quake** is loss of a loaded bolt with release where
 the matched bolt holds. Let *P* count the grains in the crust of one
 column. Let *J* count the incident heat and incoming shocks in quanta.
 A loaded bolt fails precisely when
@@ -188,7 +309,7 @@ the star.
 The crystal has 9,600 addresses. A point in crust coordinates belongs
 to a cell on one of the six charts. The [latitude test][pair] strikes
 (0, 0.6, 0.8) and (0, −0.6, 0.8). In the belt both points mean tooth 0.
-Here they mean cells 1420 and 220, with four and five crust grains.
+In the preloaded star they mean cells 1420 and 220, with four and five crust grains.
 At the 192-exchange comparison they have lost two and four bolts.
 
 The viewing angle advances one turn per 192 exchanges. Punch takes
@@ -415,19 +536,27 @@ remains open.
 
 ## 6. Repeat the experiment
 
-In a [checkout][repo] with Lean 4.33.1 and Deno 2 or Node 22+, run
-[the checks][check] from the root. The second command compares the
-upper-right strike with its control. The third prints the two belt
-endings.
+Use the [source archive][archive] or check out the
+[published revision][revision] in the [repository][repo]. With Lean
+4.33.1 and Deno 2 or Node 22+, run [the checks][check] from the root.
+Run the plate and sphere comparisons, then repeat the strike at
+2928 in each star. The last command prints the two belt endings.
 
 ```
 ./check
-deno run tools/browser.mjs --site 2928 --at 128 --after 192
+deno run tools/formation.mjs
+deno run tools/twins.mjs
+deno run tools/local-feed.mjs
+deno run tools/browser.mjs --site 2928 --reverse 2928
+deno run tools/browser.mjs --site 2928 --reverse 2928,2968
+deno run tools/browser.mjs --model A --site 2928 --at 128 --after 192
+deno run tools/browser.mjs --model B --site 2928 --at 128 --after 192
+deno run tools/browser.mjs --model legacy --site 2928 --at 128 --after 192
 deno run tools/turn.mjs --site 0
 ```
 
 With Node replace `deno run` by `node`. Vary `--site` to test another
-cell. Set `--after 32` to catch the impulse in flight. The [comparison
+cell. Set `--after 32` in the preloaded run to catch its impulse in flight. The [comparison
 tool][browser] checks the whole material state and each cell's exposure
 against an independent traversal at the stated contact, at the first
 response and at the requested horizon. The [browser test][web] operates
@@ -443,7 +572,7 @@ In the [belt lab][lab] you can inspect a completed turn and compare its untouche
 [worked punch][punch] there and switch to closure at the same contact.
 
 The [crystal study][current] and the [witness][prooftrace] trace
-the new exchanges. The companion studies give source paths, full
+the preloaded control. The companion studies give source paths, full
 revisions and changes of assumption. [What came back?][roots] follows Ordinary,
 Swirl and Widdershins. [What crosses one face?][flow] follows A Pulso.
 The [optical study][light] follows Red Sky.
@@ -470,10 +599,24 @@ what alignment can make accessible at fixed incident energy. Here the
 gain comes from stores in the preparation. [CERN's NA64][na64] searches for
 new particles.
 
-[Knell][home] · [Star][star] · [Bench][bench] · [Belt lab][lab] · [Source][repo]
+[Knell][home] · [A][star] · [B][twin] · [Bench][bench] · [Belt lab][lab] · [Source][repo]
 
 [home]: https://protonk.github.io/knell/
-[star]: https://protonk.github.io/knell/star/?v=3
+[archive]: https://protonk.github.io/knell/knell.zip
+[revision]: https://protonk.github.io/knell/revision.txt
+[star]: https://protonk.github.io/knell/star/?v=4
+[twin]: https://protonk.github.io/knell/star/?v=4&model=B
+[testa]: https://protonk.github.io/knell/star/?v=4&hold&aim=2928
+[testb]: https://protonk.github.io/knell/star/?v=4&model=B&hold&aim=2928
+[aother]: https://protonk.github.io/knell/star/?v=4&hold&aim=1517
+[bother]: https://protonk.github.io/knell/star/?v=4&model=B&hold&aim=1517
+[legacy]: https://protonk.github.io/knell/star/?v=4&model=legacy
+[first]: https://protonk.github.io/knell/star/?v=4&hold&aim=2928&reverse=2928
+[second]: https://protonk.github.io/knell/star/?v=4&hold&aim=2928&reverse=2928,2968
+[formation]: https://github.com/Protonk/knell/blob/main/paper/FORMATION.md
+[formedproof]: https://github.com/Protonk/knell/blob/main/Knell/Formation.lean
+[twincheck]: https://github.com/Protonk/knell/blob/main/tools/formation.mjs
+[local]: https://github.com/Protonk/knell/blob/main/tools/local-feed.mjs
 [lab]: https://protonk.github.io/knell/star/?lab
 [punch]: https://protonk.github.io/knell/star/?site=0
 [close]: https://protonk.github.io/knell/star/?site=0&path=close

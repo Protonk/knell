@@ -1,13 +1,20 @@
 # Knell · NA64* in your pocket
 
 [Visit Knell](https://protonk.github.io/knell/) ·
-[Punch the star](https://protonk.github.io/knell/star/?v=3) ·
+[Punch the star](https://protonk.github.io/knell/star/?v=4) ·
 [Read the paper](https://protonk.github.io/knell/paper/) ·
 [Try the optical bench](https://protonk.github.io/knell/paper/bench/)
 
-Can a disturbance open a passage that was closed when it set out?
-The blue light on this star comes from a current flowing through the
-crust. Give one patch an erg and watch what escapes through the gas.
+Two stars give off the same light at every corresponding patch.
+They have identical energy and grain counts. Give cell 2928 one erg.
+In [one star](https://protonk.github.io/knell/star/?v=4&hold&aim=2928&reverse=2928)
+one bar breaks. In [the other](https://protonk.github.io/knell/star/?v=4&hold&aim=2928&reverse=2928,2968)
+79 break. The struck patch starts in exactly the same state. The
+[difference](paper/FORMATION.md) lies one patch away.
+
+Both links open with the same target held. Press **Punch** in each,
+then **Release** to continue. Reload a link to repeat that setup.
+The front page opens [star A](https://protonk.github.io/knell/star/?v=4).
 
 Press **Command** to hold the spin or **Release** to resume it.
 While disarmed, you can drag the held star to turn it freely. The
@@ -29,7 +36,9 @@ centre while armed, P to punch and R to reset.
 
 ## Reproduce a strike
 
-From a clean checkout on main, use a POSIX shell, Elan with the
+For the published experiment, download the [source archive](https://protonk.github.io/knell/knell.zip)
+or check out the [published revision](https://protonk.github.io/knell/revision.txt).
+From the source root use a POSIX shell, Elan with the
 [project toolchain](lean-toolchain) installed, and Deno 2 or Node 22+.
 The check calls Lean from a trusted local script and needs no packages.
 
@@ -37,18 +46,37 @@ The check calls Lean from a trusted local script and needs no packages.
 ./check
 ```
 
-Replay the upper-right example and its untouched continuation with
-`deno run tools/browser.mjs --site 2928 --at 128 --after 192`. With
-Node replace `deno run` by `node`. The star opens after 128 exchanges.
-This replay strikes at that contact and measures both branches after
-another 192. The report also keeps the first four exchanges as one
-exposure. One erg equals 256 quanta.
+The [plate test](tools/formation.mjs) checks capture and the first
+decision at every cell. The [inlet test](tools/local-feed.mjs)
+compares all sixteen subsets of the four addresses that failed in
+star B. Those addresses were chosen after observing B.
 
-| Opening cell | Broken links after 4 | After 32 | After 192 |
+```sh
+deno run tools/formation.mjs
+deno run tools/twins.mjs
+deno run tools/local-feed.mjs
+deno run tools/browser.mjs --site 2928 --reverse 2928
+deno run tools/browser.mjs --site 2928 --reverse 2928,2968
+```
+
+With Node replace `deno run` by `node`. The last two commands reverse
+the listed inlets before launch. They strike at the opening after
+128 exchanges and follow the struck and untouched runs for another
+192. The first four exchanges after each strike make one exposure.
+One erg equals 256 quanta.
+
+| Preparation at cell 2928 | Losses after 4 | After 32 | After 192 |
 | --- | ---: | ---: | ---: |
-| 980, centre | 4 | 4 | 4 |
-| 945, just right of centre | 0 | 0 | 0 |
-| 2928, upper right | 16 | 429 | 1,094 |
+| [A](https://protonk.github.io/knell/star/?v=4&hold&aim=2928) | 0 | 0 | 0 |
+| [B](https://protonk.github.io/knell/star/?v=4&model=B&hold&aim=2928) | 4 | 4 | 4 |
+| A with inlet 2928 reversed | 1 | 1 | 1 |
+| A with inlets 2928 and 2968 reversed | 4 | 79 | 79 |
+
+For the first two rows replace `--reverse` and its list with
+`--model A` or `--model B`. A and B reverse the orientation of
+every loading inlet relative to one another. The [Lean proof](Knell/Formation.lean)
+establishes the common strain energy for the two specified sets of
+rest positions.
 
 The [browser test](tools/web.js) runs in the console on the front
 page, full view or belt lab and resets the run. To inspect your own
@@ -62,8 +90,9 @@ order and compares all stocks and each outgoing band at every cell.
 ## Follow the light
 
 1. The [material](site/star/current.mjs) moves grains through the ocean,
-   crystal and gas. The [study](paper/CURRENT.md) derives the accounts
-   and specifies the conditions for a bolt to fail.
+   crystal and gas. The optical bench uses the [original preloaded star](https://protonk.github.io/knell/star/?v=4&model=legacy)
+   with its [twelve-erg bolts](paper/CURRENT.md). Use `--model legacy`
+   for that control.
 2. The [witness](paper/WITNESS.md) follows a blue packet through a vent.
    [Block it](tools/witness.mjs), turn the guide or make the gas
    transparent while keeping the same starting inventory.
