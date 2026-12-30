@@ -61,6 +61,37 @@ function difference(xs, ys) {
   );
 }
 
+// Reproduce a particular counterfactual for the reader, only after the
+// search. Each step and its recovery label must exist in the computed graph.
+function lateArrival(g) {
+  const steps = [];
+  let node = g.nodes[0];
+  for (
+    const action of [
+      null,
+      "cap",
+      "open middle",
+      "escape middle",
+      "approach",
+      "contact",
+      "seat middle",
+      "cap",
+      "pass middle",
+      "pass deep",
+    ]
+  ) {
+    if (action) {
+      const edge = node.edges.find((e) => e.action === action);
+      if (!edge) return null;
+      node = g.nodes[edge.to];
+    }
+    const { state, supported, restorable } = node;
+    steps.push({ action, state, supported, restorable });
+  }
+  if (node.edges.length) return null;
+  return { steps, label: "Late arrival", loop: null, loss: !node.restorable };
+}
+
 // Look for different load paths left by a single preparation at rest.
 // Match the entire record except the two occupancies, including the sky
 // and escaped grains. The discovery tree supplies short example histories.
@@ -124,6 +155,8 @@ function trial(model, approach, withRetest = false) {
   const struck = graph(model, approach, true);
   const hit = report(struck, controls);
   const match = withRetest && retest(struck, hit.paths);
+  const late = withRetest && lateArrival(struck);
+  if (late) hit.paths.push(late);
   return {
     ...(match ? { fork: { model, approach, ...match } } : {}),
     model,

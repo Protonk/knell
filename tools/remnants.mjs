@@ -14,6 +14,19 @@ const { trials, fork } = square();
 assert(fork);
 const { model, approach, prefix, sky, away, rows } = fork;
 const pair = trials.find((t) => t.model === model && t.approach === approach);
+// At the same internal state the missing middle grain is decisive only
+// if we also know the surroundings. Both continuations have spent one erg.
+const late = pair.hit.paths.find((p) => p.label === "Late arrival");
+const solo = trials[0].hit.paths.find((p) => p.loss).steps.at(-1);
+const gap = late.steps[3];
+assert.deepEqual({ ...gap.state, packet: null }, solo.state);
+assert(!solo.restorable && !gap.supported && gap.restorable);
+assert(late.steps.at(-1).supported);
+assert.equal(moves(late.steps.at(-1).state).length, 0);
+assert.deepEqual(late.steps.at(-1).state.teeth, [1, 2]);
+console.log(
+  "After escape, A alone has lost support. With a visitor en route it can recover.",
+);
 const examples = rows.map((r) => pair.hit.paths[r.pathIndex].steps);
 assert.equal(prefix, 5);
 assert.deepEqual(
