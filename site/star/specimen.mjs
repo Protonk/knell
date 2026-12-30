@@ -152,11 +152,14 @@ export function moves(s) {
         t.sky[2] += energy;
         t.packet = null;
       }));
-    } else {out.push(change(s, "contact", (t) => {
+    } else {
+      const contact = change(s, "contact", (t) => {
         t.loose[0] += grains;
         t.pulse[0] += energy;
         t.packet = null;
-      }));}
+      });
+      out.push(contact);
+    }
   }
   return out;
 }

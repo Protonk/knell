@@ -20,6 +20,8 @@ run tools/local-feed.mjs
 run tools/specimen.mjs
 run tools/reach.mjs
 run tools/square.mjs
+run tools/divert.mjs
+run tools/threshold.mjs
 run tools/witness.mjs
 run tools/browser-pair.mjs
 run tools/browser.mjs --site 2928 --at 128 --after 192
@@ -29,3 +31,4 @@ run tools/turn.mjs --site 0
 run tools/search.mjs
 lean Knell/Formation.lean
 lean Knell/Square.lean
+lean Knell/Threshold.lean
